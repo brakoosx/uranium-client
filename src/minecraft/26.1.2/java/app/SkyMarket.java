@@ -771,7 +771,7 @@ final class SkyMarket {
         graphics.text(font, "§7Now §f" + coins(last) + "  §7" + (chartRange.equals("day") ? "Day" : "Week") + " "
                 + (change >= 0 ? "§a+" : "§c") + String.format(Locale.ROOT, "%.1f%%", change) + "  §7Low §f"
                 + coins(lowest) + "  §7High §f" + coins(highest)
-                + (onBazaar ? "  §9— instant sell" : "") + "  §e— average", x + 6, infoY, 0xFFFFFFFF, false);
+                + (onBazaar ? "  §9- instant sell" : "") + "  §e- average", x + 6, infoY, 0xFFFFFFFF, false);
         graphics.text(font, read(candles, lowest, highest, last), x + 6, infoY + 11, 0xFFFFFFFF, false);
         graphics.text(font, "§8A read of past prices, not a promise. Click outside to close.", x + 6, infoY + 22,
                 0xFFFFFFFF, false);
