@@ -2,7 +2,7 @@
 
 A combat and utility client for Minecraft 26.1.2 – 26.3 (Fabric). It loads into a game that's already running, so there's no mod folder to set up.
 
-![The Uranium window](lab/uranium-injector.png)
+![The Uranium window](lab/uranium-injector-manage.png)
 
 ## Get it
 
