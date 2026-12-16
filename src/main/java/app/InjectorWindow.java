@@ -9,19 +9,18 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.GradientPaint;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.awt.RadialGradientPaint;
+import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.font.TextAttribute;
-import java.awt.geom.Arc2D;
-import java.awt.geom.Ellipse2D;
+import java.awt.geom.Path2D;
+import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -42,34 +41,38 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
 import javax.swing.ListCellRenderer;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingWorker;
 import javax.swing.Timer;
+import javax.swing.plaf.basic.BasicScrollBarUI;
 
 /**
- * The Uranium injector window. A dark, glowing one-click loader: the Uranium mark and name
- * on the left of the top bar, three tabs on the right (Inject, Advanced, Manage). Inject has
- * a card that says whether Minecraft is running (a breathing green dot when it is) and one
- * big round Inject button with a slow glow. Advanced lists every Java program as cards,
- * Minecraft marked. Manage has Update, Unload and Status as tiles, and shows the hand your
- * aim moves like (from humans.txt). Near-black green with a radioactive glow.
+ * The Uranium injector window. A dark, flat one-click loader that looks like the in-game
+ * menu: the Uranium mark and name on the left of the top bar, four tabs on the right
+ * (Inject, Advanced, Manage, Update). Inject has a card that says whether Minecraft is
+ * running (a breathing purple square when it is) and one big square Inject button with a
+ * slow breathing outline. Advanced lists every Java program as cards, Minecraft marked.
+ * Manage has Update, Unload and Status as tiles, and shows the hand your aim moves like
+ * (from humans.txt). Near-black panels, thin borders, purple accent.
  */
 final class InjectorWindow {
-    static final Color TOP = new Color(0x0C130E);
-    static final Color BOTTOM = new Color(0x060A07);
-    static final Color BAR = new Color(0x0A100B);
-    static final Color CARD = new Color(0x131D15);
-    static final Color CARD_EDGE = new Color(0x22362A);
-    static final Color GLOW = new Color(0x39FF14);
-    static final Color GLOW_DIM = new Color(0x1F6B12);
+    static final Color BACK = new Color(0x0C0C0E);
+    static final Color BAR = new Color(0x111014);
+    static final Color CARD = new Color(0x151419);
+    static final Color CARD_EDGE = new Color(0x302C38);
+    static final Color ACCENT = new Color(0x913DE2);
+    static final Color ACCENT_LIGHT = new Color(0xC77DFF);
+    static final Color ACCENT_DIM = new Color(0x4F2A78);
+    static final Color TINT = new Color(0x241733);
     static final Color AMBER = new Color(0xFFC14D);
-    static final Color TEXT = new Color(0xEAFFE4);
-    static final Color SOFT = new Color(0x86A882);
-    static final Color FAINT = new Color(0x4C6650);
-    static final Color INK = new Color(0x08100A);
+    static final Color RED = new Color(0xFF5252);
+    static final Color TEXT = new Color(0xF1EEF5);
+    static final Color SOFT = new Color(0xA199AD);
+    static final Color FAINT = new Color(0x777082);
     private static final int REFRESH_MS = 2000;
     private static final String[] TABS = {"Inject", "Advanced", "Manage", "Update"};
 
@@ -83,23 +86,23 @@ final class InjectorWindow {
     private final StatusCard statusCard = new StatusCard();
     private final JLabel status = label(" ", Font.PLAIN, 13, SOFT);
     private final InjectButton injectButton = new InjectButton();
-    private final Pill openButton = new Pill("Open GUI", "", true);
-    private final Pill updateButton = new Pill("Update", "Load this build in place of the one in the game", false);
-    private final Pill unloadButton = new Pill("Unload", "Switch Uranium off in the game", false);
-    private final Pill statusButton = new Pill("Status", "Which builds are in the game", false);
+    private final FlatButton openButton = new FlatButton("Open GUI", "", true);
+    private final FlatButton updateButton = new FlatButton("Update", "Load this build in place of the one in the game", false);
+    private final FlatButton unloadButton = new FlatButton("Unload", "Switch Uranium off in the game", false);
+    private final FlatButton statusButton = new FlatButton("Status", "Which builds are in the game", false);
     private final JLabel hand = label(" ", Font.PLAIN, 13, SOFT);
     // Update tab
     private final JLabel current = label(" ", Font.PLAIN, 13, SOFT);
     private final JLabel latestLine = label("Checking GitHub...", Font.BOLD, 16, TEXT);
     private final javax.swing.JTextArea notes = new javax.swing.JTextArea();
     private final JLabel progress = label(" ", Font.PLAIN, 13, SOFT);
-    private final Pill checkButton = new Pill("Check again", "", false);
-    private final Pill downloadButton = new Pill("Download update", "", true);
-    private final Pill restartButton = new Pill("Restart Uranium", "", true);
+    private final FlatButton checkButton = new FlatButton("Check again", "", false);
+    private final FlatButton downloadButton = new FlatButton("Download update", "", true);
+    private final FlatButton restartButton = new FlatButton("Restart Uranium", "", true);
     private final JLabel news = label(" ", Font.PLAIN, 13, AMBER);
     private Updater.Release release;
     private boolean checking;
-    // breathing animations: the found dot and the Inject button's glow
+    // breathing animations: the found square and the Inject button's outline
     private final Timer pulse;
     private float phase;
     private JavaProcess minecraft;
@@ -164,12 +167,10 @@ final class InjectorWindow {
         JPanel bar = new JPanel(new BorderLayout()) {
             @Override
             protected void paintComponent(Graphics graphics) {
-                Graphics2D g = (Graphics2D) graphics;
-                g.setColor(BAR);
-                g.fillRect(0, 0, getWidth(), getHeight());
-                g.setPaint(new GradientPaint(0, 0, new Color(0x39, 0xFF, 0x14, 0), getWidth() / 2F, 0,
-                        new Color(0x39, 0xFF, 0x14, 90), true));
-                g.fillRect(0, getHeight() - 1, getWidth(), 1);
+                graphics.setColor(BAR);
+                graphics.fillRect(0, 0, getWidth(), getHeight());
+                graphics.setColor(ACCENT_DIM);
+                graphics.fillRect(0, getHeight() - 1, getWidth(), 1);
             }
         };
         bar.setBorder(BorderFactory.createEmptyBorder(12, 18, 12, 14));
@@ -207,16 +208,19 @@ final class InjectorWindow {
         news.setVisible(false);
         c.insets = new Insets(0, 0, 10, 0);
         page.add(news, c);
+        page.add(javax.swing.Box.createGlue(), c); // keeps the space above the card when there's no news
         c.gridy = 1;
         c.weighty = 0;
         c.insets = new Insets(0, 0, 0, 0);
         statusCard.setPreferredSize(new Dimension(440, 70));
+        statusCard.setMinimumSize(new Dimension(440, 70));
         page.add(statusCard, c);
         c.gridy = 2;
         c.weighty = 0;
         c.anchor = GridBagConstraints.CENTER;
         c.insets = new Insets(26, 0, 0, 0);
         injectButton.setPreferredSize(new Dimension(220, 220));
+        injectButton.setMinimumSize(new Dimension(180, 180)); // a smaller square in a small window
         page.add(injectButton, c);
         c.gridy = 3;
         c.weighty = 0.4;
@@ -242,6 +246,7 @@ final class InjectorWindow {
         scroll.setOpaque(false);
         scroll.getViewport().setOpaque(false);
         scroll.setBorder(BorderFactory.createEmptyBorder());
+        flatBar(scroll);
         page.add(scroll, BorderLayout.CENTER);
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
         actions.setOpaque(false);
@@ -263,7 +268,7 @@ final class InjectorWindow {
         c.gridwidth = 1;
         c.gridy = 1;
         c.insets = new Insets(0, 7, 0, 7);
-        Pill[] buttons = {updateButton, unloadButton, statusButton};
+        FlatButton[] buttons = {updateButton, unloadButton, statusButton};
         for (int i = 0; i < buttons.length; i++) {
             buttons[i].setPreferredSize(new Dimension(190, 96));
             c.gridx = i;
@@ -305,17 +310,13 @@ final class InjectorWindow {
         JScrollPane scroll = new JScrollPane(notes) {
             @Override
             protected void paintComponent(Graphics graphics) {
-                Graphics2D g = smooth(graphics);
-                g.setColor(new Color(CARD.getRed(), CARD.getGreen(), CARD.getBlue(), 220));
-                g.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 16, 16);
-                g.setColor(CARD_EDGE);
-                g.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 16, 16);
-                g.dispose();
+                box(graphics, 0, 0, getWidth(), getHeight(), CARD, CARD_EDGE);
             }
         };
         scroll.setOpaque(false);
         scroll.getViewport().setOpaque(false);
         scroll.setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));
+        flatBar(scroll);
         page.add(scroll, BorderLayout.CENTER);
         JPanel actions = new JPanel(new BorderLayout());
         actions.setOpaque(false);
@@ -393,7 +394,7 @@ final class InjectorWindow {
                 downloadButton.setVisible(newer);
                 if (same) {
                     latestLine.setText("You're up to date");
-                    latestLine.setForeground(GLOW);
+                    latestLine.setForeground(ACCENT_LIGHT);
                 } else if (newer) {
                     latestLine.setText("New: " + (latest.name().isBlank() ? latest.tag() : latest.name())
                             + "  ·  " + day(latest.published()));
@@ -433,7 +434,7 @@ final class InjectorWindow {
                 try {
                     Path jar = get();
                     progress.setText("Downloaded " + jar.getFileName() + ". Restart Uranium to use it.");
-                    progress.setForeground(GLOW);
+                    progress.setForeground(ACCENT_LIGHT);
                     downloadButton.setVisible(false);
                     restartButton.setVisible(true);
                 } catch (InterruptedException exception) {
@@ -461,17 +462,12 @@ final class InjectorWindow {
         JLabel build = new JLabel(version(), SwingConstants.CENTER) {
             @Override
             protected void paintComponent(Graphics graphics) {
-                Graphics2D g = smooth(graphics);
-                g.setColor(new Color(0x39, 0xFF, 0x14, 28));
-                g.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, getHeight(), getHeight());
-                g.setColor(GLOW_DIM);
-                g.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, getHeight(), getHeight());
-                g.dispose();
+                box(graphics, 0, 0, getWidth(), getHeight(), TINT, ACCENT_DIM);
                 super.paintComponent(graphics);
             }
         };
         build.setFont(build.getFont().deriveFont(Font.BOLD, 12F));
-        build.setForeground(GLOW);
+        build.setForeground(ACCENT_LIGHT);
         build.setBorder(BorderFactory.createEmptyBorder(4, 12, 4, 12));
         footer.add(build, BorderLayout.EAST);
         return footer;
@@ -499,29 +495,108 @@ final class InjectorWindow {
         return g;
     }
 
-    /** The radiation trefoil: three blades and a hub, in green, this many pixels across. */
+    /** A flat square panel with a 1 px border. */
+    static void box(Graphics graphics, int x, int y, int w, int h, Color fill, Color edge) {
+        graphics.setColor(fill);
+        graphics.fillRect(x, y, w, h);
+        outline(graphics, x, y, w, h, 1, edge);
+    }
+
+    /** A square border drawn inside the given box, as four bars so it stays sharp. */
+    static void outline(Graphics graphics, int x, int y, int w, int h, int thick, Color color) {
+        graphics.setColor(color);
+        graphics.fillRect(x, y, w, thick);
+        graphics.fillRect(x, y + h - thick, w, thick);
+        graphics.fillRect(x, y + thick, thick, h - 2 * thick);
+        graphics.fillRect(x + w - thick, y + thick, thick, h - 2 * thick);
+    }
+
+    /** Gives a scroll pane a thin, dark, square scroll bar without arrows. */
+    static void flatBar(JScrollPane scroll) {
+        JScrollBar bar = scroll.getVerticalScrollBar();
+        bar.setOpaque(false);
+        bar.setPreferredSize(new Dimension(8, 0));
+        bar.setUnitIncrement(16);
+        bar.setUI(new BasicScrollBarUI() {
+            @Override
+            protected void paintTrack(Graphics graphics, JComponent component, Rectangle track) {
+                graphics.setColor(BACK);
+                graphics.fillRect(track.x, track.y, track.width, track.height);
+            }
+
+            @Override
+            protected void paintThumb(Graphics graphics, JComponent component, Rectangle thumb) {
+                graphics.setColor(isDragging || isThumbRollover() ? ACCENT : ACCENT_DIM);
+                graphics.fillRect(thumb.x + 1, thumb.y, thumb.width - 2, thumb.height);
+            }
+
+            @Override
+            protected JButton createDecreaseButton(int orientation) {
+                return none();
+            }
+
+            @Override
+            protected JButton createIncreaseButton(int orientation) {
+                return none();
+            }
+
+            private JButton none() {
+                JButton button = new JButton();
+                button.setPreferredSize(new Dimension(0, 0));
+                return button;
+            }
+        });
+    }
+
+    /**
+     * The Uranium logo, this many pixels across: a radiation sign cut from straight edges, its
+     * three blades folded into a light and a dark purple half around a star, in a square frame.
+     */
     static BufferedImage mark(int size) {
         BufferedImage image = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g = smooth(image.getGraphics());
-        double c = size / 2.0;
-        double outer = size * 0.48;
-        g.setColor(new Color(0x0C130E));
-        g.fill(new Ellipse2D.Double(c - outer, c - outer, outer * 2, outer * 2));
-        g.setColor(GLOW);
-        g.setStroke(new BasicStroke(Math.max(1F, size / 22F)));
-        g.draw(new Ellipse2D.Double(c - outer + 0.5, c - outer + 0.5, outer * 2 - 1, outer * 2 - 1));
-        double blade = size * 0.40;
-        for (int i = 0; i < 3; i++) {
-            g.fill(new Arc2D.Double(c - blade, c - blade, blade * 2, blade * 2, 90 - 30 + i * 120, 60, Arc2D.PIE));
+        g.setColor(BACK);
+        g.fillRect(0, 0, size, size);
+        outline(g, 0, 0, size, size, Math.max(1, Math.round(size / 24F)), ACCENT);
+        double cx = size / 2.0;
+        double cy = Math.round(size * 0.525); // the sign is taller above its hub than below
+        for (int middle = 90; middle < 450; middle += 120) {
+            g.setColor(ACCENT_LIGHT);
+            g.fill(halfBlade(cx, cy, size, middle, middle + 30));
+            g.setColor(ACCENT);
+            g.fill(halfBlade(cx, cy, size, middle, middle - 30));
         }
-        double gap = size * 0.15;
-        g.setColor(new Color(0x0C130E));
-        g.fill(new Ellipse2D.Double(c - gap, c - gap, gap * 2, gap * 2));
-        double hub = size * 0.09;
-        g.setColor(GLOW);
-        g.fill(new Ellipse2D.Double(c - hub, c - hub, hub * 2, hub * 2));
+        Path2D star = new Path2D.Double();
+        double waist = size < 32 ? 0.085 : 0.055; // fatter when tiny, or it blurs away
+        for (int corner = 0; corner < 8; corner++) {
+            add(star, cx, cy, size * (corner % 2 == 0 ? 0.17 : waist), corner * 45);
+        }
+        star.closePath();
+        g.setColor(new Color(0xF4E8FF));
+        g.fill(star);
         g.dispose();
         return image;
+    }
+
+    private static Path2D halfBlade(double cx, double cy, int size, int from, int to) {
+        Path2D blade = new Path2D.Double();
+        add(blade, cx, cy, size * 0.19, from);
+        add(blade, cx, cy, size * 0.42, from);
+        add(blade, cx, cy, size * 0.42, to);
+        add(blade, cx, cy, size * 0.19, to);
+        blade.closePath();
+        return blade;
+    }
+
+    /** Adds the corner at this distance and angle (degrees) from the middle. */
+    private static void add(Path2D path, double cx, double cy, double distance, int angle) {
+        double x = cx + distance * Math.cos(Math.toRadians(angle));
+        double y = cy - distance * Math.sin(Math.toRadians(angle));
+        if (path.getCurrentPoint() == null) {
+            path.moveTo(x, y);
+        } else {
+            path.lineTo(x, y);
+        }
     }
 
     // ---- behaviour ----
@@ -683,7 +758,7 @@ final class InjectorWindow {
 
     // ---- pieces ----
 
-    /** The window's background: a dark green fade, a faint dot grid, a soft glow in the middle. */
+    /** The window's background: flat near-black with a faint dot grid. */
     static final class Backdrop extends JPanel {
         Backdrop(java.awt.LayoutManager layout) {
             super(layout);
@@ -691,26 +766,20 @@ final class InjectorWindow {
 
         @Override
         protected void paintComponent(Graphics graphics) {
-            Graphics2D g = smooth(graphics);
             int w = getWidth();
             int h = getHeight();
-            g.setPaint(new GradientPaint(0, 0, TOP, 0, h, BOTTOM));
-            g.fillRect(0, 0, w, h);
-            float radius = Math.max(w, h) * 0.55F;
-            g.setPaint(new RadialGradientPaint(w / 2F, h * 0.48F, radius, new float[] {0F, 1F},
-                    new Color[] {new Color(0x39, 0xFF, 0x14, 26), new Color(0x39, 0xFF, 0x14, 0)}));
-            g.fillRect(0, 0, w, h);
-            g.setColor(new Color(0x39, 0xFF, 0x14, 12));
+            graphics.setColor(BACK);
+            graphics.fillRect(0, 0, w, h);
+            graphics.setColor(new Color(0x1C1A21));
             for (int x = 12; x < w; x += 24) {
                 for (int y = 12; y < h; y += 24) {
-                    g.fillRect(x, y, 1, 1);
+                    graphics.fillRect(x, y, 1, 1);
                 }
             }
-            g.dispose();
         }
     }
 
-    /** A rounded dark card with a thin edge. */
+    /** A square dark card with a thin edge. */
     static class Card extends JPanel {
         Card(java.awt.LayoutManager layout) {
             super(layout);
@@ -719,18 +788,13 @@ final class InjectorWindow {
 
         @Override
         protected void paintComponent(Graphics graphics) {
-            Graphics2D g = smooth(graphics);
-            g.setColor(new Color(CARD.getRed(), CARD.getGreen(), CARD.getBlue(), 220));
-            g.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 16, 16);
-            g.setColor(CARD_EDGE);
-            g.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 16, 16);
-            g.dispose();
+            box(graphics, 0, 0, getWidth(), getHeight(), CARD, CARD_EDGE);
         }
     }
 
-    /** The tabs: a dark rounded track with a glowing pill under the open one. */
     private boolean updateReady;
 
+    /** The tabs: a dark square track, the open one filled purple. */
     private final class Tabs extends JComponent {
         private int selected;
         private int hover = -1;
@@ -776,40 +840,35 @@ final class InjectorWindow {
         protected void paintComponent(Graphics graphics) {
             Graphics2D g = smooth(graphics);
             int h = getHeight();
-            g.setColor(CARD);
-            g.fillRoundRect(0, 0, getWidth() - 1, h - 1, h, h);
-            g.setColor(CARD_EDGE);
-            g.drawRoundRect(0, 0, getWidth() - 1, h - 1, h, h);
+            box(g, 0, 0, getWidth(), h, CARD, CARD_EDGE);
             int width = getWidth() / TABS.length;
             g.setFont(getFont());
             var metrics = g.getFontMetrics();
             for (int i = 0; i < TABS.length; i++) {
                 int x = i * width;
                 if (i == selected) {
-                    g.setColor(new Color(0x39, 0xFF, 0x14, 50));
-                    g.fillRoundRect(x + 1, 1, width - 2, h - 2, h - 2, h - 2);
-                    g.setColor(GLOW);
-                    g.fillRoundRect(x + 4, 4, width - 8, h - 8, h - 8, h - 8);
+                    g.setColor(ACCENT);
+                    g.fillRect(x + 4, 4, width - 8, h - 8);
                 } else if (i == hover) {
                     g.setColor(CARD_EDGE);
-                    g.fillRoundRect(x + 4, 4, width - 8, h - 8, h - 8, h - 8);
+                    g.fillRect(x + 4, 4, width - 8, h - 8);
                 }
-                g.setColor(i == selected ? INK : i == hover ? TEXT : SOFT);
+                g.setColor(i == selected ? Color.WHITE : i == hover ? TEXT : SOFT);
                 int tx = x + (width - metrics.stringWidth(TABS[i])) / 2;
                 int ty = (h - metrics.getHeight()) / 2 + metrics.getAscent();
                 g.drawString(TABS[i], tx, ty);
                 if (i == 3 && updateReady) {
-                    // a new Uranium is out: a dot on the Update tab
-                    g.setColor(i == selected ? INK : AMBER);
+                    // a new Uranium is out: a small square on the Update tab
+                    g.setColor(i == selected ? Color.WHITE : AMBER);
                     int dx = tx + metrics.stringWidth(TABS[i]) + 5;
-                    g.fill(new Ellipse2D.Double(dx, ty - metrics.getAscent() + 2, 7, 7));
+                    g.fillRect(dx, ty - metrics.getAscent() + 3, 6, 6);
                 }
             }
             g.dispose();
         }
     }
 
-    /** Whether Minecraft is running: a dot (breathing green when found) and two lines. */
+    /** Whether Minecraft is running: a square (breathing purple when found) and two lines. */
     private final class StatusCard extends Card {
         static final int WAITING = 0;
         static final int FOUND = 1;
@@ -834,17 +893,19 @@ final class InjectorWindow {
             super.paintComponent(graphics);
             Graphics2D g = smooth(graphics);
             int h = getHeight();
-            Color dot = state == FOUND ? GLOW : state == ERROR ? new Color(0xFF5252) : AMBER;
+            Color dot = state == FOUND ? ACCENT_LIGHT : state == ERROR ? RED : AMBER;
             double breathe = 0.5 + 0.5 * Math.sin(phase * Math.PI * 2);
             int cx = 34;
             int cy = h / 2;
-            float halo = state == FOUND ? (float) (9 + 6 * breathe) : 9;
-            g.setColor(new Color(dot.getRed(), dot.getGreen(), dot.getBlue(), state == FOUND ? (int) (40 + 40 * breathe) : 40));
-            g.fill(new Ellipse2D.Double(cx - halo, cy - halo, halo * 2, halo * 2));
+            // a thin frame around the square, moving in and out when the game is there
+            double frame = state == FOUND ? 8 + 4 * breathe : 9;
+            g.setColor(new Color(dot.getRed(), dot.getGreen(), dot.getBlue(), state == FOUND ? (int) (150 - 80 * breathe) : 90));
+            g.setStroke(new BasicStroke(1F));
+            g.draw(new Rectangle2D.Double(cx - frame, cy - frame, frame * 2, frame * 2));
             g.setColor(dot);
-            g.fill(new Ellipse2D.Double(cx - 5, cy - 5, 10, 10));
+            g.fillRect(cx - 5, cy - 5, 10, 10);
             g.setFont(getFont().deriveFont(Font.BOLD, 17F));
-            g.setColor(state == FOUND ? TEXT : TEXT);
+            g.setColor(TEXT);
             g.drawString(title, 60, cy - 3);
             g.setFont(getFont().deriveFont(Font.PLAIN, 13F));
             g.setColor(SOFT);
@@ -853,7 +914,7 @@ final class InjectorWindow {
         }
     }
 
-    /** The big round Inject button: a slow glowing ring when Minecraft is there to inject into. */
+    /** The big square Inject button: a slow breathing outline when Minecraft is there to inject into. */
     private final class InjectButton extends JButton {
         private boolean hover;
         private boolean down;
@@ -896,64 +957,61 @@ final class InjectorWindow {
 
         @Override
         public boolean contains(int x, int y) {
-            double r = Math.min(getWidth(), getHeight()) / 2.0 - 14;
-            return Math.hypot(x - getWidth() / 2.0, y - getHeight() / 2.0) <= r;
+            int r = half();
+            int left = getWidth() / 2 - r;
+            int top = getHeight() / 2 - r;
+            return x >= left && x < left + r * 2 && y >= top && y < top + r * 2;
+        }
+
+        /** Half the side of the square face; the rest of the button is room for the outline. */
+        private int half() {
+            return Math.min(getWidth(), getHeight()) / 2 - 16;
         }
 
         @Override
         protected void paintComponent(Graphics graphics) {
             Graphics2D g = smooth(graphics);
-            double cx = getWidth() / 2.0;
-            double cy = getHeight() / 2.0;
-            double r = Math.min(getWidth(), getHeight()) / 2.0 - 16;
+            int cx = getWidth() / 2;
+            int cy = getHeight() / 2;
+            int r = half();
             boolean on = isEnabled();
             double breathe = 0.5 + 0.5 * Math.sin(phase * Math.PI * 2);
             if (on) {
-                // the glow: soft rings fading out, breathing
-                for (int i = 6; i >= 1; i--) {
-                    double spread = i * (2.0 + 1.2 * breathe) + (hover ? 2 : 0);
-                    g.setColor(new Color(0x39, 0xFF, 0x14, (int) (10 + 6 * breathe)));
-                    g.fill(new Ellipse2D.Double(cx - r - spread, cy - r - spread, (r + spread) * 2, (r + spread) * 2));
-                }
+                // one thin outline, breathing out from the face
+                double out = r + 5 + 5 * breathe + (hover ? 2 : 0);
+                g.setStroke(new BasicStroke(1.5F));
+                g.setColor(new Color(0x91, 0x3D, 0xE2, (int) (220 - 130 * breathe)));
+                g.draw(new Rectangle2D.Double(cx - out, cy - out, out * 2, out * 2));
             }
-            double press = down && on ? 3 : 0;
-            Ellipse2D face = new Ellipse2D.Double(cx - r + press, cy - r + press, (r - press) * 2, (r - press) * 2);
-            if (on) {
-                g.setPaint(new GradientPaint((float) cx, (float) (cy - r), hover ? new Color(0x6BFF4F) : new Color(0x4DFF2A),
-                        (float) cx, (float) (cy + r), new Color(0x1FA80B)));
-            } else {
-                g.setPaint(new GradientPaint((float) cx, (float) (cy - r), new Color(0x17261A), (float) cx,
-                        (float) (cy + r), new Color(0x0E1710)));
-            }
-            g.fill(face);
-            g.setStroke(new BasicStroke(2F));
-            g.setColor(on ? new Color(0xB8FFA6) : CARD_EDGE);
-            g.draw(face);
-            // a thin inner ring
-            g.setColor(on ? new Color(0x08, 0x10, 0x0A, 60) : new Color(0x39, 0xFF, 0x14, 18));
-            g.draw(new Ellipse2D.Double(cx - r + 12, cy - r + 12, (r - 12) * 2, (r - 12) * 2));
+            int f = down && on ? r - 3 : r;
+            g.setColor(!on ? CARD : hover ? new Color(0xA052EE) : ACCENT);
+            g.fillRect(cx - f, cy - f, f * 2, f * 2);
+            outline(g, cx - f, cy - f, f * 2, f * 2, 2, on ? ACCENT_LIGHT : CARD_EDGE);
+            // a thin inner frame
+            outline(g, cx - r + 12, cy - r + 12, (r - 12) * 2, (r - 12) * 2, 1,
+                    on ? new Color(255, 255, 255, 50) : new Color(0x211F27));
             g.setFont(getFont());
             var metrics = g.getFontMetrics();
             String text = getText();
-            g.setColor(on ? INK : FAINT);
+            g.setColor(on ? Color.WHITE : FAINT);
             g.drawString(text, (float) (cx - metrics.stringWidth(text) / 2.0),
                     (float) (cy - metrics.getHeight() / 2.0 + metrics.getAscent()));
             g.setFont(getFont().deriveFont(Font.PLAIN, 12F));
             String under = on ? "into Minecraft" : "waiting for the game";
             var small = g.getFontMetrics();
-            g.setColor(on ? new Color(0x08, 0x10, 0x0A, 170) : FAINT);
+            g.setColor(on ? new Color(0xF0E4FC) : FAINT);
             g.drawString(under, (float) (cx - small.stringWidth(under) / 2.0), (float) (cy + metrics.getHeight() / 2.0 + 10));
             g.dispose();
         }
     }
 
-    /** A rounded button: glowing green when it's the main action, a dark tile otherwise. */
-    static final class Pill extends JButton {
+    /** A square button: filled purple when it's the main action, a dark tile otherwise. */
+    static final class FlatButton extends JButton {
         private final boolean main;
         private final String caption;
         private boolean hover;
 
-        Pill(String text, String caption, boolean main) {
+        FlatButton(String text, String caption, boolean main) {
             super(text);
             this.main = main;
             this.caption = caption;
@@ -984,30 +1042,16 @@ final class InjectorWindow {
             boolean on = isEnabled();
             int w = getWidth();
             int h = getHeight();
-            int arc = main ? h - 8 : 18;
             if (main) {
-                if (on) {
-                    g.setColor(new Color(0x39, 0xFF, 0x14, hover ? 70 : 40));
-                    g.fillRoundRect(0, 0, w, h, arc + 8, arc + 8);
-                }
-                g.setColor(!on ? GLOW_DIM.darker() : hover ? GLOW.brighter() : GLOW);
-                g.fillRoundRect(4, 4, w - 8, h - 8, arc, arc);
+                box(g, 2, 2, w - 4, h - 4, !on ? TINT : hover ? new Color(0xA052EE) : ACCENT, on ? ACCENT_LIGHT : ACCENT_DIM);
             } else {
-                g.setColor(new Color(CARD.getRed(), CARD.getGreen(), CARD.getBlue(), 230));
-                g.fillRoundRect(2, 2, w - 4, h - 4, arc, arc);
-                g.setColor(on && hover ? GLOW : CARD_EDGE);
-                g.setStroke(new BasicStroke(on && hover ? 1.6F : 1F));
-                g.drawRoundRect(2, 2, w - 5, h - 5, arc, arc);
-                if (on && hover) {
-                    g.setColor(new Color(0x39, 0xFF, 0x14, 22));
-                    g.fillRoundRect(2, 2, w - 4, h - 4, arc, arc);
-                }
+                box(g, 2, 2, w - 4, h - 4, on && hover ? TINT : CARD, on && hover ? ACCENT : CARD_EDGE);
             }
             g.setFont(getFont());
             var metrics = g.getFontMetrics();
             String text = getText();
             if (main || caption.isEmpty()) {
-                g.setColor(main ? (on ? INK : FAINT) : (on ? TEXT : FAINT));
+                g.setColor(main ? (on ? Color.WHITE : SOFT) : (on ? TEXT : FAINT));
                 g.drawString(text, (w - metrics.stringWidth(text)) / 2, (h - metrics.getHeight()) / 2 + metrics.getAscent());
             } else {
                 g.setColor(on ? TEXT : FAINT);
@@ -1038,7 +1082,7 @@ final class InjectorWindow {
         }
     }
 
-    /** One Java program in Advanced: a card with its name and PID, Minecraft marked in green. */
+    /** One Java program in Advanced: a card with its name and PID, Minecraft marked in purple. */
     private static final class ProcessRow extends JComponent implements ListCellRenderer<JavaProcess> {
         private JavaProcess process;
         private boolean selected;
@@ -1057,19 +1101,16 @@ final class InjectorWindow {
             Graphics2D g = smooth(graphics);
             int w = getWidth();
             int h = getHeight();
-            g.setColor(selected ? new Color(0x39, 0xFF, 0x14, 40) : new Color(CARD.getRed(), CARD.getGreen(), CARD.getBlue(), 220));
-            g.fillRoundRect(0, 3, w - 1, h - 7, 14, 14);
-            g.setColor(selected ? GLOW : CARD_EDGE);
-            g.drawRoundRect(0, 3, w - 1, h - 7, 14, 14);
+            box(g, 0, 3, w, h - 6, selected ? TINT : CARD, selected ? ACCENT : CARD_EDGE);
             int x = 16;
             if (process.minecraft()) {
                 g.setFont(getFont().deriveFont(Font.BOLD, 11F));
                 var chip = g.getFontMetrics();
                 String tag = "MINECRAFT";
                 int cw = chip.stringWidth(tag) + 14;
-                g.setColor(GLOW);
-                g.fillRoundRect(x, h / 2 - 9, cw, 18, 18, 18);
-                g.setColor(INK);
+                g.setColor(ACCENT);
+                g.fillRect(x, h / 2 - 9, cw, 18);
+                g.setColor(Color.WHITE);
                 g.drawString(tag, x + 7, h / 2 - 9 + (18 - chip.getHeight()) / 2 + chip.getAscent());
                 x += cw + 10;
             }

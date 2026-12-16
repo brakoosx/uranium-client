@@ -7,9 +7,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.GridLayout;
-import java.awt.geom.Ellipse2D;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -39,7 +37,6 @@ import javax.swing.SwingWorker;
  * compiled here: updates are ready-made builds from GitHub releases.
  */
 final class BuilderWindow {
-    private static final Color RED = new Color(0xFF5252);
     private final JFrame frame = new JFrame("Uranium Builder");
     private final Path home = home();
     private final Path minecraftDir = Path.of(System.getenv().getOrDefault("APPDATA", ""), ".minecraft");
@@ -47,8 +44,8 @@ final class BuilderWindow {
     private final JLabel latestLine = InjectorWindow.label("Checking GitHub...", Font.BOLD, 16, InjectorWindow.TEXT);
     private final JTextArea notes = new JTextArea();
     private final JLabel status = InjectorWindow.label(" ", Font.PLAIN, 13, InjectorWindow.SOFT);
-    private final InjectorWindow.Pill check = new InjectorWindow.Pill("Check", "", false);
-    private final InjectorWindow.Pill install = new InjectorWindow.Pill("Download & install", "", true);
+    private final InjectorWindow.FlatButton check = new InjectorWindow.FlatButton("Check", "", false);
+    private final InjectorWindow.FlatButton install = new InjectorWindow.FlatButton("Download & install", "", true);
     private final JPanel checks = new JPanel();
     private Updater.Release release;
 
@@ -95,7 +92,7 @@ final class BuilderWindow {
             protected void paintComponent(Graphics graphics) {
                 graphics.setColor(InjectorWindow.BAR);
                 graphics.fillRect(0, 0, getWidth(), getHeight());
-                graphics.setColor(InjectorWindow.GLOW_DIM);
+                graphics.setColor(InjectorWindow.ACCENT_DIM);
                 graphics.fillRect(0, getHeight() - 1, getWidth(), 1);
             }
         };
@@ -131,6 +128,7 @@ final class BuilderWindow {
         scroll.setOpaque(false);
         scroll.getViewport().setOpaque(false);
         scroll.setBorder(BorderFactory.createMatteBorder(1, 0, 1, 0, InjectorWindow.CARD_EDGE));
+        InjectorWindow.flatBar(scroll);
         card.add(scroll, BorderLayout.CENTER);
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         buttons.setOpaque(false);
@@ -165,31 +163,29 @@ final class BuilderWindow {
     }
 
     private static JLabel heading(String text) {
-        JLabel label = InjectorWindow.label(text, Font.BOLD, 13, InjectorWindow.GLOW);
+        JLabel label = InjectorWindow.label(text, Font.BOLD, 13, InjectorWindow.ACCENT_LIGHT);
         label.setHorizontalAlignment(SwingConstants.LEFT);
         label.setFont(label.getFont().deriveFont(java.util.Map.of(java.awt.font.TextAttribute.TRACKING, 0.08)));
         label.setText(text.toUpperCase(java.util.Locale.ROOT));
         return label;
     }
 
-    private static InjectorWindow.Pill tool(String title, String caption, Runnable action) {
-        InjectorWindow.Pill pill = new InjectorWindow.Pill(title, caption, false);
-        pill.setFont(pill.getFont().deriveFont(Font.BOLD, 14F));
-        pill.setPreferredSize(new Dimension(170, 74));
-        pill.addActionListener(event -> action.run());
-        return pill;
+    private static InjectorWindow.FlatButton tool(String title, String caption, Runnable action) {
+        InjectorWindow.FlatButton button = new InjectorWindow.FlatButton(title, caption, false);
+        button.setFont(button.getFont().deriveFont(Font.BOLD, 14F));
+        button.setPreferredSize(new Dimension(170, 74));
+        button.addActionListener(event -> action.run());
+        return button;
     }
 
-    /** One line of the setup check: a coloured dot and what it found. */
+    /** One line of the setup check: a coloured square and what it found. */
     private static JComponent checkRow(boolean ok, boolean warn, String text) {
-        Color dot = ok ? InjectorWindow.GLOW : warn ? InjectorWindow.AMBER : RED;
+        Color dot = ok ? InjectorWindow.ACCENT_LIGHT : warn ? InjectorWindow.AMBER : InjectorWindow.RED;
         JLabel label = new JLabel(text) {
             @Override
             protected void paintComponent(Graphics graphics) {
-                Graphics2D g = InjectorWindow.smooth(graphics);
-                g.setColor(dot);
-                g.fill(new Ellipse2D.Double(2, getHeight() / 2.0 - 4, 8, 8));
-                g.dispose();
+                graphics.setColor(dot);
+                graphics.fillRect(2, getHeight() / 2 - 4, 8, 8);
                 super.paintComponent(graphics);
             }
         };
@@ -336,7 +332,7 @@ final class BuilderWindow {
                 install.setEnabled(true);
                 if (have) {
                     latestLine.setText("You're up to date");
-                    latestLine.setForeground(InjectorWindow.GLOW);
+                    latestLine.setForeground(InjectorWindow.ACCENT_LIGHT);
                 } else if (newer) {
                     latestLine.setText("New: " + (latest.name().isBlank() ? latest.tag() : latest.name()));
                     latestLine.setForeground(InjectorWindow.AMBER);
@@ -372,10 +368,10 @@ final class BuilderWindow {
                 try {
                     Path jar = get();
                     status.setText("Installed " + tag(jar) + ". Open Uranium.exe to use it.");
-                    status.setForeground(InjectorWindow.GLOW);
+                    status.setForeground(InjectorWindow.ACCENT_LIGHT);
                     install.setVisible(false);
                     latestLine.setText("You're up to date");
-                    latestLine.setForeground(InjectorWindow.GLOW);
+                    latestLine.setForeground(InjectorWindow.ACCENT_LIGHT);
                     showInstalled();
                 } catch (InterruptedException exception) {
                     Thread.currentThread().interrupt();
