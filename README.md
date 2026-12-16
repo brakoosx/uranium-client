@@ -2,7 +2,7 @@
 
 Client for Minecraft 26.1.2 to 26.3 (Fabric). It injects into the game while it's running, no mods folder needed.
 
-![Uranium](lab/uranium-injector-manage.png)
+![Uranium](lab/uranium-injector.png)
 
 ## Download
 
