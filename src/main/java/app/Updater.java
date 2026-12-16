@@ -26,7 +26,7 @@ import java.util.jar.JarFile;
  * you is sent: it only reads public pages.
  */
 final class Updater {
-    static final String REPO = "issa-un/uranium-client";
+    static final String REPO = "brakoosx/uranium-client";
     private static final String AGENT = "Uranium-updater";
     private static final HttpClient HTTP = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(8))
