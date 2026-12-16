@@ -16,7 +16,8 @@ import net.minecraft.world.phys.EntityHitResult;
  * a slam any more).
  */
 final class HitSelect {
-    private static final long WAIT_MS = 600;
+    // Hold cap: a held hit older than this is dropped, never sent stale.
+    static final Num HOLD_CAP = Num.ms(500, 500, 1000);
     private static volatile boolean enabled;
     // Render thread only.
     private static int heldTargetId = -1;
@@ -54,7 +55,7 @@ final class HitSelect {
         LocalPlayer player = minecraft.player;
         long now = nowMs();
         Entity entity = player == null || minecraft.level == null ? null : minecraft.level.getEntity(heldTargetId);
-        if (!enabled || !(entity instanceof LivingEntity target) || !target.isAlive() || now - heldSinceMs > WAIT_MS
+        if (!enabled || !(entity instanceof LivingEntity target) || !target.isAlive() || now - heldSinceMs > HOLD_CAP.low()
                 || heldSlam && !slamReady(player)) {
             if (entity instanceof LivingEntity gone) {
                 UraniumLog.log("hit select: dropped the " + (heldSlam ? "slam" : "hit") + " on " + gone.getName().getString()

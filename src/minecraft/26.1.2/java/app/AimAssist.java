@@ -226,7 +226,8 @@ final class AimAssist {
         float[] want = angles(eye, spot);
         double yawOff = Mth.wrapDegrees(want[0] - player.getYRot());
         double pitchOff = vertical ? want[1] - player.getXRot() : 0;
-        double[] turn = mode == 2 ? human(yawOff, pitchOff, seconds) : simple(yawOff, pitchOff, seconds);
+        double[] turn = tracking == 1 ? wurst(yawOff, pitchOff, seconds)
+                : mode == 2 ? human(yawOff, pitchOff, seconds) : simple(yawOff, pitchOff, seconds);
         if (drift > 0) {
             // Drift Lock: up to three times as far this frame, never past them.
             double off = Math.hypot(yawOff, pitchOff);
@@ -281,6 +282,33 @@ final class AimAssist {
      * Simple: speeds up over about a tenth of a second, and as it gets close wants less and
      * less speed (9 times the degrees left, per second), so it eases onto them.
      */
+    private static final String[] TRACKING = {"Normal", "Wurst"};
+    // Tracking: Normal (the Aim mode's own moves) or Wurst (Wurst client's aim assist: a
+    // fixed top speed on each axis, every frame, no speeding up or easing in).
+    private static volatile int tracking;
+
+    /** Wurst-style: turns toward them at up to the top Speed, yaw and pitch each capped on their own. */
+    private static double[] wurst(double yawOff, double pitchOff, double seconds) {
+        double max = PlayStyle.speed(topSpeed) * seconds;
+        return new double[] {Math.max(-max, Math.min(max, yawOff)), Math.max(-max, Math.min(max, pitchOff))};
+    }
+
+    static int tracking() {
+        return tracking;
+    }
+
+    static void setTracking(int value) {
+        tracking = Math.floorMod(value, TRACKING.length);
+    }
+
+    static void cycleTracking() {
+        setTracking(tracking + 1);
+    }
+
+    static String trackingLabel() {
+        return TRACKING[tracking];
+    }
+
     private static double[] simple(double yawOff, double pitchOff, double seconds) {
         double off = Math.hypot(yawOff, pitchOff);
         if (off < 0.05 || seconds <= 0) {
@@ -406,12 +434,12 @@ final class AimAssist {
     }
 
     /** Their hitbox where it is drawn this frame (smooth between ticks). */
-    private static AABB drawnBox(Player target, float partial) {
+    static AABB drawnBox(Player target, float partial) {
         return target.getBoundingBox().move(target.getPosition(partial).subtract(target.position()));
     }
 
     /** Distance from your eyes to the nearest point of the box: your reach to it. */
-    private static double reach(Vec3 eye, AABB box) {
+    static double reach(Vec3 eye, AABB box) {
         return eye.distanceTo(clampInto(eye, box, 0));
     }
 
@@ -430,7 +458,7 @@ final class AimAssist {
         };
     }
 
-    private static Vec3 clampInto(Vec3 point, AABB box, double inset) {
+    static Vec3 clampInto(Vec3 point, AABB box, double inset) {
         double ix = Math.min(inset, box.getXsize() / 2);
         double iy = Math.min(inset, box.getYsize() / 2);
         double iz = Math.min(inset, box.getZsize() / 2);
@@ -440,13 +468,13 @@ final class AimAssist {
                 Mth.clamp(point.z, box.minZ + iz, box.maxZ - iz));
     }
 
-    private static double angleOff(LocalPlayer player, Vec3 eye, Vec3 point) {
+    static double angleOff(LocalPlayer player, Vec3 eye, Vec3 point) {
         float[] want = angles(eye, point);
         return Math.hypot(Mth.wrapDegrees(want[0] - player.getYRot()), want[1] - player.getXRot());
     }
 
     /** No block between your eyes and the spot. */
-    private static boolean canSee(Minecraft minecraft, LocalPlayer player, Vec3 eye, Vec3 point) {
+    static boolean canSee(Minecraft minecraft, LocalPlayer player, Vec3 eye, Vec3 point) {
         return minecraft.level.clip(new ClipContext(eye, point, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE,
                 player)).getType() == HitResult.Type.MISS;
     }
@@ -470,8 +498,10 @@ final class AimAssist {
         // a slow breathe, so it reads as "on" without being loud
         int alpha = 0x50 + (int) (0x30 * (0.5 + 0.5 * Math.sin(System.nanoTime() / 2.5E8)));
         for (int slot = 0; slot < 9; slot++) {
-            if (!SpearDash.isSpear(player.getInventory().getItem(slot))) {
-                continue;
+            net.minecraft.world.item.ItemStack stack = player.getInventory().getItem(slot);
+            if (!SpearDash.isSpear(stack) && !stack.is(net.minecraft.tags.ItemTags.SWORDS)
+                    && !(stack.getItem() instanceof net.minecraft.world.item.AxeItem)) {
+                continue; // glows your spears, swords and axes while Aim Assist is on
             }
             int x = left + slot * 20 + 2;
             graphics.fill(x - 1, top - 1, x + 17, top + 17, (alpha << 24) | 0xFFC21A);
@@ -525,6 +555,23 @@ final class AimAssist {
 
     /** Whether the key lets the helper work right now. */
     private static boolean keyActive(Minecraft minecraft) {
+        // Tabbed out (Alt+Tab): never on, and a toggle press that led to it doesn't count.
+        boolean focused = minecraft.isWindowActive();
+        if (pendingToggle) {
+            boolean down = mouseButton >= 0
+                    ? GLFW.glfwGetMouseButton(minecraft.getWindow().handle(), mouseButton) == GLFW.GLFW_PRESS
+                    : keyCode >= 0 && Mc.isKeyDown(minecraft, keyCode);
+            if (!focused) {
+                pendingToggle = false;
+            } else if (!down) {
+                pendingToggle = false;
+                toggledOn = !toggledOn;
+                SpearDash.setStatus(toggledOn ? "Aim Assist on" : "Aim Assist off");
+            }
+        }
+        if (!focused) {
+            return false;
+        }
         return switch (keyMode) {
             case 1 -> toggledOn;
             case 2 -> true;
@@ -539,9 +586,11 @@ final class AimAssist {
         if (!enabled || keyMode != 1 || Mc.screen(minecraft) != null) {
             return;
         }
-        toggledOn = !toggledOn;
-        SpearDash.setStatus(toggledOn ? "Aim Assist on" : "Aim Assist off");
+        // Flips when you let go, so Alt+Tab (the window loses focus first) never turns it on.
+        pendingToggle = true;
     }
+
+    private static volatile boolean pendingToggle;
 
     /** Logs what the helper is doing, when that changes or once a second while it keeps on. */
     private static void note(String what, long now) {
@@ -554,7 +603,7 @@ final class AimAssist {
     }
 
     /** The view {yaw, pitch} from the eye to the point. */
-    private static float[] angles(Vec3 eye, Vec3 point) {
+    static float[] angles(Vec3 eye, Vec3 point) {
         Vec3 to = point.subtract(eye);
         return new float[] {
             (float) Math.toDegrees(Math.atan2(-to.x, to.z)),

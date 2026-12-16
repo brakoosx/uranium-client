@@ -57,12 +57,12 @@ final class TargetStrafe {
         boolean plusHeld = WTap.physicallyDown(minecraft, plus);
         boolean minusHeld = WTap.physicallyDown(minecraft, minus);
         if (plusHeld || minusHeld) {
-            plus.setDown(plusHeld);
-            minus.setDown(minusHeld);
+            Mc.key(minecraft, plus, plusHeld);
+            Mc.key(minecraft, minus, minusHeld);
             return;
         }
-        plus.setDown(share > AXIS);
-        minus.setDown(share < -AXIS);
+        Mc.key(minecraft, plus, share > AXIS);
+        Mc.key(minecraft, minus, share < -AXIS);
     }
 
     private static boolean falling(LocalPlayer player) {
@@ -100,7 +100,7 @@ final class TargetStrafe {
         steering = false;
         Options options = minecraft.options;
         for (KeyMapping key : new KeyMapping[] {options.keyUp, options.keyDown, options.keyLeft, options.keyRight}) {
-            key.setDown(WTap.physicallyDown(minecraft, key));
+            Mc.key(minecraft, key, WTap.physicallyDown(minecraft, key));
         }
     }
 

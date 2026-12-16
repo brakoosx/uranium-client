@@ -43,7 +43,8 @@ final class CrossbowCart {
     private static final double ABOVE_LINE = 0.1;
     private static final long TICK_MS = 50;
     // How long the bow is drawn: the least the game shoots (3 ticks) plus one for the server.
-    private static final int DRAW_TICKS = 4;
+    // One more than 1.8's 3, plus one, so a laggy server still counts a full shot.
+    private static final int DRAW_TICKS = 5;
     // A fix when your mouse moved the aim back under the line: short, but still one glide.
     private static final long FIX_MS = 90;
     private static volatile boolean enabled;
@@ -463,7 +464,7 @@ final class CrossbowCart {
         }
         pickupSpot = null; // a new cart started: the lava stays
         if (jumpHeldMs > 0 && now() - jumpHeldMs > 60) {
-            minecraft.options.keyJump.setDown(WTap.physicallyDown(minecraft, minecraft.options.keyJump));
+            Mc.key(minecraft, minecraft.options.keyJump, WTap.physicallyDown(minecraft, minecraft.options.keyJump));
             jumpHeldMs = 0;
         }
         if (step != Step.BOW_DRAW) {
@@ -647,6 +648,7 @@ final class CrossbowCart {
 
     /** A turn by the Look setting: Smooth, one even turn; Stutter, quick jumps. */
     private static void turnTo(float yaw, float pitch, long ms) {
+        ms = Math.max(30, Math.round(ms / Cart.speed()));
         if (smoothLook) {
             AIM.glide(yaw, pitch, ms);
         } else {
@@ -700,7 +702,8 @@ final class CrossbowCart {
             SpearDash.setStatus("Cart down, bow out");
             return;
         }
-        if (player.getProjectile(player.getMainHandItem()).isEmpty()) {
+        // The bow's slot, not your hand: in Macro mode the switch lands on the next tick.
+        if (player.getProjectile(player.getInventory().getItem(bow)).isEmpty()) {
             step = null;
             SpearDash.setStatus("No arrows for the bow");
             UraniumLog.log("crossbow cart: no bow shot, no arrows");
@@ -716,12 +719,28 @@ final class CrossbowCart {
         if (aim != null) {
             AIM.glide(Mth.wrapDegrees(aim[0] - player.getYRot()), aim[1] - player.getXRot(), DRAW_TICKS * TICK_MS - 40);
         }
+        bowPullTick = player.tickCount;
         next(Step.BOW_DRAW, 0);
     }
+
+    private static int bowPullTick;
 
     /** Holds the draw; lets go once it is drawn long enough and the aim has arrived. */
     private static void drawBow(Minecraft minecraft, LocalPlayer player) {
         if (!player.isUsingItem()) {
+            if (player.tickCount - bowPullTick <= 4 && player.getMainHandItem().is(Items.BOW)) {
+                // The draw hasn't started yet (a macro switch or click still landing): keep
+                // right-click held, and start it ourselves once the bow is in hand.
+                minecraft.options.keyUse.setDown(true);
+                if (player.tickCount - bowPullTick >= 2) {
+                    minecraft.gameMode.useItem(player, InteractionHand.MAIN_HAND);
+                }
+                return;
+            }
+            if (player.tickCount - bowPullTick <= 4) {
+                minecraft.options.keyUse.setDown(true);
+                return; // the bow isn't in hand yet
+            }
             minecraft.options.keyUse.setDown(WTap.physicallyDown(minecraft, minecraft.options.keyUse));
             step = null;
             UraniumLog.log("crossbow cart: the bow stopped drawing");
@@ -948,7 +967,12 @@ final class CrossbowCart {
             AIM.stop();
             AIM.shake(0.8F, 140); // the bow (if any) glides on its own
         }
+        guardFailed = false;
         guardCell = placed ? planGuard(minecraft, player) : null;
+        if (guardFailed) {
+            bailGuard(minecraft, player);
+            return;
+        }
         pillared = false;
         boolean blocked = guardCell == null && placed && shoot && player.onGround()
                 && !clearsFrom(minecraft, player, player.getEyePosition());
@@ -1334,7 +1358,7 @@ final class CrossbowCart {
     private static long stepDelay(LocalPlayer player) {
         double speed = player.getDeltaMovement().length();
         double factor = speed <= NORMAL_SPEED ? 1 : Math.max(0.2, NORMAL_SPEED / speed);
-        double ms = DELAY.pick() * factor;
+        double ms = DELAY.pick() * factor / Cart.speed();
         if (simple) {
             ms = ms * 0.5 + java.util.concurrent.ThreadLocalRandom.current().nextGaussian() * 10;
         }
@@ -1687,7 +1711,8 @@ final class CrossbowCart {
         }
         int slot = AntiCart.blockSlot(player);
         if (slot < 0) {
-            UraniumLog.log("crossbow cart: no block for the guard, shooting without it");
+            UraniumLog.log("crossbow cart: no block for the guard, bailing (the blast would hurt you too much)");
+            guardFailed = true;
             return null;
         }
         double dx = player.getX() - (spot.getX() + 0.5);
@@ -1712,7 +1737,8 @@ final class CrossbowCart {
                 || AutoWeb.reactsToUse(minecraft.level.getBlockState(ground).getBlock())
                 || !player.isWithinBlockInteractionRange(ground, 0.0)
                 || BucketUse.aimAtFace(minecraft, player, ground, Direction.UP) == null) {
-            UraniumLog.log("crossbow cart: no room for the guard's block, shooting without it");
+            UraniumLog.log("crossbow cart: no room for the guard's block, bailing (the blast would hurt you too much)");
+            guardFailed = true;
             return null;
         }
         guardSlot = slot;
@@ -1723,10 +1749,27 @@ final class CrossbowCart {
         return cell;
     }
 
+    // The guard was needed (low health, or the blast would pop you) but couldn't go down.
+    private static boolean guardFailed;
+
+    /**
+     * Bails on this cart: the guard couldn't go down and the shot would blow you up with it,
+     * so no shot and no second try. The cart stays on its rail; your hotbar goes back to the
+     * weapon you'd use next.
+     */
+    private static void bailGuard(Minecraft minecraft, LocalPlayer player) {
+        step = null;
+        AIM.stop();
+        guardCell = null;
+        reshootAtMs = 0;
+        SpearDash.setStatus("Cart bailed: no guard");
+        UraniumLog.log("crossbow cart: bailed, the guard failed and the blast would hurt you");
+    }
+
     /** The block out, the view onto the ground where it goes. */
     private static void startGuard(Minecraft minecraft, LocalPlayer player) {
         if (AntiCart.blockSlot(player) < 0 || !minecraft.level.getBlockState(guardCell).canBeReplaced()) {
-            next(Step.FLINT, 0);
+            bailGuard(minecraft, player);
             return;
         }
         guardSlot = AntiCart.blockSlot(player);
@@ -1750,11 +1793,11 @@ final class CrossbowCart {
         }
         BlockHitResult top = new BlockHitResult(guardPoint, Direction.UP, guardCell.below(), false);
         boolean placed = Cart.use(minecraft, player, guardSlot, top);
-        if (!placed && Cart.offTarget && lookAgain(player, clearFloorPoint(minecraft, player, guardCell, guardCell.getY()),
-                "guard's spot")) {
+        UraniumLog.log("crossbow cart: guard block at " + guardCell.toShortString() + (placed ? "" : " refused"));
+        if (!placed) {
+            bailGuard(minecraft, player); // no second try: no shot without the guard
             return;
         }
-        UraniumLog.log("crossbow cart: guard block at " + guardCell.toShortString() + (placed ? "" : " refused"));
         expectedSlot = Cart.heldSlot(player);
         next(placed ? Step.JUMP : Step.FLINT, TICK_MS);
     }
@@ -1770,7 +1813,7 @@ final class CrossbowCart {
             }
         }
         if (player.onGround()) {
-            minecraft.options.keyJump.setDown(true);
+            Mc.key(minecraft, minecraft.options.keyJump, true);
             jumpHeldMs = now();
             UraniumLog.log("crossbow cart: jump, the shot goes over the guard");
         }
@@ -1824,7 +1867,7 @@ final class CrossbowCart {
         pillarCell = player.blockPosition();
         pillarStartY = player.getY();
         pillarMs = now();
-        minecraft.options.keyJump.setDown(true);
+        Mc.key(minecraft, minecraft.options.keyJump, true);
         jumpHeldMs = now();
         int slot = AntiCart.blockSlot(player);
         Cart.select(minecraft, player, slot);
@@ -2121,6 +2164,11 @@ final class CrossbowCart {
     private static boolean offhandLoaded(LocalPlayer player) {
         ItemStack stack = player.getOffhandItem();
         return stack.is(Items.CROSSBOW) && CrossbowItem.isCharged(stack);
+    }
+
+    /** When Crossbow Cart last fired (ms), for Inventory crossbow. */
+    static long lastShotMs() {
+        return lastShotMs;
     }
 
     /** True for a short while after Crossbow Cart fired (Bow Cart leaves that arrow alone). */

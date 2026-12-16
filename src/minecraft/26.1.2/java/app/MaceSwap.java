@@ -19,6 +19,20 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
  * else a Breach mace, else any mace. Hits you already make with that mace, hits into a
  * shield raised toward you (they would waste the slam) and a second attack on the same
  * target right after are left alone.
+ *
+ * Ground hits (Breach on ground): jump crits and small drops, not a slam worth Density, swap
+ * in your Breach mace instead, but only on a target wearing Breach from armor or more. The
+ * same-packet swap keeps your sword's damage and attack speed and takes the mace's
+ * enchantments: Breach ignores 60% of their armor but your sword's Sharpness is lost, so it
+ * wins on armored players (netherite: about 8.7 for a jump crit against 4.8) and loses on
+ * bare ones (12 against 15). Big drops, wind charge launches and elytra slams stay Density.
+ *
+ * Preswap, for servers that turned that same-packet swap off (they only count the item you
+ * really held): while you fall onto someone, or dive at them on an elytra, the mace is
+ * selected for real once they're within Preswap range, so it's in your hand before the hit.
+ * Only when the drop will be worth a slam (WORTH_FALL by the time you reach them). Once the
+ * drop is over (you land, or the hit resets your fall) your old slot comes back, unless you
+ * picked another slot yourself meanwhile or Swap back is off.
  */
 final class MaceSwap {
     // A mace hit is a slam once you have fallen more than this (MaceItem.canSmashAttack).
@@ -29,6 +43,15 @@ final class MaceSwap {
     // 3.8-block slam did 3.4 health and a 5.4-block one 9.6 (logged in fights).
     static final double WORTH_FALL = 4.5;
     private static volatile boolean enabled;
+    private static volatile boolean preswap;
+    private static volatile boolean swapBack = true;
+    private static volatile boolean groundBreach = true;
+    static final Num BREACH_ARMOR = Num.value(14, 20, 1, " armor");
+    static final Num PRESWAP_RANGE = Num.tenths(5.0, 12, " blocks");
+    // Render thread only: the slot a preswap came from (-1: none), the mace, and when.
+    private static int preswapFrom = -1;
+    private static int preswapMace = -1;
+    private static long preswapAtMs;
     // The last swap, on the network thread only.
     private static int lastTargetId = -1;
     private static long lastSwapMs;
@@ -67,6 +90,21 @@ final class MaceSwap {
         if (mace < 0) {
             return -1;
         }
+        // On the ground (a crit, a small drop): the Breach mace, if their armor makes it worth it.
+        if (groundBreach && player.fallDistance < WORTH_FALL && !player.isFallFlying()) {
+            int breach = findMace(player, Enchantments.BREACH);
+            if (breach >= 0 && target.getArmorValue() >= BREACH_ARMOR.low()) {
+                if (breach == heldSlot) {
+                    MaceLog.attack(minecraft, target, breach, heldSlot, "already held (Breach, ground hit)");
+                    return -1;
+                }
+                lastTargetId = target.getId();
+                lastSwapMs = now;
+                MaceLog.attack(minecraft, target, breach, heldSlot, "swapped in (Breach, ground hit, armor "
+                        + target.getArmorValue() + ")");
+                return breach;
+            }
+        }
         // Only a slam worth more than about 3 hearts gets the mace: a plain mace hit or a short
         // drop does next to nothing through armor, less than the weapon you hold.
         if (player.fallDistance < WORTH_FALL || player.isFallFlying()) {
@@ -89,6 +127,127 @@ final class MaceSwap {
         lastSwapMs = now;
         MaceLog.attack(minecraft, target, mace, heldSlot, "swapped in");
         return mace;
+    }
+
+    /** From the input loop: the preswap, and the swap back once the drop is over. */
+    static void update(Minecraft minecraft) {
+        LocalPlayer player = minecraft.player;
+        if (player == null || minecraft.level == null) {
+            preswapFrom = -1;
+            return;
+        }
+        long now = System.nanoTime() / 1_000_000;
+        int held = player.getInventory().getSelectedSlot();
+        if (preswapFrom >= 0) {
+            boolean over = player.onGround() || player.isInWater() || now - preswapAtMs > 4000
+                    || !player.isFallFlying() && player.fallDistance < 1 && now - preswapAtMs > 150;
+            if (over) {
+                if (swapBack && held == preswapMace && preswapFrom != held && Mc.screen(minecraft) == null) {
+                    player.getInventory().setSelectedSlot(preswapFrom);
+                    UraniumLog.log("mace swap: preswap over, back to hotbar " + (preswapFrom + 1));
+                }
+                preswapFrom = -1;
+            }
+            return;
+        }
+        if (!enabled || !preswap || Mc.screen(minecraft) != null || !Settings.combatAllowed(minecraft)) {
+            return;
+        }
+        boolean diving = player.isFallFlying() && player.getDeltaMovement().y < -0.3;
+        boolean falling = !player.isFallFlying() && !player.onGround() && player.getDeltaMovement().y < 0
+                && player.fallDistance > SMASH_FALL_DISTANCE;
+        if (!diving && !falling) {
+            return;
+        }
+        // Diving on an elytra ends in a slam once Elytra Mace takes it off: Density first then too.
+        int density = findMace(player, Enchantments.DENSITY);
+        int mace = density >= 0 && (diving || isSlam(player)) ? density : bestMace(player);
+        if (mace < 0 || mace == held) {
+            return;
+        }
+        LivingEntity target = targetBelow(minecraft, player, PRESWAP_RANGE.tenths());
+        if (target == null) {
+            return;
+        }
+        // Only if the fall by the time you reach them will be worth the mace.
+        double fallAtHit = player.fallDistance + Math.max(0, player.getY() - target.getBoundingBox().maxY);
+        if (fallAtHit < WORTH_FALL) {
+            return;
+        }
+        preswapFrom = held;
+        preswapMace = mace;
+        preswapAtMs = now;
+        player.getInventory().setSelectedSlot(mace);
+        String kind = describe(player.getInventory().getItem(mace));
+        SpearDash.setStatus("Preswap: " + kind);
+        UraniumLog.log(String.format(java.util.Locale.ROOT, "mace swap: preswap to %s %d (%s onto %s, %.1f blocks away)",
+                kind, mace + 1, diving ? "diving" : "falling", target.getName().getString(),
+                Math.sqrt(target.getBoundingBox().distanceToSqr(player.position()))));
+    }
+
+    /** The nearest player or mob under you (or ahead and under you), within range now or a moment from now. */
+    static LivingEntity targetBelow(Minecraft minecraft, LocalPlayer player, double range) {
+        net.minecraft.world.phys.Vec3 here = player.position();
+        net.minecraft.world.phys.Vec3 soon = here.add(player.getDeltaMovement().scale(5));
+        LivingEntity best = null;
+        double bestDistance = range * range;
+        for (net.minecraft.world.entity.Entity entity : minecraft.level.getEntities(player,
+                player.getBoundingBox().inflate(range + 3))) {
+            if (!(entity instanceof LivingEntity living) || !living.isAlive() || living.isRemoved()
+                    || living instanceof net.minecraft.world.entity.decoration.ArmorStand) {
+                continue;
+            }
+            if (living instanceof net.minecraft.world.entity.player.Player other
+                    && (other.isSpectator() || other.isCreative() || UraniumHud.isFriend(other))) {
+                continue;
+            }
+            net.minecraft.world.phys.AABB box = living.getBoundingBox();
+            if (box.maxY > here.y + 0.5) {
+                continue; // not below you
+            }
+            double distance = Math.min(box.distanceToSqr(here), box.distanceToSqr(soon));
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                best = living;
+            }
+        }
+        return best;
+    }
+
+    static boolean isPreswap() {
+        return preswap;
+    }
+
+    static void setPreswap(boolean on) {
+        preswap = on;
+    }
+
+    static void togglePreswap() {
+        preswap = !preswap;
+    }
+
+    static boolean isGroundBreach() {
+        return groundBreach;
+    }
+
+    static void setGroundBreach(boolean on) {
+        groundBreach = on;
+    }
+
+    static void toggleGroundBreach() {
+        groundBreach = !groundBreach;
+    }
+
+    static boolean isSwapBack() {
+        return swapBack;
+    }
+
+    static void setSwapBack(boolean on) {
+        swapBack = on;
+    }
+
+    static void toggleSwapBack() {
+        swapBack = !swapBack;
     }
 
     /** After AttackHook sent an attack with the mace, on the render thread. */
@@ -168,5 +327,6 @@ final class MaceSwap {
     /** Turns the module off when this injection is unloaded. */
     static void reset() {
         enabled = false;
+        preswapFrom = -1;
     }
 }

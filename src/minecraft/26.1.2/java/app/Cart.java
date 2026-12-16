@@ -360,4 +360,80 @@ final class Cart {
         SpearDash.sendSelectedSlot(minecraft, false);
         InputLoop.stopGuard();
     }
+
+    // Sequence speed: how fast the cart modules go through their steps. Hold a TNT cart and
+    // scroll to change it; 1x is the normal pace, 2x twice as fast, 0.25x four times slower.
+    private static final double[] SPEEDS = {0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3};
+    private static volatile int speedIndex = 3;
+
+    /** The items a cart uses: TNT cart, crossbow, bow, flint and steel. */
+    private static boolean cartItem(ItemStack stack) {
+        return stack.is(net.minecraft.world.item.Items.TNT_MINECART) || stack.is(net.minecraft.world.item.Items.CROSSBOW)
+                || stack.is(net.minecraft.world.item.Items.BOW) || stack.is(net.minecraft.world.item.Items.FLINT_AND_STEEL);
+    }
+
+    static double speed() {
+        return SPEEDS[speedIndex];
+    }
+
+    static int speedIndex() {
+        return speedIndex;
+    }
+
+    static void setSpeedIndex(int index) {
+        speedIndex = Math.max(0, Math.min(SPEEDS.length - 1, index));
+    }
+
+    static void cycleSpeed() {
+        speedIndex = (speedIndex + 1) % SPEEDS.length;
+    }
+
+    static String speedLabel() {
+        double s = speed();
+        return (s == Math.rint(s) ? String.valueOf((int) s) : String.valueOf(s)) + "x";
+    }
+
+    /**
+     * A scroll from the mouse: while you hold a TNT cart with a cart module on (no screen
+     * open), it changes the sequence speed instead of your hotbar slot. True if it was used.
+     */
+    static boolean onScroll(net.minecraft.client.Minecraft minecraft, double amount) {
+        net.minecraft.client.player.LocalPlayer player = minecraft.player;
+        boolean rightHeld = player != null && org.lwjgl.glfw.GLFW.glfwGetMouseButton(minecraft.getWindow().handle(),
+                org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_RIGHT) == org.lwjgl.glfw.GLFW.GLFW_PRESS;
+        if (rightHeld && amount != 0 && Mc.screen(minecraft) == null && !CrossbowCart.isBusy() && !BowCart.isBusy()
+                && player.getMainHandItem().is(net.minecraft.tags.ItemTags.SWORDS)) {
+            // Sword in hand, holding right-click: scroll up turns Trigger Bot on, down off.
+            TriggerBot.setEnabled(amount > 0);
+            String text = "Trigger Bot " + (amount > 0 ? "on" : "off");
+            SpearDash.setStatus(text);
+            minecraft.gui.setOverlayMessage(net.minecraft.network.chat.Component.literal(text), false);
+            Settings.save(minecraft);
+            return true;
+        }
+        if (player != null && amount != 0 && Mc.screen(minecraft) == null && isRail(player.getMainHandItem())
+                && !CrossbowCart.isBusy() && !BowCart.isBusy()
+                && org.lwjgl.glfw.GLFW.glfwGetMouseButton(minecraft.getWindow().handle(),
+                        org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_RIGHT) == org.lwjgl.glfw.GLFW.GLFW_PRESS) {
+            // Your rail slot selected in the hotbar, holding right-click: scroll up turns
+            // Crossbow Cart (High Tier) on, scroll down turns it off (the slot stays).
+            CrossbowCart.setEnabled(amount > 0);
+            String text = "High Tier cart " + (amount > 0 ? "on" : "off");
+            SpearDash.setStatus(text);
+            minecraft.gui.setOverlayMessage(net.minecraft.network.chat.Component.literal(text), false);
+            Settings.save(minecraft);
+            return true;
+        }
+        if (player == null || Mc.screen(minecraft) != null || amount == 0
+                || !(CrossbowCart.isEnabled() || BowCart.isEnabled())
+                || !rightHeld || !(CrossbowCart.isBusy() || BowCart.isBusy() || cartItem(player.getMainHandItem()))) {
+            return false; // only mid-cart, or with a cart item in hand
+        }
+        setSpeedIndex(speedIndex + (amount > 0 ? 1 : -1));
+        SpearDash.setStatus("Cart speed " + speedLabel());
+        minecraft.gui.setOverlayMessage(net.minecraft.network.chat.Component.literal("Cart speed " + speedLabel()),
+                false);
+        Settings.save(minecraft);
+        return true;
+    }
 }

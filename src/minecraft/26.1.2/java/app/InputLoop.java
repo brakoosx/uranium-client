@@ -48,6 +48,20 @@ final class InputLoop {
     private static GLFWScrollCallback ownScrollCallback;
     private static GLFWKeyCallback previousKeyCallback;
     private static GLFWMouseButtonCallback previousMouseCallback;
+
+    /**
+     * Sends a mouse button event down the same path as your mouse: Uranium's own click hooks,
+     * then the game and every mod hooked into it (CPS counters count it). False if Uranium's
+     * mouse hook isn't in. Render thread, like the real events.
+     */
+    static boolean sendMouse(Minecraft minecraft, int button, int action) {
+        GLFWMouseButtonCallback callback = ownMouseCallback;
+        if (callback == null || !mouseEventsInstalled) {
+            return false;
+        }
+        callback.invoke(minecraft.getWindow().handle(), button, action, 0);
+        return true;
+    }
     private static GLFWScrollCallback previousScrollCallback;
     private static volatile boolean userPickedSlot;
     private static int guardPreviousSlot = -1;
@@ -123,6 +137,9 @@ final class InputLoop {
         try {
             if (ownScrollCallback == null) {
                 ownScrollCallback = GLFWScrollCallback.create((handle, xOffset, yOffset) -> {
+                    if (active && Cart.onScroll(minecraft, yOffset)) {
+                        return; // holding a cart: the scroll set the cart speed
+                    }
                     if (active && Mc.screen(minecraft) == null) {
                         userPickedSlot = true;
                     }
@@ -174,15 +191,55 @@ final class InputLoop {
         MaceLog.reset();
         TriggerBot.reset();
         AimAssist.reset();
+        AimLock.reset();
+        AutoBow.reset();
+        DragClick.reset();
+        FastUse.reset();
+        RouteRecorder.reset();
+        CropBreaker.reset();
+        SkyBlockChat.reset();
+        SkyBlock.reset();
+        SkyBlockMode.reset();
         AimRecorder.stop();
         CrossbowCart.reset();
         BowCart.reset();
         CartRefill.reset();
         PopChams.reset();
+        BlockSearch.reset();
+        FreeCam.reset();
+        NoDebuffs.reset();
+        EntitySearch.reset();
+        Macros.reset();
+        ModuleBinds.reset();
+        WeaponGlow.reset();
+        WorldAtlas.reset();
+        BaseFinder.reset();
+        ChunkTrails.reset();
+        HighwayHelper.reset();
+        Archive.reset();
+        ChunkScanner.reset();
+        BaseGuard.reset();
+        AutoReconnect.reset();
+        NoFall.reset();
+        Flight.reset();
+        AnchorCrystal.reset();
+        SpearMace.reset();
+        Reach.reset();
         CrossbowReload.reset(minecraft);
         DamageParticles.reset();
         MinimalHud.reset();
         ArmorHud.reset();
+        PvpHud.reset();
+        AutoPot.reset();
+        PotRefill.reset();
+        AutoJump.reset();
+        OldHitBot.reset();
+        PvpKeys.reset();
+        PvpAuto.reset();
+        PotChain.reset();
+        SwordBlock.reset();
+        InvCrossbow.reset();
+        AutoArmor.reset();
         AntiCart.reset();
         PlayStyle.reset();
         SlamMeter.reset();
@@ -193,6 +250,7 @@ final class InputLoop {
         CombatAlerts.reset();
         KillAura.reset();
         HitWheels.reset(minecraft);
+        HealthTags.reset();
         WebEscape.reset();
         AutoWeb.reset();
         MlgWater.reset();
@@ -246,6 +304,10 @@ final class InputLoop {
     private static boolean onKeyPressed(Minecraft minecraft, int key, int scancode, int mods) {
         try {
             KeyEvent event = new KeyEvent(key, scancode, mods);
+            if (SkyBlockChat.onChatEnter(minecraft, key)) {
+                return true; // a ?question: answered on your screen, never sent
+            }
+            RouteRecorder.onKey(minecraft, key);
             if (key == NUMPAD_8_KEY) {
                 toggleGui(minecraft);
                 return false;
@@ -297,6 +359,18 @@ final class InputLoop {
                     && QuickThrow.activate(minecraft)) {
                 consumed = true;
             }
+            if (!consumed && PotRefill.mouseButton() < 0 && key >= 0 && key == PotRefill.keyCode()
+                    && PotRefill.activate(minecraft)) {
+                consumed = true;
+            }
+            if (!consumed && PvpKeys.healMouse() < 0 && key >= 0 && key == PvpKeys.healKey()
+                    && PvpKeys.activateHeal(minecraft)) {
+                consumed = true;
+            }
+            if (!consumed && PvpKeys.rodMouse() < 0 && key >= 0 && key == PvpKeys.rodKey()
+                    && PvpKeys.activateRod(minecraft)) {
+                consumed = true;
+            }
             if (AimAssist.mouseButton() < 0 && key >= 0 && key == AimAssist.keyCode()) {
                 AimAssist.onKey(minecraft);
             }
@@ -326,6 +400,9 @@ final class InputLoop {
     private static boolean onMousePressed(Minecraft minecraft, int button, int mods) {
         try {
             MouseButtonEvent event = new MouseButtonEvent(0, 0, new MouseButtonInfo(button, mods));
+            if (minecraft.options.keyUse.matchesMouse(event) && AnchorCrystal.eatsUse(minecraft)) {
+                return true; // a fast click mid-sequence would land on glowstone, a crystal or obsidian
+            }
             if (toggleHudModule(minecraft, UraniumHud.toggleFor(-1, button))) {
                 return true;
             }
@@ -350,6 +427,15 @@ final class InputLoop {
                 consumed = true;
             }
             if (!consumed && button == QuickThrow.mouseButton() && QuickThrow.activate(minecraft)) {
+                consumed = true;
+            }
+            if (!consumed && button >= 0 && button == PotRefill.mouseButton() && PotRefill.activate(minecraft)) {
+                consumed = true;
+            }
+            if (!consumed && button >= 0 && button == PvpKeys.healMouse() && PvpKeys.activateHeal(minecraft)) {
+                consumed = true;
+            }
+            if (!consumed && button >= 0 && button == PvpKeys.rodMouse() && PvpKeys.activateRod(minecraft)) {
                 consumed = true;
             }
             if (button == AimAssist.mouseButton()) {
@@ -400,9 +486,13 @@ final class InputLoop {
     private static boolean attackClick(Minecraft minecraft) {
         WTap.onAttackClick(minecraft);
         Utilities.onAttackClick(minecraft);
-        return AutoStun.handleAttackClick(minecraft) || HitSelect.onAttackClick(minecraft)
-                || ReachSwap.handleAttackClick(minecraft) || AutoWeapon.onAttackClick(minecraft)
-                || KnockbackDisplacement.onAttackClick(minecraft);
+        String took = AutoStun.handleAttackClick(minecraft) ? "Auto Stun"
+                : HitSelect.onAttackClick(minecraft) ? "Hit Select"
+                : ReachSwap.handleAttackClick(minecraft) ? "Reach Swap"
+                : AutoWeapon.onAttackClick(minecraft) ? "Auto Weapon"
+                : KnockbackDisplacement.onAttackClick(minecraft) ? "Knockback Displacement" : null;
+        DragClick.swallowedBy(took);
+        return took != null;
     }
 
     private static boolean shieldBreak(Minecraft minecraft) {
@@ -505,10 +595,24 @@ final class InputLoop {
         guard("AutoWeapon", () -> AutoWeapon.update(minecraft));
         guard("ReachSwap", () -> ReachSwap.update(minecraft));
         guard("QuickThrow", () -> QuickThrow.update(minecraft));
+        guard("AutoPot", () -> AutoPot.update(minecraft));
+        guard("AutoJump", () -> AutoJump.update(minecraft));
+        guard("OldHitBot", () -> OldHitBot.update(minecraft));
+        guard("PvpKeys", () -> PvpKeys.update(minecraft));
+        guard("PvpAuto", () -> PvpAuto.update(minecraft));
+        guard("PotChain", () -> PotChain.update(minecraft));
+        guard("Calibration", () -> Calibration.update(minecraft));
+        guard("SwordBlock", () -> SwordBlock.update(minecraft));
         guard("PearlCatch", () -> PearlCatch.update(minecraft));
         guard("MaceLog", () -> MaceLog.update(minecraft));
         guard("TriggerBot", () -> TriggerBot.update(minecraft));
         guard("AimAssist", () -> AimAssist.update(minecraft));
+        guard("AimLock", () -> AimLock.update(minecraft));
+        guard("AutoBow", () -> AutoBow.update(minecraft));
+        guard("DragClick", () -> DragClick.update(minecraft));
+        guard("FastUse", () -> FastUse.update(minecraft));
+        guard("RouteRecorder", () -> RouteRecorder.update(minecraft));
+        guard("CropBreaker", () -> CropBreaker.update(minecraft));
         guard("KillAura", () -> KillAura.update(minecraft));
         guard("TargetStrafe", () -> TargetStrafe.update(minecraft));
         guard("HitSelect", () -> HitSelect.update(minecraft));
@@ -523,13 +627,38 @@ final class InputLoop {
             BowCart.frame(minecraft);
         });
         guard("CartRefill", () -> CartRefill.update(minecraft));
+        guard("InvCrossbow", () -> InvCrossbow.update(minecraft));
+        guard("PotRefill", () -> PotRefill.update(minecraft));
+        guard("AutoArmor", () -> AutoArmor.update(minecraft));
         guard("PopChams", () -> PopChams.update(minecraft));
+        guard("BlockSearch", () -> BlockSearch.update(minecraft));
+        guard("FreeCam", () -> FreeCam.update(minecraft));
+        guard("NoDebuffs", () -> NoDebuffs.update(minecraft));
+        guard("EntitySearch", () -> EntitySearch.update(minecraft));
+        guard("Macros", () -> Macros.update(minecraft));
+        guard("ModuleBinds", () -> ModuleBinds.update(minecraft));
+        guard("WeaponGlow", () -> WeaponGlow.update(minecraft));
+        guard("MaceSwap preswap", () -> MaceSwap.update(minecraft));
+        guard("WorldAtlas", () -> WorldAtlas.update(minecraft));
+        guard("BaseFinder", () -> BaseFinder.update(minecraft));
+        guard("ChunkTrails", () -> ChunkTrails.update(minecraft));
+        guard("HighwayHelper", () -> HighwayHelper.update(minecraft));
+        guard("Archive", () -> Archive.update(minecraft));
+        guard("ChunkScanner", () -> ChunkScanner.update(minecraft));
+        guard("BaseGuard", () -> BaseGuard.update(minecraft));
+        guard("AutoReconnect", () -> AutoReconnect.update(minecraft));
+        guard("Flight", () -> Flight.update(minecraft));
+        guard("AnchorCrystal", () -> AnchorCrystal.update(minecraft));
+        guard("SpearMace", () -> SpearMace.update(minecraft));
+        guard("Reach", () -> Reach.update(minecraft));
+        guard("NoFall", () -> NoFall.update(minecraft));
         guard("CrossbowReload", () -> CrossbowReload.update(minecraft));
         guard("DamageParticles", () -> DamageParticles.update(minecraft));
         guard("MinimalHud", () -> MinimalHud.update(minecraft));
         guard("PlayStyle", () -> PlayStyle.update(minecraft));
         guard("InventoryDump", () -> InventoryDump.update(minecraft));
         guard("HitWheels", () -> HitWheels.update(minecraft));
+        guard("HealthTags", () -> HealthTags.update(minecraft));
         guard("ElytraSwap", () -> ElytraSwap.update(minecraft));
         guard("WebEscape", () -> WebEscape.update(minecraft));
         guard("MlgWater", () -> MlgWater.update(minecraft));
@@ -591,9 +720,12 @@ final class InputLoop {
     private static void guard(String module, Runnable update) {
         try {
             update.run();
-        } catch (RuntimeException error) {
+        } catch (RuntimeException | LinkageError error) {
+            // A LinkageError (a class gone after an update) would otherwise crash the game.
             if (FAILED.add(module)) {
-                UraniumLog.log("error in " + module + ", the other modules keep running: " + error);
+                StackTraceElement[] trace = error.getStackTrace();
+                UraniumLog.log("error in " + module + ", the other modules keep running: " + error
+                        + (trace.length > 0 ? " at " + trace[0] : ""));
             }
         }
     }

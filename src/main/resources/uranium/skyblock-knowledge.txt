@@ -1,0 +1,3029 @@
+k: knowledge cutoff, outdated, is this still true, current, patch, update, changed
+what: This helper knows SkyBlock up to about mid 2026. Hypixel patches all the time, so prices, drop rates, numbers and metas may have moved since.
+how: If something sounds off, check the official wiki with /wiki or the patch notes on the Hypixel forums.
+was: SkyBlock has been rebalanced many times since 2019. Old advice from videos is often wrong now.
+
+k: skyblock, hypixel skyblock, sb, what is skyblock, release date, launch
+what: An RPG game mode on the Hypixel Minecraft server. You start on a tiny private island and grow through skills, collections, slayers, dungeons and more.
+where: mc.hypixel.net, then /play sb or the SkyBlock NPC in the main lobby.
+was: Public release was June 2019 after a closed alpha. The lead dev in the early years was Minikloon. Early SkyBlock was the Hub, Private Island, Barn, Mushroom Desert, Park, Gold Mine, Deep Caverns, Spider's Den, End and Blazing Fortress.
+
+k: play sb, join skyblock, how to join, /play sb
+what: Command to join SkyBlock from anywhere on Hypixel.
+how: Type /play sb or /skyblock. /lobby sb takes you to the SkyBlock lobby.
+
+k: profile, profiles, fruit names, coop, co-op, new profile
+what: Each SkyBlock profile has its own island, items and progress. Profiles get random fruit names like Apple, Banana, Mango, Pomegranate.
+how: Manage them in the SkyBlock Menu under Profile Management. You can have several, more with ranks.
+was: Coops used to share almost everything. Later updates split many things per member, like skills and purse.
+
+k: ironman, iron man, ironman mode, ♲
+what: A profile mode with no trading, no auction house and no bazaar. Everything is self made. Shown with a recycle symbol next to your name.
+how: Pick Ironman when making a new profile.
+was: Added around 2021. Ironman players can sell to NPCs but cannot buy from other players.
+
+k: stranded, stranded mode, ☀
+what: A profile mode where you are stuck on your own island and mostly cannot visit the normal islands. Everything comes from your island, minions and island NPCs.
+was: Added around 2022 as a challenge mode.
+
+k: bingo, bingo profile, bingo card, bingo event, Ⓑ
+what: A monthly event with a short-lived profile. You complete goals on a bingo card for points to spend in the Bingo shop.
+where: Bingo NPC and profile management. Bingo shop is in the Hub.
+was: Added around 2022. Rewards like the Bingo Talisman and Bingo pets carry over to normal profiles.
+
+k: sb menu, skyblock menu, nether star, /sbmenu, /sb
+what: The main menu with skills, collections, recipes, pets, storage, settings and more. It is the Nether Star in your last hotbar slot.
+how: Right click the Nether Star or type /sbmenu.
+
+k: private island, island, /is, /home, home island, visit
+what: Your own island. Place minions, chests, crafting stuff and build anything.
+how: /is or /warp home. /visit name to visit someone else's island.
+was: Very early on people afk'd here with minions and that was most of the money.
+
+k: hub, /hub, village, main island
+what: The main island with shops, the Bazaar, Auction House, Bank, Community Center and lots of NPCs.
+how: /hub or /warp hub.
+was: The Hub has been redesigned more than once. Reworks moved shops around and added the Wizard Tower and Museum.
+
+k: warp, /warp, fast travel, warps, travel scroll, scrolls
+what: Command to teleport to islands and spots you unlocked. Extra spots need Travel Scrolls.
+how: /warp name, or open the Fast Travel menu in the SkyBlock Menu. Buy or craft Travel Scrolls to unlock extra warps like castle, crypt, da, howl, trapper, nucleus.
+
+k: warp list, all warps, warp names
+what: Common warp names: hub, home, barn, desert, park, jungle, howl, gold, deep, mines, forge, base, ch or crystals, nucleus, spider, top, nether or isle, kuudra, end, drag, void, castle, crypt, da, museum, garden, dh, wizard, jerry, trapper, smold, bayou.
+how: Most need a Travel Scroll or a first visit on foot. The exact list may have changed after mid 2026.
+
+k: barn, the barn, /warp barn
+what: Early farming island with wheat, carrots, potatoes, pumpkins, melons and farm animals.
+where: /warp barn, or walk from the Hub.
+how: Good for your first farming levels before the Garden.
+
+k: mushroom desert, desert, /warp desert, trapper, trevor
+what: Farming island with sugar cane, cactus, mushrooms and cocoa. Also has Trevor the Trapper for animal hunts and the Oasis.
+where: /warp desert. /warp trapper for Trevor.
+was: Trevor's hunts were a well known early leather and pelt source.
+
+k: the park, park, /warp park, birch park, spruce woods, dark thicket, savanna, jungle island
+what: The classic foraging island with all log types, split into Birch Park, Spruce Woods, Dark Thicket, Savanna Woodland and Jungle Island.
+where: /warp park, /warp jungle for Jungle Island.
+how: Talk to NPCs like Charlie and the Rangers for quests and unlocks.
+
+k: howling cave, howl, /warp howl, sven spot
+what: A cave in the Park full of wolves. A common Sven Packmaster slayer spot.
+where: /warp howl, in the Spruce Woods side of the Park.
+
+k: gold mine, /warp gold, gold mines
+what: Early mining area for coal, iron and gold. Has the Lazy Miner and Rusty NPCs.
+where: /warp gold, or walk from the Hub.
+
+k: deep caverns, deep, /warp deep, gunpowder mines, lapis quarry, pigmen's den, slimehill, diamond reserve, obsidian sanctuary
+what: Layered mining island going down from the Gold Mine. Layers: Gunpowder Mines, Lapis Quarry, Pigmen's Den, Slimehill, Diamond Reserve, Obsidian Sanctuary, then the lift to the Dwarven Mines.
+need: gold mine
+where: /warp deep.
+was: Before the Dwarven Mines, Diamond Reserve and Obsidian Sanctuary were the endgame mining spots.
+
+k: dwarven mines, dwarven, dm, /warp mines, /warp forge, mines
+what: The big mining island under the Deep Caverns with mithril, titanium, commissions, the Forge and Heart of the Mountain.
+need: deep caverns
+where: /warp mines or /warp forge.
+how: Unlock by reaching the bottom of the Deep Caverns with enough Mining level.
+was: Released around early 2021 in the Mining update.
+
+k: crystal hollows, ch, hollows, /warp ch, /warp crystals
+what: A huge randomly generated mining world under the Dwarven Mines. Each lobby closes after a few hours.
+need: dwarven mines
+where: /warp ch, or enter from the Dwarven Mines.
+how: Buy a Crystal Hollows Pass at the gate and have HOTM tier 3. Passes last a limited time.
+was: Released mid 2021. Quadrants: Jungle, Goblin Holdout, Mithril Deposits, Precursor Remnants, Magma Fields, and the Crystal Nucleus in the middle.
+
+k: crystal nucleus, nucleus, /warp nucleus, crystals, place crystals, nucleus run
+what: The middle of the Crystal Hollows. Place all five main crystals (Jade, Amber, Topaz, Sapphire, Amethyst) to open the loot chest.
+need: crystal hollows
+where: /warp nucleus.
+how: Jade from Mines of Divan, Amber from the Goblin Queen, Topaz from Bal, Sapphire from the Precursor City, Amethyst from the Jungle Temple.
+
+k: glacite tunnels, tunnels, glacite, /warp base, dwarven base camp, base camp, cold
+what: Frozen mining area under the Dwarven Mines with Glacite, Umber, Tungsten and newer gemstones. Cold builds up and hurts you until you warm up at camp.
+need: dwarven mines
+where: /warp base for Dwarven Base Camp.
+was: Released around spring 2024 in the Glacite Tunnels mining update, which also raised HOTM to tier 10.
+
+k: mineshaft, glacite mineshaft, mineshafts, corpses, frozen corpse
+what: Rare instanced shafts that can spawn while mining in the Glacite Tunnels. Inside are gemstones and frozen corpses you loot with keys.
+need: glacite tunnels
+how: Corpse types: Lapis, Umber, Tungsten, Vanguard. Each needs its matching key.
+was: Added in 2024. Vanguard corpses are the rare jackpot.
+
+k: spider's den, spiders den, spider, /warp spider, /warp top
+what: Combat island with spiders, Arachne's Sanctuary and the mountain top. Tarantula slayer spot.
+where: /warp spider. /warp top for the mountain top.
+
+k: arachne, arachne boss, arachne's calling, arachne keeper, arachne crystal
+what: Spider's Den boss. Summon her in Arachne's Sanctuary with Arachne's Calling (weaker) or an Arachne Crystal (stronger).
+need: spider's den
+where: Arachne's Sanctuary in Spider's Den.
+how: Calling fragments drop from Arachne's Keepers. Loot may have changed.
+
+k: the end, end, /warp end, endermen, zealots, zealot
+what: Combat island with endermen, Zealots in the Dragon's Nest and Ender Dragon fights.
+where: /warp end. /warp drag for the Dragon's Nest.
+was: Zealot farming for Summoning Eyes was a big early money method. Special Zealots were the rare pink jackpot.
+
+k: void sepulture, void, /warp void, voidgloom spot, bruiser hideout
+what: Lower part of the End where Voidgloom Seraph slayer is usually done, plus the Zealot Bruiser Hideout.
+where: /warp void.
+
+k: crimson isle, crimson, nether, /warp nether, /warp isle, isle
+what: The Nether island with Mage and Barbarian factions, reputation, Blaze slayer, Kuudra and lava fishing.
+where: /warp nether or /warp isle.
+how: Needs about combat level 24 to enter.
+was: Released mid 2022 and replaced the old Blazing Fortress.
+
+k: blazing fortress, old nether, bf
+what: The old Nether island before Crimson Isle, with blazes, magma cubes, the Magma Boss and early blaze armor farming.
+was: Removed and replaced by Crimson Isle in 2022. The Magma Boss moved to Crimson Isle.
+
+k: kuudra's hollow, kuudra island, /warp kuudra
+what: Where you start Kuudra runs on Crimson Isle.
+need: crimson isle
+where: /warp kuudra.
+
+k: dungeon hub, dh, /warp dh, /warp dungeon_hub, catacombs entrance
+what: The lobby for the Catacombs with Mort, Party Finder, Croesus, Ophelia and the dungeon entrance.
+where: /warp dh. You unlock it early in combat progression through the Catacombs entrance quest in the Hub.
+
+k: garden, the garden, /garden, /warp garden
+what: Your own farming island with crop plots, visitors, pests and Garden levels.
+where: /warp garden.
+how: Unlock it through the SkyBlock Menu at a low SkyBlock Level. The exact requirement may have changed.
+was: Released March 2023 and became the main farming spot.
+
+k: jerry's workshop, jerry island, winter island, /warp jerry
+what: Winter island open during the Season of Jerry. Has Gifts, Jerry, winter mobs and winter fishing.
+where: /warp jerry while it is open.
+
+k: rift, the rift, /warp wizard, wizard tower, motes, rift time
+what: A strange dimension with its own rules. Your health is Rift Time, money is Motes, and most items stay inside the Rift.
+need: hub
+where: Enter at the Wizard Tower in the Hub (/warp wizard).
+was: Released mid 2023.
+
+k: museum, /warp museum, curator, donate, madame goodie
+what: Hub building where you donate items, weapons, armor and rarities for SkyBlock XP and milestone rewards.
+where: /warp museum.
+was: Added in 2023. Donated items stay locked in the museum while donated. Check current rules for taking them back.
+
+k: dark auction, da, /warp da, sirius
+what: A special auction every few hours (once per SkyBlock day) in the Hub, run by Sirius. Sells rare things like Midas Sword, Midas Staff, Hegemony Artifact, high enchant books and Skeleton Keys.
+where: /warp da.
+how: Show up a bit before it starts. Bids are coins. Scorpius mayor runs the Darker Auction with rarer items.
+
+k: backwater bayou, bayou, /warp bayou, swamp
+what: A fishing island added in the 2024 fishing update with its own sea creatures and NPCs.
+where: /warp bayou.
+was: Added with the fishing rod parts update around 2024.
+
+k: galatea, foraging island, moonglade, new foraging, foraging update
+what: A newer foraging island from the 2025 foraging update with new trees, the Hunting skill and shards.
+where: Reached from fast travel once unlocked. Details may have changed after mid 2026.
+was: Before Galatea, foraging was only the Park and was the most neglected skill for years.
+
+k: crypt, crypts, /warp crypt, crypt ghoul
+what: The Hub crypts under the graveyard full of crypt ghouls and zombies. Revenant slayer spot.
+where: /warp crypt, under the Hub Graveyard.
+
+k: castle, /warp castle, ruins, wolf ruins
+what: The Ruins near the Hub castle with wolves. Early Sven slayer spot.
+where: /warp castle.
+
+k: wilderness, fairy pond, tia
+what: West part of the Hub with the Fairy Pond where Tia the Fairy takes fairy souls.
+where: Hub.
+
+k: coal mine, hub mine
+what: Small coal mine in the Hub. Your very first mining spot.
+where: Hub.
+
+k: graveyard, zombie, hub graveyard
+what: Hub area with zombies and the crypt entrance. First real combat spot.
+where: Hub.
+
+k: mithril deposits, ch mithril
+what: Crystal Hollows quadrant full of mithril and the Mines of Divan.
+where: Crystal Hollows.
+
+k: mines of divan, divan, keeper, jade crystal
+what: Ruins in the Mithril Deposits. Bring the right tools to the Keepers to open the room with the Jade crystal.
+need: mithril deposits
+where: Crystal Hollows, Mithril Deposits.
+
+k: precursor remnants, precursor city, lost precursor city, professor robot, sapphire crystal, robot parts
+what: Crystal Hollows quadrant with the Lost Precursor City. Give Professor Robot six robot parts for the Sapphire crystal.
+need: crystal hollows
+where: Crystal Hollows.
+how: Parts: Control Switch, Electron Transmitter, FTX 3070, Robotron Reflector, Superlite Motor, Synthetic Heart. Found in the area or bought.
+
+k: goblin holdout, goblin queen, goblin queen's den, amber crystal
+what: Crystal Hollows quadrant full of goblins. Kill the Goblin Queen in her den for the Amber crystal.
+need: crystal hollows
+where: Crystal Hollows.
+
+k: ch jungle, jungle temple, kalhuiki, jungle key, amethyst crystal
+what: Crystal Hollows quadrant with the Jungle Temple. Solve the temple to get the Amethyst crystal.
+need: crystal hollows
+where: Crystal Hollows. Needs a Jungle Key, made from parts found in the area.
+
+k: magma fields, bal, khazad-dum, khazad dum, topaz crystal
+what: Bottom layer of the Crystal Hollows full of lava and the boss Bal in Khazad-dum. Bal drops the Topaz crystal.
+need: crystal hollows
+where: Crystal Hollows bottom.
+
+k: fairy grotto, grotto, jasper
+what: A rare hidden cave in the Crystal Hollows packed with Jasper gemstones.
+where: Random spot in each Crystal Hollows lobby.
+
+k: dragon's nest, drag, /warp drag, dragon fight, ender dragon, summoning eye
+what: The End arena where players summon Ender Dragons with Summoning Eyes.
+need: the end
+how: Fill the 8 altar spots with eyes. More eyes placed and more damage done gives better loot odds.
+
+k: fishing outpost, fisherman gerald, hub fishing
+what: Hub fishing area with fishing NPCs.
+where: Hub, by the water.
+
+k: oasis, desert oasis
+what: Small pond in the Mushroom Desert with Oasis Rabbit and Oasis Sheep sea creatures.
+where: Mushroom Desert.
+
+k: smoldering tomb, smold, blaze spot, burning desert
+what: Crimson Isle areas for Inferno Demonlord. Burning Desert and the Smoldering Tomb have blazes.
+need: crimson isle
+where: Crimson Isle.
+
+k: scarleton, mage, mages, mage faction
+what: The Mage faction town on Crimson Isle.
+where: Crimson Isle.
+
+k: dragontail, barbarian, barbarians, barbarian faction
+what: The Barbarian faction town on Crimson Isle.
+where: Crimson Isle.
+
+k: dojo, master tao, belts, black belt
+what: Crimson Isle training area with challenges like Force, Stamina, Mastery, Discipline, Swiftness, Control and Tenacity. Scores give Dojo belts.
+need: crimson isle
+where: Crimson Isle.
+
+k: community center, elizabeth, bits shop, bits
+what: Hub building with Elizabeth, the Bits shop and community upgrades.
+where: Hub.
+
+k: bank, banker, bank interest, /bank
+what: Store coins safely. Interest is paid regularly up to a cap that depends on your account tier.
+where: Hub Bank, or remotely with a Booster Cookie or Personal Bank item.
+how: Upgrade your account tier with coins and gold collection.
+was: Losing purse coins on death was a big deal early on. Bank interest used to matter more relative to the economy.
+
+k: auction house, ah, /ah, auction master
+what: Player market where you list items as auctions or BIN.
+where: Hub Auction House, or /ah with a Booster Cookie.
+how: You pay a listing fee. Extra tax applies on claiming high value sales.
+
+k: bazaar, bz, /bz, bazaar agent
+what: Instant market for stackable items like crops, ores and materials. You can instant buy, instant sell, or place orders.
+where: Hub Bazaar, or /bz with a Booster Cookie.
+how: Buy orders and sell offers wait for other players. Tax is roughly 1.25 percent, lower with some perks.
+was: Added late 2019 and changed the economy a lot.
+
+k: npc, npcs, important npcs
+what: Key NPCs: Banker, Bazaar Agent, Auction Master, Elizabeth, Tia, Kat, George, Maddox, Jacob, Anita, Mort, Croesus, Ophelia, Sirius, Kuudra's Elle, Odger, the Emissaries, Gwendolyn, and the Forge's Forgemaster.
+
+k: maddox, maddox the slayer, batphone, maddox batphone, slayer npc
+what: The Slayer NPC who gives slayer quests.
+where: Hub tavern, or call him with the Maddox Batphone anywhere.
+how: Pay coins to start a quest, kill mobs of that type until the boss spawns, kill it, then claim XP and drops.
+
+k: kat, pet sitter, pet upgrade, kat flower, kat bouquet
+what: Kat upgrades pets to the next rarity for coins and items. It takes real time.
+where: Hub, near the pet area. Kat Flowers and Bouquets skip waiting time.
+how: Give the pet and pay. Rarity gains happen one step at a time.
+was: Kat flipping (buy low rarity pet, upgrade, sell) was a known money method.
+
+k: george, pet seller
+what: Buys pets from you for coins based on rarity.
+where: Hub.
+
+k: tia, tia the fairy, fairy souls, fairy soul
+what: Turn in fairy souls to Tia, every 5 souls gives a Fairy Exchange with health, defense, strength and speed.
+where: Fairy Pond in the Hub Wilderness.
+how: Fairy souls are hidden all over the islands. Count has grown over time to around 250.
+was: The count kept going up as islands were added. Old guides list older totals.
+
+k: jacob, jacob's farming contest, farming contest, contests
+what: Runs timed farming contests on 3 crops at a time. You earn medals and Jacob's Tickets based on how much you farm.
+where: Hub farm area / Garden. Check times in /calendar.
+how: Farm one of the listed crops for 20 minutes. Medals: Bronze, Silver, Gold, Platinum, Diamond.
+was: Platinum and Diamond brackets were added later. Before the Garden, contests were done at the Barn and Desert.
+
+k: anita, jacob's ticket, medals shop, anita's talisman, extra farming levels
+what: Trades contest medals and tickets for farming perks and items, including extra farming fortune perks, double drops and extra farming level caps.
+where: Next to Jacob.
+how: Buy upgrades that raise your farming level cap toward 60.
+
+k: mort, start dungeon, dungeon npc
+what: Starts and explains Catacombs runs in the Dungeon Hub.
+where: Dungeon Hub.
+
+k: croesus, dungeon chests, unclaimed chests
+what: Lets you claim dungeon reward chests from runs you finished but did not open.
+where: Dungeon Hub.
+
+k: ophelia, dungeon shop, splash potions
+what: Dungeon Hub shop for dungeon potions, splashes, arrows and basic gear.
+where: Dungeon Hub.
+
+k: elle, kuudra npc
+what: Elle guides Kuudra runs, gives supplies quests and sells Kuudra keys related stuff.
+need: kuudra's hollow
+where: Kuudra's Hollow on Crimson Isle.
+
+k: odger, trophy fish npc, trophy fishing
+what: Takes trophy fish for rewards and tracks your trophy fish progress.
+need: crimson isle
+where: Crimson Isle, near the lava fishing area.
+
+k: gwendolyn, ch pass, crystal hollows pass
+what: Sells the Crystal Hollows Pass at the entrance to the Crystal Hollows.
+where: Dwarven Mines, near the CH entrance.
+
+k: emissaries, commission npc, emissary
+what: NPCs around the Dwarven Mines that hand in commissions.
+where: Spread around the Dwarven Mines. Also King Yolkar or the King of the Dwarves at the Royal Palace.
+
+k: forgemaster, forge, /warp forge, the forge
+what: In the Dwarven Mines, the Forge crafts items over real time like Refined Mithril, Titanium, drills and Divan items.
+need: dwarven mines
+where: /warp forge.
+how: Put materials in a forge slot and wait. More slots come from HOTM perks.
+
+k: lazy miner, rusty, gold mine npcs
+what: Early Gold Mine NPCs with small starter quests and shops. Not important past day one.
+where: Gold Mine.
+
+k: sirius, dark auction host
+what: Hosts the Dark Auction.
+where: /warp da.
+
+k: builder, builder npc, builder shop
+what: Hub shop for building blocks.
+where: Hub.
+
+k: adventurer, rosetta, armorsmith, weaponsmith, lumber merchant, farm merchant, mine merchant
+what: Basic Hub shops for early armor (Rosetta), weapons, tools, logs and farming items. Fine for day one gear.
+where: Hub.
+
+k: blacksmith, reforge, reforge anvil
+what: Rolls random reforges on items for coins.
+where: Hub, near the forge area. Advanced reforges use a Reforge Anvil with reforge stones.
+
+k: seymour, tuxedo, cheap tuxedo, fancy tuxedo, elegant tuxedo
+what: Sells the tuxedo armors (Cheap, Fancy, Elegant). They give huge crit damage but cap your health very low.
+where: Hub.
+was: Tuxedos were a famous glass cannon set for early Necron spam and zealots.
+
+k: alchemist, brewing, potions
+what: Sells brewing basics. Alchemy is the brewing skill.
+where: Hub, alchemist building.
+
+k: librarian, enchant books
+what: Sells basic enchant items and experience bottles.
+where: Hub library.
+
+k: carpenter, carpentry
+what: Carpentry is the furniture crafting skill.
+
+k: shania, cow npc, bulldozer
+what: Hub farm NPCs. Not important past early game.
+
+k: fear mongerer, spooky npc
+what: Spooky Festival shop for candy items, Spooky pets and Spooky items.
+where: Hub during the Spooky Festival.
+
+k: oringo, traveling zoo, zoo
+what: Sells legendary pets like Elephant, Monkey, Giraffe, Lion, Tiger and Blue Whale during the Traveling Zoo event.
+where: Hub during Early Summer and Early Winter.
+
+k: skills, skill, skill average, sa, skill levels
+what: Skills: Farming, Mining, Combat, Foraging, Fishing, Enchanting, Alchemy, Taming, Carpentry, Runecrafting, Social. Newer: Hunting.
+how: Gain XP by doing the activity. Each level gives stats and coins.
+was: Skill Average (not counting Runecrafting, Social and Carpentry) used to gate many things and was a flex. SkyBlock Level replaced most of that in late 2022.
+
+k: farming skill, farming level, farming xp
+what: Gives health and farming fortune. Max is 60 but 50 to 60 is unlocked with Anita perks.
+how: Farm crops, best in the Garden.
+
+k: mining skill, mining level, mining xp
+what: Gives defense and mining fortune. Max 60.
+how: Mine ores and gemstones. Gemstones and commissions give strong XP.
+
+k: combat skill, combat level, combat xp
+what: Gives crit chance and a bonus to damage. Max 60.
+how: Kill mobs. Slayers, dungeons and Kuudra give lots. Combat 24 unlocks Crimson Isle.
+
+k: foraging skill, foraging level, foraging xp
+what: Gives strength and foraging fortune.
+how: Chop trees in the Park or Galatea.
+was: For years max was 50 and people grinded it with Monkey pet and Treecapitator. Caps or rewards may have changed with the 2025 foraging update.
+
+k: fishing skill, fishing level, fishing xp
+what: Gives health. Higher levels unlock tougher sea creatures. Max 50.
+how: Fish in water or lava. Killing sea creatures gives big XP.
+
+k: enchanting skill, enchanting level, experiments, experimentation table
+what: Gives intelligence and ability damage. Max 60.
+how: Do experiments at the Experimentation Table: Superpairs, Chronomatron, Ultrasequencer. Fast XP, limited per day.
+was: Enchanting used to be grinded by enchanting books over and over. Experiments made it way faster.
+
+k: alchemy skill, alchemy level, brewing xp
+what: Gives intelligence and longer potion durations. Max 50.
+how: Brew potions in brewing stands, usually sugar cane into speed or enchanted ingredients. Fast to max with the right method.
+
+k: taming skill, taming level, pet xp
+what: Gives pet luck. Raised by leveling pets.
+how: Level any pets. Exp Share and active play both help.
+was: Max level was raised in the past. Check the current cap.
+
+k: carpentry skill, carpentry level
+what: Gives health. Leveled by crafting furniture and most crafting.
+how: People max it by crafting cheap furniture in bulk.
+
+k: runecrafting, rune, runes, runecrafting level
+what: Apply cosmetic runes to items. Max level 25. Does not count for skill average.
+how: Runes drop from mobs and slayers. Combine at the Runic Pedestal.
+
+k: social skill, social level
+what: Gained by people visiting your island and you visiting islands. Max 25. Mostly cosmetic.
+
+k: hunting skill, hunting, shards, hunting box, attribute shards
+what: Newer skill from the 2025 foraging update. You catch creatures and collect shards that give bonuses.
+how: Details may have changed after mid 2026. Check /wiki.
+was: Attributes used to come only from Crimson Isle and Kuudra gear. The 2025 update moved them into the shard system.
+
+k: collection, collections, /collection, unlock recipes
+what: Collecting an item raises its collection and unlocks recipes, minion tiers and trades.
+how: Gather the item yourself or with minions. Buying it does not count.
+was: Bazaar-bought items never counted. Coops share collection totals.
+
+k: wheat collection, carrot collection, potato collection, pumpkin collection, melon collection, sugar cane collection, cactus collection, mushroom collection, cocoa collection, nether wart collection
+what: Farming collections. They unlock enchanted crops, farming tools and accessories like Farming Talisman.
+
+k: coal collection, iron collection, gold collection, diamond collection, lapis collection, emerald collection, redstone collection, obsidian collection, mithril collection, gemstone collection
+what: Mining collections. Redstone collection unlocks Accessory Bag upgrades. Gold collection unlocks Bank upgrades.
+
+k: rotten flesh collection, bone collection, string collection, spider eye collection, ender pearl collection, slimeball collection, blaze rod collection, magma cream collection, ghast tear collection, gunpowder collection
+what: Combat collections. Unlock combat recipes like Aspect of the End (ender pearl) and minion tiers.
+
+k: oak collection, birch collection, spruce collection, dark oak collection, acacia collection, jungle collection
+what: Foraging log collections. Unlock things like the Jungle Axe, Treecapitator parts and minions.
+
+k: raw fish collection, salmon collection, clownfish collection, pufferfish collection, prismarine, sponge collection, ink sac collection, lily pad collection
+what: Fishing collections. Unlock rods, armor like Sponge and Prismarine, and minions.
+
+k: stats, stat, all stats
+what: Main combat stats: Health, Defense, Strength, Crit Chance, Crit Damage, Attack Speed, Ferocity, Intelligence, Ability Damage, Speed, True Defense, Magic Find, Pet Luck. Gathering stats: Mining Speed, Mining Fortune, Farming Fortune, Foraging Fortune, Fishing Speed, Sea Creature Chance, Pristine, Breaking Power.
+how: See them in /stats or the SkyBlock Menu profile.
+
+k: health, hp
+what: How much damage you can take. Shown in red above the hotbar.
+
+k: defense, def, effective health, ehp
+what: Reduces damage taken. Effective Health means health with defense counted in, roughly health times (1 + defense/100).
+
+k: true defense, td
+what: Reduces true damage, which normal defense does not block. Matters in places like dungeon bosses and the Blaze slayer.
+
+k: strength, str
+what: Raises your melee damage. Roughly each 100 strength doubles base damage.
+
+k: crit chance, cc, crit
+what: Chance for a hit to be a critical hit. Caps at 100 percent.
+
+k: crit damage, cd, cdmg
+what: How much extra damage a crit does.
+
+k: attack speed, bonus attack speed, bas
+what: How fast you can hit. Caps at 100.
+
+k: ferocity, fero
+what: Chance to hit again for free. Every 100 ferocity is one guaranteed extra hit.
+was: Added around 2021 with Sven and wolf themed gear in mind. Before that people only stacked strength and crit.
+
+k: intelligence, int, mana
+what: Raises your mana pool and ability damage for mage items.
+
+k: ability damage, ad, magic damage
+what: Extra damage on item abilities like Hyperion or Ice Spray.
+
+k: speed, walk speed, speed cap
+what: How fast you move. Normal cap is 400. Some items raise the cap, like the Black Cat pet or Young Dragon set.
+
+k: magic find, mf
+what: Raises chance of rare drops from mobs.
+how: From accessories, pets, armor and Booster Cookies. Looting enchant is separate.
+
+k: pet luck, pl
+what: Raises chance of rare pet drops and a bit of Kat related luck.
+
+k: sea creature chance, scc
+what: Chance a catch is a sea creature instead of an item.
+
+k: fishing speed, fs
+what: Lowers time until a bite.
+
+k: mining speed, ms
+what: How fast you break blocks.
+
+k: mining fortune, mf mining
+what: Chance for extra drops from mining.
+
+k: farming fortune, ff
+what: Chance for extra crops. The main farming stat. Big farmers stack well over a thousand.
+
+k: foraging fortune
+what: Chance for extra logs.
+
+k: pristine
+what: Chance to upgrade a mined gemstone to Flawed.
+
+k: breaking power, bp
+what: Decides which ores you can break. Hard blocks need higher Breaking Power on the tool.
+
+k: health regen, vitality, mending
+what: Health Regen is passive healing. Vitality boosts healing you receive. Mending boosts healing you give.
+
+k: damage formula, how damage works, damage calc
+what: Melee damage is roughly (5 + weapon damage) x (1 + strength/100) x (1 + crit damage/100) on a crit, times bonus multipliers from enchants and perks.
+was: Older formula had an extra term so strength counted twice. It was cut in a 2022 balance pass, which hurt strength stacking.
+
+k: combat wisdom, mining wisdom, farming wisdom, wisdom
+what: Extra skill XP percent for that skill.
+
+k: cold resistance, cold
+what: Glacite Tunnels mechanic. Cold builds while you mine. At high cold you take damage and get kicked back to camp.
+
+k: heat, heat resistance
+what: Old Crystal Hollows mechanic that damaged you near the Magma Fields.
+was: Heat was removed in a later update.
+
+k: skyblock level, sb level, level, skyblock xp, emblem
+what: Your overall progress level from almost everything you do. Gives health, strength and unlocks.
+how: Check SkyBlock Leveling in the menu. Tasks are listed per category.
+was: Added in late 2022, replacing the old skill average flex.
+
+k: booster cookie, cookie, god cookie
+what: A 4 day buff with extra coins, magic find, skill XP, bits, remote /ah /bz /bank access and you keep coins on death.
+how: Buy with gems from the Hypixel store or from the Bazaar.
+was: Cookie price has been tracked like a currency for years. Many people treat it as the coin to real money rate.
+
+k: gems, hypixel gems
+what: Premium currency from the store. Used for cookies, ranks, skins and boosters.
+how: Buying gems with real money happens on the Hypixel store. Do not trust anyone offering gems for coins in game.
+
+k: bits, bits shop, elizabeth shop
+what: Currency you earn while a Booster Cookie is active. Spend it in Elizabeth's Bits shop on God Potions, Kat items, Kismet Feathers, Heat Cores and more.
+how: Bits are earned over time with cookie active. Fame rank affects rate.
+
+k: god potion, god pot, godpot
+what: A potion that gives almost every potion effect at once for a long time.
+how: From the Bits shop or the Auction House.
+
+k: fame, fame rank
+what: A rank you raise by spending bits. Higher fame gives more bits.
+
+k: slayer, slayers, slayer quest, slayer boss, slayer xp, slayer levels
+what: Boss quests from Maddox. Kill enough mobs of a type to spawn a boss, kill it for slayer XP and drops. Bosses: Revenant Horror, Tarantula Broodfather, Sven Packmaster, Voidgloom Seraph, Inferno Demonlord, Riftstalker Bloodfiend.
+how: Start at Maddox or with the Batphone. Higher tiers need combat level and slayer level. Slayer levels go to 9 and give stats and recipes.
+was: First three slayers (Revenant, Tarantula, Sven) came in 2019. Voidgloom came 2021, Inferno Demonlord 2022, Riftstalker 2023.
+
+k: revenant, rev, revenant horror, zombie slayer, rev slayer
+what: Zombie slayer. Tiers I to V. Tier V is Atoned Horror.
+need: maddox, slayer
+where: Hub Graveyard and Crypts (/warp crypt).
+how: Use Smite, healing, and high defense. Rev T5 (Atoned) needs strong gear and lots of EHP.
+was: Rev was the first slayer most people did. AOTS and Reaper armor were the old rev metas. Rev T5 was added later as a big jump.
+
+k: atoned horror, rev t5, revenant t5, t5 rev
+what: Revenant tier V boss. Hits very hard, spawns TNT and has a big damage phase.
+need: revenant, slayer
+how: Bring high EHP, Smite VII, and good healing. Kill fast.
+was: Known for dropping the Warden Heart for the Warden Helmet, and Shard of the Shredded.
+
+k: revenant flesh, foul flesh, undead catalyst, revenant catalyst, revenant viscera, beheaded horror, snake rune, scythe blade, smite vii, smite 7, warden heart, shard of the shredded
+what: Revenant drops. Flesh is the common one for crafting rev gear. Foul Flesh is a strong minion fuel. Beheaded Horror is a rev slayer skin item. Warden Heart and Shard of the Shredded are rare T4/T5 drops.
+
+k: revenant armor, reaper armor, reaper mask, revenant falchion, reaper falchion, axe of the shredded, aots
+what: Rev slayer gear line. Revenant Armor into Reaper Armor. Revenant Falchion into Reaper Falchion into Axe of the Shredded.
+was: AOTS (axe you throw) was a top weapon in 2020 before dungeon weapons took over. Reaper Armor is still loved for Rev farming in some setups.
+
+k: tarantula, tara, tarantula broodfather, spider slayer, tara slayer
+what: Spider slayer. Usually tiers I to IV, with a newer tier V added later. Spawns in the Spider's Den.
+need: revenant, maddox
+where: Spider's Den, often Arachne's Burrow area.
+how: Use Bane of Arthropods and high damage. Tara bites with poison and later tiers jump around.
+was: Tara was known as the annoying slayer that jumps and needs a Fly Swatter or good damage. Check if tier V is out on your version.
+
+k: tarantula web, toxic arrow poison, spider catalyst, bane of arthropods vi, boa vi, digested mosquito, fly swatter, tarantula talisman, tarantula armor, recluse fang, shriveled wasp
+what: Tarantula drops and gear. Web for crafting, Toxic Arrow Poison for bows, BoA VI book, Tarantula Talisman line, Fly Swatter for knocking bosses down, and Tarantula armor.
+
+k: sven, sven packmaster, wolf slayer, sven slayer
+what: Wolf slayer. Tiers I to IV. The boss heals, summons pups and gets true damage immunity phases.
+need: maddox, slayer
+where: Hub Ruins (/warp castle) or the Howling Cave in the Park.
+how: Need decent true defense. Kill pups fast.
+was: Sven T4 was a famous money spot early 2020 for Overflux Capacitors and Red Claw Eggs.
+
+k: wolf tooth, hamster wheel, spirit rune, critical vi, grizzly bait, red claw egg, overflux capacitor, couture rune, mastiff armor, pooch sword, shaman sword
+what: Sven drops and gear. Wolf Tooth crafts Mastiff armor, Shaman Sword and Pooch Sword. Hamster Wheel is minion fuel. Red Claw Egg makes the Red Claw Artifact. Overflux Capacitor makes the Overflux Power Orb.
+
+k: voidgloom, voidgloom seraph, eman, enderman slayer, void slayer, vg
+what: Enderman slayer. Tiers I to IV. Has a hit shield, beacons you must break, and yang glyphs.
+need: slayer, maddox, the end
+where: The End, mostly the Void Sepulture (/warp void).
+how: Break the beacons fast or they hurt a lot. Higher tiers need very good gear and Ender Slayer.
+was: Released in 2021. Became a huge money slayer for Judgement Cores and Pocket Espresso Machines.
+
+k: null sphere, twilight arrow poison, ender slayer vi, summoning eye, transmission tuner, null atom, null ovoid, hazmat enderman, pocket espresso machine, handy blood chalice, sinful dice, exceedingly rare ender artifact upgrader, etherwarp merger, judgement core, enchant rune, endersnake rune, void conqueror enderman skin
+what: Voidgloom drops. Judgement Core is the jackpot that crafts the Terminator. Etherwarp Merger and Transmission Tuners upgrade the Aspect of the Void. Null Ovoid also crafts the Terminator.
+
+k: final destination, fd armor, enderman armor, atomsplit, vorpal katana, voidedge katana, atomsplit katana, voidwalker katana
+what: Voidgloom gear. Final Destination Armor scales on Enderman kills. Katana line: Voidwalker, Voidedge, Vorpal, Atomsplit, with soulcry ability.
+was: Atomsplit Katana was a common eman slayer weapon in 2021-2022.
+
+k: blaze slayer, inferno demonlord, blaze, demonlord, inferno slayer
+what: Blaze slayer on Crimson Isle. Tiers I to IV. Uses attunements: you must hit with the right dagger attunement color (Ashen, Spirit, Crystal, Auric) or the hit does nothing.
+need: slayer, maddox, crimson isle
+where: Crimson Isle, Smoldering Tomb and Burning Desert.
+how: Use the attunement daggers. Watch the true damage pillars and Fire pits. T4 is very hard and very rewarding.
+was: Released in 2022 with Crimson Isle. Inferno minion fuel from blaze slayer was a huge money maker.
+
+k: blaze daggers, firedust dagger, burstfire dagger, heartfire dagger, kindlebane dagger, burstmaw dagger, pyrochaos dagger, attunement daggers
+what: Two lines of daggers for Blaze slayer that swap attunement. Firedust to Kindlebane to Pyrochaos, and Burstfire to Heartfire to Burstmaw. Right click switches attunement.
+
+k: derelict ashe, wilson's engineering plans, subzero inverter, kelvin inverter, high class archfiend dice, archfiend dice, duplex book, fiery burst rune, inferno fuel, inferno minion
+what: Blaze slayer drops. Derelict Ashe is common crafting. Inferno fuel parts make the Inferno minion fuel. High Class Archfiend Dice is a gambling drop. Duplex is an ultimate bow enchant.
+
+k: riftstalker, rift slayer, vampire, vampire slayer, bloodfiend, riftstalker bloodfiend
+what: Rift vampire slayer. Tiers I to V. Done inside the Rift at Stillgore Chateau.
+need: rift, slayer
+where: Rift, Stillgore Chateau.
+how: Use the Steak Stake when the boss is low to finish it. Watch twinclaws and mania phases.
+was: Added mid 2023 with the Rift. Drops are mostly used inside the Rift plus a few overworld things like the McGrubber's Burger.
+
+k: mcgrubber's burger, covenant seal, unfanged vampire part, bubba blister, vampire mask
+what: Rift slayer drops. McGrubber's Burger gives extra Rift Time. Vampire Mask is a Rift helmet.
+
+k: slayer levels, slayer level rewards, slayer xp needed
+what: Each slayer has levels 1 to 9 from boss XP. Levels give stats like health, strength and unlock gear and higher tiers.
+
+k: aatrox slayer, slayer discount, double xp slayer, slayer events
+what: Mayor Aatrox gives slayer XP buffs and cheaper quests. People save slayer grinding for Aatrox years.
+
+k: slayer spawn rate, spawn faster, slayer speed
+what: Boss spawns after enough combat XP on the right mobs. Higher tiers need more XP. Spawn-rate perks and Aatrox help.
+
+k: catacombs, dungeons, dungeon, cata, dungeon run
+what: Instanced dungeon runs with 1 to 5 players. Floors Entrance, F1 to F7 and Master Mode M1 to M7. Each floor has rooms, secrets, a Blood Room and a boss.
+where: Dungeon Hub (/warp dh).
+how: Pick a class, use /pf (Party Finder) or a party, clear rooms, open the Blood Room, kill blood mobs, then the boss. Open chests at the end.
+was: Released July 2020. F7 came later, around early 2021, and Master Mode in 2021. Dungeons became the main endgame for years.
+
+k: catacombs level, cata level, cata xp, dungeon level
+what: Your Catacombs skill level. Goes to 50, with XP still counting past 50. Raises dungeon stat boosts.
+how: Gain XP from runs. Higher floors and good scores give more.
+
+k: dungeon classes, class, healer, mage, berserk, berserker, archer, tank, class levels
+what: Five classes: Healer (heals and revives), Mage (ability damage, cooldowns), Berserk (melee), Archer (bows), Tank (defense, absorbs). Each levels separately up to 50.
+need: catacombs
+how: Pick in the Dungeon Hub or Party Finder.
+was: Mage became the top class around the Hyperion era because of huge ability damage. Healer and Tank were often weaker picks at times.
+
+k: dungeon score, s+, s rank, score
+what: Score at the end of a run. 300 is S+. Based on skill (deaths, puzzles), exploration (secrets, rooms), speed, and bonus (crypts, mimic).
+how: Kill crypts, find secrets, do puzzles, kill the Mimic, avoid deaths.
+was: Paul's EZPZ perk gave bonus score and was loved.
+
+k: secrets, dungeon secrets, secret count, bats, chests secrets
+what: Hidden items in rooms: chests, levers, bats, items on the floor. Count toward exploration score.
+how: Mods show routes. Learning secrets is the main skill in dungeons.
+
+k: blood room, blood mobs, watcher, the watcher
+what: The room with the Watcher who spawns blood mobs. Kill them all to open the boss.
+need: catacombs
+how: Opened with the Blood Key. Blood camping means waiting for all mobs to spawn.
+
+k: mimic, mimic chest
+what: A chest that becomes a mob on F6 and F7 (and Master Mode). Killing it adds bonus score.
+
+k: puzzles, dungeon puzzles, water board, three weirdos, creeper beams, teleport maze, tic tac toe, ice fill, ice path, boulder, higher or lower, blaze puzzle, quiz, trivia
+what: Puzzle rooms. Common ones: Three Weirdos (find who tells the truth), Water Board, Creeper Beams, Teleport Maze, Tic Tac Toe, Ice Fill, Ice Path, Boulder, Higher or Lower (blaze order), Quiz (trivia about SkyBlock).
+how: Fail a puzzle and you lose score. Mods solve many.
+
+k: blessings, power blessing, wisdom blessing, life blessing, stone blessing, time blessing
+what: Buffs from puzzles and wither essence items. Power gives stats, Wisdom gives int and XP, Life gives health, Stone gives defense, Time gives a speed bonus.
+
+k: wither key, blood key, keys, wither door
+what: Wither Keys open black doors. The Blood Key opens the Blood Room.
+need: blood room
+
+k: spirit leap, leap, infinileap
+what: Item that teleports you to a teammate. InfiniLeap is the reusable version.
+
+k: decoy, dungeon potion, revive stone, spirit pet
+what: Dungeon tools. Revive Stones revive dead teammates. Dungeon Potions buff in runs.
+
+k: dungeon chests, wood chest, gold chest, diamond chest, emerald chest, obsidian chest, bedrock chest, chest rng
+what: End of run reward chests. Higher floors and scores unlock better chests. Bedrock is the best. Most chests cost coins to open.
+need: catacombs
+how: Open at the end, or later through Croesus. Kismet Feather rerolls a chest.
+
+k: kismet feather, kismet, reroll
+what: Rerolls a dungeon or Kuudra chest. From the Bits shop or Bazaar.
+need: dungeon chests
+
+k: dungeon chest key, chest key
+what: Lets you open a second chest in a run. Comes from the Bazaar or Dungeon Hub.
+need: dungeon chests
+
+k: rng meter, dungeon rng meter, slayer rng meter
+what: Fills as you run a floor or slayer. When full, the item you selected is guaranteed. Picking a pricier item fills slower.
+was: Added in 2022. It made bad luck far less painful.
+
+k: entrance, dungeon entrance, the watcher floor, watcher entrance
+what: The first tiny floor. The boss is the Watcher himself.
+need: dungeon hub, catacombs
+
+k: floor 1, f1, bonzo, bonzo's staff, bonzo's mask
+what: F1 boss is Bonzo, a clown with balloons. Drops Bonzo's Staff and Bonzo's Mask (saves you from death once on cooldown).
+need: entrance
+
+k: floor 2, f2, scarf, scarf's studies, scarf grimoire
+what: F2 boss is Scarf with his undead minions. Kill the minions first. Drops include the Scarf's Studies accessory line.
+need: floor 1
+
+k: floor 3, f3, the professor, professor, guardians, frozen blaze, adaptive armor
+what: F3 boss is The Professor with his four Guardians, then the Professor himself in a second phase. Drops include Adaptive armor.
+need: floor 2
+
+k: floor 4, f4, thorn, spirit sceptre, spirit bow, spirit mask, spirit pet
+what: F4 boss is Thorn. You shoot him with the Spirit Bow after killing his animals. Drops Spirit Sceptre, Spirit Mask, Spirit pets and Spirit Shortbow parts.
+need: floor 3
+
+k: floor 5, f5, livid, livid dagger, shadow assassin, shadow fury, last breath
+what: F5 boss is Livid with clones. Find the real Livid by color. Drops Livid Dagger, Shadow Assassin armor, Shadow Fury and Last Breath.
+need: floor 4
+
+k: floor 6, f6, sadan, giants, giant's sword, necromancer lord, necromancer sword, summoning ring, precursor eye
+what: F6 boss is Sadan with Terracottas and Giants. Drops Giant's Sword, Necromancer Lord armor, Necromancer Sword, Summoning Ring and Precursor Eye.
+need: floor 5
+
+k: floor 7, f7, necron, wither lords, maxor, storm, goldor, terminals
+what: F7 is the Wither Lords: Maxor (P1), Storm (P2), Goldor with terminals (P3), Necron (P4). Drops Necron's Handle, Wither armor, Wither Catalysts, Auto Recombobulator, Implosion, Shadow Warp, Wither Shield scrolls and Wither Blood.
+need: floor 6
+how: P3 needs terminals and levers done by the team. Clear crystals in P1, pad Storm in P2.
+
+k: master mode, mm, m1, m2, m3, m4, m5, m6, m7, master floors
+what: Harder versions of F1 to F7 with stronger mobs, better loot and Master Stars. Bosses have extra mechanics.
+need: floor 7
+how: Unlock by beating F7 then each MM floor in order. Needs good gear and Cata level.
+was: Released in 2021. M7 is the hardest content and adds the Wither King phase.
+
+k: m7, master mode floor 7, wither king, relics, dragons, p5
+what: M7 has a fifth phase against the Wither King with five dragons (red, orange, green, blue, purple). Relics are placed by players.
+need: master mode
+was: M7 drops like Dark Claymore and Necron's Handle made it the big money run.
+
+k: master stars, first master star, second master star, third master star, fourth master star, fifth master star
+what: Upgrades beyond the normal 5 dungeon stars. Drop from Master Mode chests, higher stars from higher floors.
+need: master mode
+
+k: dungeon stars, star upgrades, essence stars, ✪
+what: Dungeon items upgrade up to 5 stars with essence. Each star gives more stats inside dungeons.
+need: catacombs
+
+k: essence, wither essence, undead essence, dragon essence, spider essence, gold essence, diamond essence, ice essence, crimson essence
+what: Essence types for upgrading items. Wither and Undead from dungeons. Dragon from dragons. Crimson from Kuudra. Spider, Gold, Diamond and Ice from other content.
+how: Sell or use at the Essence shop for perks too.
+
+k: party finder, pf, /pf, dungeon party
+what: Join or list a dungeon party with requirements like Cata level and class.
+need: catacombs
+how: /pf or the NPC in the Dungeon Hub.
+
+k: /joininstance, join floor, quick join dungeon, /joindungeon
+what: Commands to start a dungeon directly when in a party, like /joininstance catacombs_floor_seven or /joininstance master_catacombs_floor_seven.
+
+k: carry, carries, dungeon carry, slayer carry
+what: Paying a strong player to run you through content. Very common for F7, M floors, slayer T4/T5 and Kuudra.
+how: Use reputable carry services or friends. Pay after or use trusted middlemen. Scams happen.
+
+k: wither armor, necron armor, storm armor, goldor armor, maxor armor
+what: F7 armor sets. Necron for melee, Storm for mage, Goldor for tank, Maxor for speed/archer.
+need: floor 7
+
+k: necron's handle, hyperion, valkyrie, astraea, scylla, necron blade, hype, hyp, val
+what: Necron's Handle (F7/M7 drop) crafts four blades: Hyperion (mage, ability damage), Valkyrie (melee), Astraea (tank), Scylla (crit). Before release they were called Necron's Blade and the names were split later.
+need: floor 7
+how: Add Implosion, Shadow Warp and Wither Shield scrolls to get Wither Impact, the famous teleport explosion.
+was: Hyperion with Wither Impact was the dominant item for years and made mage meta.
+
+k: wither impact, scrolls, implosion, shadow warp, wither shield
+what: The combined ability when all three scrolls are on a Necron blade. Teleports, explodes and gives a shield.
+need: necron's handle
+how: Scrolls drop from F7 and M7 chests.
+
+k: dark claymore, claymore
+what: Big M7 sword with long range swings and huge base damage. Slow but strong.
+need: m7
+
+k: giant's sword, giants sword, gs
+what: F6 sword that slams giant swords down. A mid to late game melee pick.
+need: floor 6
+
+k: terminator, term
+what: Shortbow crafted from Judgement Core and other parts. Shoots three arrows instantly. Ruled archer and general combat for a long time.
+need: voidgloom
+was: Was nerfed more than once but stayed a top weapon.
+
+k: juju, juju shortbow
+what: Shortbow, cheaper archer weapon before the Terminator.
+
+k: spirit sceptre, spirit scepter, sceptre
+what: F4 mage weapon that shoots bats that explode. Was a top mage weapon before Hyperion.
+need: floor 4
+
+k: shadow fury
+what: F5 sword that dashes to nearby mobs and hits them.
+
+k: livid dagger
+what: F5 dagger with throw ability and crit damage from behind.
+need: floor 5
+
+k: bonemerang
+what: Bone throwing weapon from dungeon drops. Cheap archer era weapon.
+
+k: wither blade, wither sword, necron blade old
+what: Old name group for the Necron Handle blades before the four-way split. Now Hyperion, Valkyrie, Astraea, Scylla.
+need: floor 7
+
+k: auto recombobulator, auto recomb
+what: F7 accessory that sometimes recombobulates dungeon drops.
+need: floor 7
+
+k: necromancer lord armor, necro lord
+what: F6 armor for mage that boosts summons.
+
+k: shadow assassin armor, sa armor, shadow assassin
+what: F5 armor for melee with crit damage and a teleport bonus. A strong mid game set.
+
+k: adaptive armor
+what: F3 armor that changes stats based on your class.
+
+k: zombie soldier, zombie knight, zombie commander, skeleton master, skeleton grunt
+what: Dungeon armor that drops from normal dungeon mobs. Early dungeon gear.
+
+k: bonzo mask, spirit mask, life save mask
+what: Masks that save you from death once on a cooldown. Bonzo from F1, Spirit from F4.
+
+k: crypts, crypt undead, dungeon crypts
+what: Small groups of crypt undead in dungeon rooms. Killing at least 5 helps score.
+
+k: dungeon secrets mod, mods dungeons, secret routes
+what: Many players use allowed mods that show room names and secret waypoints. Check Hypixel's rules on what is allowed.
+
+k: heart of the mountain, hotm, /hotm, hotm tree, hotm perks
+what: The mining skill tree. Spend Mithril, Gemstone and Glacite powder on perks like Mining Speed, Mining Fortune, Quick Forge, Titanium Insanium, Efficient Miner and pickaxe abilities.
+how: Gain HOTM XP from commissions and mining. Open with /hotm.
+was: HOTM had 7 tiers until the 2024 Glacite update raised it to 10 and changed many perks.
+
+k: hotm level, hotm tier, hotm xp, hotm 7, hotm 10
+what: HOTM tiers unlock new rows of perks and the Peak of the Mountain. Commissions are the main XP source.
+need: heart of the mountain
+
+k: peak of the mountain, potm, peak
+what: Center HOTM perk that gives extra forge slots, commission slots and more as you level it.
+need: hotm level
+
+k: mithril powder, mithril, mp powder
+what: Powder from mining mithril and commissions in the Dwarven Mines. Spent on lower HOTM perks.
+need: dwarven mines
+
+k: gemstone powder, gem powder
+what: Powder from the Crystal Hollows, chests and gemstones. Spent on mid HOTM perks.
+need: crystal hollows
+
+k: glacite powder
+what: Powder from the Glacite Tunnels and mineshafts. Spent on high HOTM perks.
+need: glacite tunnels
+was: Added with the 2024 Glacite update.
+
+k: commissions, comms, commission, daily commissions
+what: Mining tasks in the Dwarven Mines and Crystal Hollows like mine X mithril, kill goblins, or slay ice walkers. Give HOTM XP, powder and coins.
+need: dwarven mines
+how: Pick them up from the Emissaries or the Commission menu (via the Royal Pigeon or the Abiphone in some cases). Daily first-completion bonus gives extra.
+
+k: royal pigeon, pigeon, commission anywhere
+what: Lets you open commissions from anywhere in the mines.
+need: commissions
+
+k: pickaxe ability, mining speed boost, pickobulus, maniac miner, vein seeker, gemstone infusion, sheer force
+what: Right click pickaxe/drill abilities chosen in HOTM. Mining Speed Boost is the classic one. Pickobulus breaks a sphere of blocks.
+need: heart of the mountain
+was: Abilities were renamed and reworked with the 2024 update. Old names may still show in guides.
+
+k: drill, drills, mithril drill, titanium drill, gemstone drill, divan's drill, drill fuel
+what: Mining drills with fuel. Mithril, Titanium, Gemstone and Divan's drills are forged. They take engines, fuel tanks and upgrade modules.
+need: forgemaster
+how: Refuel with oil barrels, volta, or biofuel. Forge at the Forge.
+
+k: drill parts, drill engine, fuel tank, goblin omelette, sunny side goblin omelette, pesto goblin omelette, upgrade module
+what: Drill upgrades. Engines raise mining speed, tanks raise fuel. Goblin Omelette modules add mining fortune or other stats.
+need: drill
+
+k: divan's drill, divan drill, divan
+what: Top drill from Divan parts found in the Crystal Hollows. Very expensive but the best for gemstones.
+need: mines of divan, drill
+
+k: pickonimbus, pickonimbus 2000
+what: A drill-like pickaxe with limited uses that drops from mining. Cheap but breaks.
+
+k: stonk, stonks pickaxe
+what: Pickaxe from the community shop that breaks blocks very fast. It is a cheap fast early mining tool for soft blocks.
+
+k: refined mithril, refined titanium, titanium, enchanted titanium, refined diamond, refined umber, refined tungsten
+what: Forge materials made from mined items. Needed for drills, gear and Divan items.
+need: forgemaster
+
+k: gemstones, gems mining, gemstone, rough, flawed, fine, flawless, perfect
+what: Gemstone tiers: Rough, Flawed, Fine, Flawless, Perfect. Types: Ruby, Amber, Sapphire, Jade, Amethyst, Topaz, Jasper, Opal, Aquamarine, Citrine, Onyx, Peridot.
+how: Mine gemstone blocks in the Crystal Hollows and Glacite Tunnels. Pristine upgrades them on mine.
+was: Aquamarine, Citrine, Onyx and Peridot came with the 2024 Glacite update.
+
+k: gemstone slots, gemstone slot, apply gemstone, unlock slot
+what: Many items have gemstone slots you fill for stats. Ruby gives health, Amber mining speed, Sapphire intelligence, Jade mining fortune, Amethyst defense, Topaz pristine, Jasper strength, Opal true defense, and the newer ones give gathering stats.
+need: gemstones
+how: Use the Gemstone Grinder. Unlocking slots costs gems and coins.
+
+k: ruby, ruby gemstone
+what: Health gem.
+
+k: amber, amber gemstone
+what: Mining speed gem.
+
+k: sapphire, sapphire gemstone
+what: Intelligence gem. Big for mage.
+
+k: jasper, jasper gemstone
+what: Strength gem. Rarest of the CH gems.
+
+k: topaz
+what: Pristine gem for mining gear.
+
+k: opal
+what: True defense gem.
+
+k: amethyst
+what: Defense gem.
+
+k: jade
+what: Mining fortune gem.
+
+k: aquamarine, citrine, onyx, peridot
+what: Glacite gems for gathering and combat stats like sea creature chance, foraging fortune, crit damage and farming fortune. Exact stats may have changed.
+
+k: divan's armor, divan armor
+what: Top mining armor with gemstone slots, made at the Forge with Divan's alloy and gemstones.
+need: mines of divan
+
+k: glacite armor, mineral armor, mithril armor, titanium armor, sorrow armor, goblin armor, heat armor
+what: Mining armors over the years. Sorrow drops from Ghosts in the Dwarven Mines Mist. Goblin armor from Goblins. Glacite armor from the Glacite area.
+need: glacite tunnels
+
+k: ghosts, the mist, mist, sorrow, ghost farming
+what: Ghosts spawn in the Mist in the lowest part of the Dwarven Mines. Drop Sorrow (armor part) and coins.
+was: Ghost farming with AOE weapons was a popular mid game money method for Sorrow and Bag of Cash.
+
+k: bag of cash
+what: Rare drop from Ghosts in the Mist that gives a big coin bonus.
+
+k: golden goblin, diamond goblin, goblin
+what: Rare goblins in the mines that drop lots of gold or diamonds.
+
+k: fallen star, star cult, cult of the fallen star, star
+what: Event in the Dwarven Mines where a star falls. Mine it for powder and rewards.
+
+k: mining events, double powder, goblin raid, better together, raffle, mithril gourmand, gone with the wind
+what: Dwarven Mines events that rotate. Double Powder doubles powder gains.
+
+k: crystal hollows pass, ch pass, pass
+what: Pass needed to enter the Crystal Hollows. Bought from Gwendolyn. Lasts a while, then you need another.
+
+k: bal, bal boss
+what: Magma Fields boss in Khazad-dum. Drops the Topaz crystal, Bal pet chance and loot.
+need: magma fields
+
+k: bal pet
+what: Legendary pet for mining in heat. Was most useful when heat existed.
+
+k: worms, worm, scatha, scatha pet, worm farming, worm fishing
+what: Worms in the Crystal Hollows (Goblin Holdout and Precursor area) can turn into Scatha, which drops the Scatha pet and Worm Membranes.
+need: crystal hollows
+was: Scatha farming was a famous money method.
+
+k: worm membrane, worm fishing
+what: Worm Membranes drop from Worms and Flaming Worms (lava fishing). Used to craft things and sell.
+
+k: automaton, automaton farming, sludge, yog, goblin farming, team treasurite
+what: Crystal Hollows mobs. Automatons drop robot parts. Sludges and Yogs live in the Jungle and Magma Fields. Team Treasurite in Mithril Deposits.
+
+k: treasure chest, ch chest, loot chest crystal hollows, lockpick
+what: Chests that appear while mining in the Crystal Hollows. Click the shown spots to lockpick and get powder and items.
+need: crystal hollows
+
+k: fossil, fossils, fossil excavation, excavator, fossil research center
+what: Glacite area activity. Excavate fossils from Suspicious Scrap using chisels and dust. Fossils unlock pet rewards.
+need: glacite tunnels
+was: Added with the 2024 Glacite update.
+
+k: glacite walker, ice walker, glacite mob
+what: Mobs in the Glacite area that drop materials and count for commissions.
+need: glacite tunnels
+
+k: tungsten, umber, glacite collection
+what: Glacite area ores. Used for Glacite and Divan-ish gear and forge recipes.
+need: glacite tunnels
+
+k: mineshaft keys, lapis key, umber key, tungsten key, skeleton key mining
+what: Keys for opening corpses in Glacite Mineshafts. Some craft from materials, some drop.
+need: mineshaft
+
+k: mining tips, how to mine faster, mining setup
+what: Use the best drill or pickaxe you can, Mining Speed Boost, a mining pet like Mithril Golem or Bal or the Glacite Golem, mining armor and HOTM perks. Commissions every day for HOTM XP.
+
+k: mithril golem pet, silverfish pet, rock pet, mole pet, glacite golem pet
+what: Mining pets. Mithril Golem for mithril powder, Silverfish for mining XP, Rock for defense, Glacite Golem for the Glacite update. Check current values.
+
+k: farming, how to farm, farming guide
+what: Grow and break crops for coins and farming XP. Best done in the Garden with a good farming tool and fortune.
+
+k: crops, crop types
+what: Main crops: Wheat, Carrot, Potato, Pumpkin, Melon, Sugar Cane, Cocoa Beans, Cactus, Mushroom (red and brown), Nether Wart. Newer crops were added later; check /wiki.
+
+k: garden level, garden xp, garden levels
+what: Your Garden's level. Gives farming fortune and unlocks plots and visitors.
+need: garden
+
+k: plots, garden plots, unlock plot
+what: The Garden has up to 24 plots around the barn. Buy them with compost and items.
+need: garden level
+how: Use the Desk (/desk) to manage plots.
+
+k: /desk, garden desk
+what: The Garden control menu for plots, visitors, crop upgrades and more.
+
+k: composter, compost
+what: Garden machine that turns crops and fuel into Compost, used for plots and other things.
+need: garden
+
+k: visitors, garden visitors, visitor
+what: NPCs that come to your Garden asking for crops or items. Reward copper, garden XP, farming XP and sometimes rare items.
+need: garden
+how: Accept or decline at the barn. Rarer visitors give better stuff.
+
+k: copper, skymart, sky mart
+what: Copper is the Garden currency from visitors. Spend it at SkyMart on farming tools, upgrades, and items.
+
+k: crop milestones, crop milestone
+what: Track how much of each crop you farmed. Give farming XP and rewards.
+
+k: crop upgrades
+what: Per-crop farming fortune upgrades in the /desk menu. Cheap fortune, do them early.
+
+k: pests, pest, pesthunter, phillip, vacuum, spray
+what: Pests spawn on Garden plots while you farm and slow crops. Kill them with a Vacuum for rare drops and pest items. Phillip the Pesthunter takes pests for rewards.
+was: Added in early 2024. They changed Garden farming routines a lot.
+
+k: sprays, repellent, pest repellent
+what: Sprays increase pest spawn on a plot for bait. Repellent stops pests for a while.
+
+k: farming tools, hoe, theoretical hoe, euclid's hoe, gauss, pythagorean, turing, newton
+what: Best per-crop tools: Euclid's Wheat Hoe, Gauss Carrot Hoe, Pythagorean Potato Hoe, Turing Sugar Cane Hoe, Newton Nether Warts Hoe. They level with use and get counters.
+
+k: melon dicer, pumpkin dicer, cactus knife, fungi cutter, cocoa chopper, coco chopper
+what: Crop tools for melon, pumpkin, cactus, mushroom and cocoa.
+
+k: farming armor, melon armor, cropie armor, squash armor, fermento armor, farm suit, farm armor, rancher's boots, rabbit armor
+what: Farming armor line: Farm Suit, Farm Armor, Melon Armor, Cropie, Squash, Fermento. Cropie/Squash/Fermento drop from crops in contests or the Garden.
+was: Before the Garden, people used Farm armor and Melon armor with Rancher's Boots.
+
+k: rancher's boots, ranchers boots
+what: Boots that let you set your walk speed exactly. Every farmer uses them for straight rows.
+
+k: farming pets, elephant, mooshroom cow, bee pet, rabbit pet, slug pet
+what: Farming pets. Elephant was the classic. Mooshroom Cow is the go-to for many crops now. Slug pet helps with pests. Values change, check current ones.
+
+k: farming fortune sources, how to get more ff
+what: Tools, armor, pets, crop upgrades, Garden level, Anita perks, Jacob's Ticket items, accessories, enchants like Harvesting and Cultivating, Turbo enchants, and community upgrades.
+
+k: farming enchants, harvesting, cultivating, replenish, turbo, dedication, sunder, green thumb
+what: Harvesting gives fortune. Cultivating counts crops and gives fortune. Replenish auto replants. Turbo-crop enchants boost that crop in contests. Dedication scales with milestones. Green Thumb is for armor.
+
+k: farming contest tips, how to get gold medal, jacob tips
+what: Farm one crop for the full 20 minutes with your best tool and fortune. Use a God Potion or farming potion. Brackets are based on all players, so time of day matters.
+need: jacob
+
+k: mousemat, squeaky mousemat
+what: Garden item that snaps your view to a saved yaw and pitch, great for farm setups.
+
+k: infinidirt wand, prismapump, basket of seeds
+what: Garden building tools to place dirt, water and seeds fast.
+
+k: farming money, garden money
+what: Farming gives steady money by selling crops or enchanted crops on the Bazaar, plus copper items and contest rewards. Prices move with mayors and events.
+
+k: melon farm, cane farm, wart farm, pumpkin farm, farm design
+what: Common Garden layouts let you farm with straight lines and rancher's boots. Search the wiki or YouTube for designs for each crop.
+
+k: finnegan, farming mayor
+what: Mayor focused on farming. Perks include pelt and farming bonuses. Popular with farmers.
+
+k: fishing, how to fish, fishing guide
+what: Cast into water or lava to catch items, treasure and sea creatures. Killing sea creatures is where the XP and money is.
+how: Use a good rod, stack sea creature chance and fishing speed, fish in spots with your target creatures, and bring a weapon to kill them.
+
+k: sea creatures, sea creature, water sea creatures, sc
+what: Mobs you fish up. Water ones by level include Squid, Sea Walker, Night Squid, Sea Guardian, Sea Witch, Sea Archer, Rider of the Deep, Catfish, Sea Leech, Guardian Defender, Deep Sea Protector, Water Hydra and the Sea Emperor.
+how: Higher fishing levels unlock rarer creatures.
+
+k: water hydra, hydra
+what: A legendary water sea creature. Drops Hydra-themed items. Strong for its level.
+need: sea creatures
+
+k: sea emperor, the sea emperor, emperor
+what: The legendary top water sea creature. A rare catch that drops parts for Diver's armor.
+need: sea creatures
+
+k: diver's armor, divers armor, emperor's skull
+what: Fishing armor tied to the Sea Emperor.
+need: sea emperor
+
+k: lava fishing, lava sea creatures, magma fishing
+what: Fishing in lava on Crimson Isle and in the Crystal Hollows Magma Fields. Needs a lava rod or Magma Rod line on Crimson Isle.
+need: crimson isle
+how: Crimson Isle lava creatures: Magma Slug, Moogma, Lava Leech, Pyroclastic Worm, Lava Flame, Fire Eel, Taurus, Plhlegblast, Thunder, Lord Jawbus.
+
+k: thunder, thunder fishing
+what: A legendary lava sea creature on Crimson Isle. Drops Thunder armor parts. Big money and XP.
+need: lava fishing
+
+k: lord jawbus, jawbus
+what: The hardest lava sea creature. Very rare, very dangerous, and drops valuable items. Fish with a team if you are not geared.
+need: lava fishing
+
+k: plhlegblast, plhlegblast pool
+what: A rare lava creature only in the Plhlegblast Pool on Crimson Isle. Needs a Lava Rod and patience.
+
+k: crystal hollows fishing, flaming worm, lava blaze, lava pigman, water worm, poisoned water worm, abyssal miner
+what: CH fishing creatures. Water Worm and Poisoned Water Worm in the Goblin Holdout and Precursor water. Flaming Worm, Lava Blaze and Lava Pigman in Magma Fields lava. Abyssal Miner in deep water.
+
+k: trophy fish, trophy fishing, trophy, odger
+what: Special fish caught on Crimson Isle lava, each with a condition. Tiers: Bronze, Silver, Gold, Diamond. Turn in to Odger.
+need: crimson isle, lava fishing
+how: Fish types include Sulphur Skitter, Obfuscated 1 2 3, Steaming-Hot Flounder, Gusher, Blobfish, Slugfish, Flyfish, Lava Horse, Mana Ray, Volcanic Stonefish, Vanille, Skeleton Fish, Moldfin, Soul Fish, Karate Fish, Golden Fish.
+
+k: trophy hunter armor, bronze hunter, silver hunter, gold hunter, diamond hunter
+what: Armor sets from trophy fishing progress. Higher tiers boost trophy fish chance.
+need: trophy fish
+
+k: magma lord armor
+what: Strong lava fishing armor from rare lava sea creature drops.
+
+k: fishing rods, rod, rod of champions, rod of legends, rod of the sea, auger rod, challenging rod, giant fishing rod, shredder, phantom rod, yeti rod, sponge rod, prismarine rod, speedster rod, farmer's rod, ice rod, dirt rod
+what: Water rods. Rod of Champions, Legends and the Sea were the classic line. Auger and Challenging rods are newer. Shredder is a weird rod weapon.
+was: Fishing was reworked in 2024 with rod parts.
+
+k: lava rods, magma rod, inferno rod, hellfire rod, starter lava rod, polished topaz rod
+what: Crimson Isle lava rod line. Magma Rod into Inferno Rod into Hellfire Rod.
+need: lava fishing
+
+k: rod parts, hooks, lines, sinkers, fishing rod parts
+what: 2024 fishing update. Rods take a hook, line and sinker for different bonuses like treasure or sea creature boosts.
+
+k: fishing armor, angler armor, sponge armor, shark scale armor, thunder armor, diver's
+what: Fishing armors from early to late: Angler, Sponge, Shark Scale (Fishing Festival), Thunder and Magma Lord for lava.
+
+k: fishing festival, sharks, shark, nurse shark, blue shark, tiger shark, great white shark
+what: Event from Marina mayor. Sharks appear when fishing. Drop Shark Fins and teeth for Shark Scale armor and Megalodon pet.
+
+k: spooky fishing, grim reaper, phantom fisher, nightmare, werewolf, scarecrow, deep sea spooky
+what: Spooky Festival sea creatures. Drop Spooky fishing items like Phantom Rod parts and Lucky Hoof. Fishing them is a big event money method.
+
+k: winter fishing, frozen steve, frosty, grinch, yeti, reindrake, nutcracker
+what: Sea creatures on Jerry's Workshop. Yeti drops the Baby Yeti pet. Reindrake is the rare legendary.
+
+k: bayou creatures, titanoboa, alligator, banshee, bayou sludge, trash gobbler
+what: Backwater Bayou sea creatures from the 2024 update. Titanoboa is the big one. Check /wiki for current list.
+
+k: fishing bait, bait, carrot bait, fish bait, glowy chum bait, spooky bait
+what: Bait boosts catch odds or speed. Goes in your inventory or Fishing Bag.
+
+k: double hook
+what: Chance to catch two sea creatures at once.
+
+k: fishing pets, flying fish, squid pet, dolphin pet, megalodon, ammonite, blue whale, baby yeti
+what: Fishing pets. Flying Fish was the classic, Ammonite scales with your mining and fishing levels. Megalodon for shark season.
+
+k: treasure fishing, treasure, good catch, great catch
+what: Rare treasure item catches from fishing. Treasure Hook boosts this.
+
+k: fishing xp, fishing level fast, fishing money
+what: Kill sea creatures for XP. Lava fishing on Crimson Isle and Spooky fishing are great money. Prices and rates change.
+
+k: marina, fishing mayor
+what: Mayor with the Fishing Festival, Luck of the Sea and fishing XP perks.
+
+k: foraging, chopping trees, logs
+what: Break logs for foraging XP and collections. Classic in the Park, newer on Galatea.
+
+k: treecapitator, treecap, jungle axe, sweet axe, efficient axe, promising axe, rookie axe
+what: Axes. Treecapitator breaks whole trees on cooldown. Jungle Axe is the cheaper version. Others are early axes.
+
+k: monkey pet, monkey
+what: Classic foraging pet that lowers Treecapitator cooldown and boosts foraging. Sold by Oringo.
+
+k: forest essence, foraging money, enchanted logs
+what: Logs sell well when prices are high. Dark Oak and Jungle are usual picks. Check Bazaar.
+
+k: foraging fortune, foraging gear
+what: Galatea brought new foraging gear and fortune sources. Check /wiki for the current best setup.
+
+k: crimson isle reputation, faction, mage rep, barbarian rep, reputation
+what: Pick Mage or Barbarian. Do faction quests to earn reputation. Reputation unlocks shops, Kuudra tiers and gear.
+how: Do daily quests from the town board. Kill miniboss, fish, fetch, etc.
+
+k: faction quests, daily quests crimson, crimson quests
+what: Daily tasks on Crimson Isle for reputation and coins.
+need: crimson isle reputation
+
+k: crimson bosses, ashfang, bladesoul, barbarian duke x, mage outlaw, magma boss
+what: Crimson Isle minibosses for quests and drops.
+
+k: vanquisher, vanquishers
+what: Rare mob on Crimson Isle that spawns from kills. Drops a Nether Star.
+
+k: matriarch, heavy pearl, matriarch's perfume
+what: Crimson Isle boss in a cave that gives Heavy Pearls daily.
+
+k: crimson armor, aurora armor, terror armor, fervor armor, hollow armor, kuudra armor
+what: Kuudra armors. Crimson for melee, Aurora for mage, Terror for archer, Fervor for attack speed, Hollow for gathering. Each upgrades through Basic, Hot, Burning, Fiery, Infernal tiers with Kuudra Teeth and essence.
+need: crimson isle reputation
+
+k: kuudra, kuudra boss, kuudra runs, kuudra tiers, basic, hot, burning, fiery, infernal
+what: Crimson Isle group boss with five tiers: Basic, Hot, Burning, Fiery, Infernal.
+need: crimson isle, kuudra's hollow
+how: Phases: grab supplies, build the ballista, stun Kuudra by getting eaten and breaking pods, then shoot and DPS. Infernal adds a final phase outside the boat.
+was: Kuudra came with Crimson Isle in 2022. Infernal became the new big money run.
+
+k: kuudra key, kuudra chest
+what: Key used to open the paid Kuudra chest. Bought with coins and Kuudra reputation stuff.
+need: kuudra
+
+k: kuudra drops, kuudra teeth, attribute shards, wheel of fate, enrager, tentacle dye, kuudra mandible
+what: Kuudra chest drops include armor pieces, Kuudra Teeth, attribute items, Enrager, Wheel of Fate and dyes. Infernal has the rarest.
+need: kuudra
+
+k: attributes, attribute, attribute shards, mending, vitality, dominance, veteran, mana pool, magic find attribute, lifeline, breeze, speed attribute
+what: Crimson Isle gear had two attribute rolls like Mana Pool, Dominance, Veteran, Vitality, Mending, Magic Find, Lifeline, Breeze. Combined to level up.
+need: kuudra
+was: Attributes were a big money market until the 2025 Galatea and Hunting update reworked them. Current system may be different.
+
+k: rift, rift guide, rift tips
+what: In the Rift your health is Rift Time and you lose time while inside. Spend Motes in Rift shops.
+how: Enter at the Wizard Tower. Follow the main Rift story quests for Timecharms and collect Enigma Souls.
+
+k: rift time, timecharm, timecharms
+what: Rift Time is your life in the Rift. Timecharms are big story rewards that raise Rift Time permanently.
+
+k: motes, mote
+what: Rift currency. Earned from mobs and activities. Spent in the Rift shops.
+
+k: enigma souls, enigma soul
+what: Like fairy souls but in the Rift. Turn in for rewards.
+need: rift
+
+k: montezuma, montezuma pet, rift cat, soul pieces
+what: Rift pet you build from Soul Pieces found around the Rift.
+need: enigma souls
+
+k: rift areas, wyld woods, black lagoon, dreadfarm, village plaza, west village, living cave, mirrorverse, stillgore chateau, mountaintop, colosseum
+what: Rift areas. Stillgore Chateau is the vampire slayer area. Mirrorverse is a puzzle area. Mountaintop is late.
+
+k: rift prism, prism, rift accessory
+what: Rift item that adds magical power in your accessory bag when you consume it. Many people grab it for the MP.
+
+k: leech supreme, bacte
+what: Rift bosses. Bacte is in the Colosseum.
+
+k: ubik's cube, ubik
+what: Rift minigame cube for motes and items.
+
+k: transylvanian, rift enchants
+what: Rift-only enchants used on Rift gear.
+
+k: calendar, /calendar, events, skyblock year, seasons
+what: SkyBlock has its own calendar with seasons (Early Spring to Late Winter). Events happen on set dates. A SkyBlock year is a few real days.
+how: Open /calendar to see what is next.
+
+k: spooky festival, spooky, halloween, candy, green candy, purple candy
+what: Late Autumn event. Spooky mobs drop candy while you grind. Trade candy at the Fear Mongerer for Spooky items and pets.
+how: Grind fast spawning mobs or fish for Spooky sea creatures.
+was: Black Cat pet was a famous Spooky reward for speed.
+
+k: fear mongerer shop, spooky shop, black cat, bat pet, spooky items
+what: Spooky shop sells things like the Black Cat pet, Bat pet, Spooky armor items and Spooky accessories.
+
+k: season of jerry, jerry event, gifts, white gift, green gift, red gift, jerry's workshop event
+what: Late Winter event. Jerry's Workshop opens. Protect the workshop from Gifts invaders in waves. Gifts give winter loot.
+how: Open gifts with someone else for bigger rewards.
+
+k: new year, new year celebration, new year cake, century cake
+what: Event at the start of each SkyBlock year. Get a New Year Cake labeled with the year. Collectors hunt for cakes of every year.
+
+k: century cakes, cake buff
+what: Special cakes from the Community and New Year that give a small stat buff for a while.
+
+k: mythological ritual, diana, diana event, burrows, griffin, ancestral spade
+what: Event from Mayor Diana. Use the Ancestral Spade to follow burrows and dig up treasure and mobs. Needs a Griffin pet equipped.
+how: Buy a Griffin pet, buy the Ancestral Spade from the Hub NPC, follow the particles.
+
+k: minos inquisitor, inquisitor, inq
+what: The rare top mob from Diana burrows. Drops Chimera books and more. Everyone in the lobby rushes to kill it.
+need: mythological ritual
+
+k: chimera, chimera book
+what: Ultimate enchant from Minos Inquisitor that copies some of your pet's stats to your weapon. Great with Golden Dragon.
+
+k: mythological drops, daedalus stick, daedalus axe, minos relic, crochet tiger plushie, dwarf turtle shelmet, antique remedies, griffin feather
+what: Diana loot. Daedalus Stick crafts the Daedalus Axe (magic find and coin boost). Minos Relic, Crochet Tiger Plushie, Dwarf Turtle Shelmet and Antique Remedies are pet items.
+need: mythological ritual
+
+k: diana mobs, minos hunter, siamese lynxes, minotaur, gaia construct, minos champion
+what: Mobs from Diana burrows. Higher Griffin rarity unlocks tougher mobs.
+
+k: dark auction items, midas sword, midas staff, hegemony artifact, skeleton key, sharpness vii, da enchant
+what: Common DA items. Midas Sword and Staff damage depends on how much you paid. Hegemony gives extra magical power. Skeleton Key opens rare dungeon chests.
+
+k: traveling zoo, oringo pets, zoo pets
+what: Early Summer and Early Winter event. Oringo sells legendary pets like Elephant, Monkey, Giraffe, Lion, Tiger and Blue Whale.
+
+k: hoppity, hoppity's hunt, chocolate factory, /cf, rabbits, chocolate
+what: An Easter-style event and a clicker game. Click the Chocolate Factory for chocolate, find Hoppity eggs, collect rabbits. Chocolate buys rewards.
+was: Added in spring 2024 and got people clicking again like Cookie Clicker.
+
+k: mining fiesta, cole fiesta
+what: Mining event from Mayor Cole. Boosts mining rewards and refined minerals drop.
+
+k: fishing festival
+what: Marina event where sharks appear when fishing.
+
+k: jacob contest event, farming event
+what: Jacob's contests happen all the time on a schedule, not only once a year.
+
+k: election, voting, mayor election, vote
+what: Every SkyBlock year players vote for a mayor in the Hub Election Room. The winner gives perks for a year.
+how: Vote at the Election building in the Hub.
+was: Mayors came around 2021. Later a Minister system gave the runner-up a single perk.
+
+k: mayor, mayors, mayor perks, current mayor
+what: Normal mayors: Aatrox, Cole, Diana, Diaz, Finnegan, Foxy, Marina, Paul. Special mayors: Derpy, Jerry, Scorpius.
+how: Check the Hub Election building for the current mayor. Perks may have changed.
+
+k: aatrox, slayer mayor
+what: Slayer mayor. Perks include more slayer XP, cheaper slayer quests and higher boss spawn rate.
+
+k: cole, mining mayor
+what: Mining mayor. Perks include Mining Fiesta, mining XP buffs and Prospection.
+
+k: diana, mythological mayor, pet mayor
+what: Mayor with Mythological Ritual, Pet XP buff and Lucky perks. People love her for Diana burrows and pet leveling.
+
+k: diaz, economy mayor
+what: Economy mayor focused on coins, like Long Term Investment and shopping deals.
+
+k: finnegan
+what: Farming mayor with pelt and farming boosts.
+
+k: foxy, events mayor
+what: Event mayor. Perks extend or add events and boost things like Spooky and Jerry events.
+
+k: marina
+what: Fishing mayor with Fishing Festival and fishing XP and sea creature boosts.
+
+k: paul, dungeon mayor, ezpz
+what: Dungeon mayor. EZPZ gives bonus dungeon score. Benediction boosts blessings. Marauder lowers dungeon item and chest costs.
+
+k: derpy, special mayor derpy
+what: Special chaos mayor with perks like Turbo Minions, Moar Skillz and Quad Taxes, plus double mob health.
+was: Derpy years were memes for crazy minion profits and taxes.
+
+k: jerry, special mayor jerry, perkpocalypse
+what: Special mayor. Perkpocalypse rotates perks from other mayors during his term.
+
+k: scorpius, special mayor scorpius, darker auction, bribe
+what: Special mayor. Runs the Darker Auction with rare items and pays bribes to voters.
+
+k: barry, old mayor
+what: An early mayor who was removed. Some old guides mention him.
+
+k: dante, april fools dante, dante dictatorship
+what: April Fools 2022 event where Dante took over as a dictator with silly rules. Became a meme.
+
+k: minister, ministers
+what: Later election change where the second place candidate becomes a minister with one perk.
+
+k: pets, pet, /pets, pet menu
+what: Pets follow you and give stats and abilities. Max level 100 for most pets, 200 for Golden Dragon. Rarity matters.
+how: Open with /pets. Equip one at a time. Level by doing the related activity.
+
+k: pet rarity, pet tiers, upgrade pet, pet tier boost
+what: Rarities from Common to Legendary, some Mythic. Kat upgrades rarity. Tier Boost raises one rarity while held.
+
+k: pet items, pet item
+what: Held items for pets. Examples: Tier Boost, Exp Share, Lucky Clover, Textbook, Saddle, Bigger Teeth, Serrated Claws, Hardened Scales, Sharpened Claws, Gold Claws, Minos Relic, Antique Remedies, Crochet Tiger Plushie, Dwarf Turtle Shelmet, Washed-up Souvenir, Spooky Cupcake.
+
+k: exp share, exp share pet item, pet leveling
+what: Shares pet XP to your non-active pets. Great for leveling several at once.
+
+k: pet candy
+what: Feeds pets XP. Limited uses per pet.
+
+k: pet score, pet score bonus
+what: Collecting unique pets raises pet score, which gives magic find.
+
+k: ender dragon pet, edrag
+what: Legendary pet with strength and damage bonus. Was a standard melee pet before Golden Dragon.
+need: dragon's nest
+
+k: golden dragon pet, gdrag, golden dragon
+what: Levels to 200, gives huge strength and coin-based bonuses. Very expensive to level.
+need: ender dragon pet
+
+k: black cat
+what: Spooky pet that raises speed cap and magic find.
+
+k: griffin pet
+what: Needed for Diana burrows. Higher rarity unlocks tougher burrow mobs.
+
+k: tiger pet, lion pet
+what: Combat pets with ferocity and damage bonuses.
+
+k: wither skeleton pet, skeleton horse pet, sheep pet, jellyfish pet, spirit pet
+what: Dungeon and class pets. Sheep for mage mana. Jellyfish for healer. Spirit for dungeon revives.
+
+k: blaze pet, enderman pet, wolf pet, hound pet
+what: Combat pets for specific mobs and slayers.
+
+k: guardian pet, parrot pet, phoenix pet
+what: Mage and specialty pets.
+
+k: bee pet, rabbit pet, chicken pet, pig pet, horse pet, rock pet, turtle pet, snowman pet, mithril golem
+what: Utility and gathering pets.
+
+k: ammonite pet, dolphin pet, flying fish pet, megalodon pet, blue whale pet, squid pet
+what: Fishing pets.
+
+k: bat pet
+what: Spooky pet with intelligence and speed.
+
+k: rat pet, rat
+what: A joke-flavored pet tied to the rats running around the Hub. Added around 2021.
+
+k: kuudra pet
+what: Pet from Kuudra content with Crimson Isle bonuses.
+need: kuudra
+
+k: tarantula pet, spider pet
+what: Spider pets from Tarantula slayer and spider stuff.
+
+k: pet skins
+what: Cosmetic skins for pets. Collected and traded.
+
+k: accessories, accessory, talisman, talismans, accessory bag, /acc
+what: Items in your Accessory Bag that give stats. Each unique accessory adds Magical Power.
+how: Open with /acc. Upgrade bag size from Redstone collection and Jacobus.
+was: Called Talismans until around 2022.
+
+k: magical power, mp, magic power
+what: Total power from accessories. Common 3, Uncommon 5, Rare 8, Epic 12, Legendary 16, Mythic 22. Higher MP boosts your chosen Power.
+
+k: accessory power, power stones, selected power, maxwell, thaumaturgy
+what: Choose a Power in your accessory bag. Higher MP gives more stats. Power Stones unlock new powers.
+
+k: tuning, tuning points
+what: Spend tuning points from MP to tweak stats in the Accessory Bag.
+
+k: recombobulator, recomb, recombobulator 3000
+what: Raises an item's rarity by one. Huge for accessories (more MP).
+how: Buy on the AH or from dungeons.
+
+k: enrichment, enrichments
+what: Swappable extra stat on legendary or higher accessories.
+
+k: hegemony, hegemony artifact
+what: Dark Auction accessory that boosts your magical power a lot.
+
+k: talisman of coins, coin talisman
+what: Early accessory.
+
+k: zombie talisman, zombie ring, zombie artifact
+what: Zombie accessory line from Rev slayer.
+
+k: spider talisman, spider ring, spider artifact
+what: Spider accessory line.
+
+k: speed talisman, speed ring, speed artifact
+what: Speed accessory line.
+
+k: feather talisman, feather ring, feather artifact
+what: Fall damage accessory line.
+
+k: potion affinity, potion affinity talisman
+what: Potion duration accessory line.
+
+k: wolf paw, wolf talisman, wolf ring
+what: Wolf accessory line.
+
+k: candy talisman, candy ring, candy artifact
+what: Spooky accessory line.
+
+k: treasure talisman, treasure ring, treasure artifact
+what: Dungeon accessory line.
+
+k: bat artifact, bat ring, bat talisman
+what: Bat accessory line.
+
+k: ender artifact, ender relic
+what: End accessory line.
+
+k: wither artifact, wither relic
+what: Wither accessory line.
+
+k: personal compactor, personal deletor
+what: Accessories that compact or delete items as you pick them up.
+
+k: experience artifact, experience talisman
+what: Boosts experience orbs.
+
+k: day crystal, night crystal
+what: Accessories for day and night bonuses.
+
+k: haste ring
+what: Mining speed accessory.
+
+k: pocket espresso machine
+what: Ability cooldown accessory from Voidgloom.
+
+k: handy blood chalice
+what: Heals you. Voidgloom drop.
+
+k: master skull, master skull tier
+what: Dungeons accessory line from Tier 1 to 7.
+
+k: titanium relic, titanium talisman
+what: Mining accessory line.
+
+k: mineral talisman
+what: Mining accessory.
+
+k: blood god crest
+what: Accessory for blood mobs.
+
+k: bait ring
+what: Fishing accessory for bait.
+
+k: melody's hair, melody
+what: Harp accessory from Melody's songs.
+
+k: campfire talisman, campfire badge
+what: Accessory line from the Campfire Trials.
+
+k: wood affinity, wood talisman
+what: Foraging accessory line.
+
+k: red claw artifact
+what: Sven accessory.
+
+k: catacombs expert ring
+what: Dungeon accessory.
+
+k: abicase
+what: Accessory case for the Abiphone.
+
+k: reforge, reforges, reforging, reforge stone, reforge anvil
+what: Reforges add a prefix with stats to an item. Basic ones are random from the Blacksmith. Better ones need a Reforge Stone at the Reforge Anvil.
+how: Put the item and stone in the Reforge Anvil and pay coins. Cost scales with item rarity.
+
+k: blacksmith reforges, sword reforges, gentle, odd, fast, fair, epic, sharp, heroic, spicy, legendary reforge
+what: Random sword reforges from the Blacksmith. Legendary, Spicy and Sharp are common melee picks.
+
+k: bow reforges, awkward, fine, neat, grand, hasty, rapid, unreal, deadly
+what: Random bow reforges. Rapid and Unreal were common archer picks.
+
+k: armor reforges, clean, fierce, heavy, light, mythic, pure, smart, titanic, wise
+what: Random armor reforges. Fierce for strength and crit damage. Wise for mana.
+
+k: fabled, dragon claw
+what: Sword reforge from the Dragon Claw stone. Big strength and crit damage. Classic top melee reforge.
+
+k: withered, wither blood
+what: Sword reforge from Wither Blood. Strength scales with Catacombs level. A top dungeon melee reforge.
+
+k: ancient, precursor gear
+what: Armor reforge from the Precursor Gear stone. Strength, crit, and crit damage scaling with Catacombs level.
+
+k: renowned, dragon horn
+what: Armor reforge from the Dragon Horn stone. Small boost to all stats.
+
+k: spiritual, spirit decoy
+what: Bow reforge from the Spirit Decoy stone.
+
+k: necrotic, necromancer's brooch
+what: Armor reforge for mage with intelligence.
+
+k: loving, red scarf
+what: Chestplate reforge from the Red Scarf with ability damage.
+
+k: giant, giant tooth
+what: Armor reforge from the Giant Tooth with lots of health.
+
+k: jaded, jaderald
+what: Mining armor reforge.
+
+k: fruitful, onyx
+what: Mining tool reforge.
+
+k: auspicious, rock gemstone
+what: Mining tool reforge.
+
+k: fleet, diamonite
+what: Mining tool reforge with mining speed.
+
+k: refined, refined amber
+what: Mining tool reforge.
+
+k: blessed, blessed fruit
+what: Farming tool reforge with farming fortune.
+
+k: bountiful, golden ball
+what: Farming tool reforge with farming fortune and coins.
+
+k: mossy, overgrown grass
+what: Farming tool reforge.
+
+k: warped, warped stone
+what: AOTE and AOTV reforge.
+
+k: suspicious, suspicious vial
+what: Sword reforge.
+
+k: gilded, midas jewel
+what: Reforge for Midas items.
+
+k: precise, optical lens
+what: Bow reforge with crit damage.
+
+k: submerged, deep sea orb
+what: Armor reforge for fishing.
+
+k: reinforced, rare diamond
+what: Armor reforge with defense.
+
+k: empowered, sadan's brooch
+what: Armor reforge for health and defense.
+
+k: undead, premium flesh
+what: Armor reforge for undead mobs.
+
+k: ridiculous, red nose
+what: Armor reforge for health.
+
+k: perfect, diamond atom
+what: Armor reforge with defense.
+
+k: rooted, burrowing spores
+what: Farming armor reforge.
+
+k: mithraic, pure mithril
+what: Mining armor reforge.
+
+k: enchants, enchantments, enchanting, enchant table, anvil
+what: Enchants add effects to items. Use the Enchanting Table, books, or the Anvil to combine.
+how: Higher levels need books from drops, the Dark Auction or the Bazaar.
+
+k: ultimate enchants, ultimate, ult enchants
+what: One ultimate enchant per item. Examples: One For All, Soul Eater, Chimera, Combo, Legion, Last Stand, Rend, Swarm, Duplex, Fatal Tempo, Inferno, Bank, No Pain No Gain, Ultimate Wise, Wisdom, Ultimate Jerry and Bobbin' Time.
+
+k: one for all, ofa
+what: Ultimate sword enchant that removes all others and adds a big damage boost.
+
+k: soul eater
+what: Ultimate sword enchant that steals damage from the last mob killed.
+
+k: chimera ult
+what: Ultimate that adds part of your pet's stats.
+
+k: combo
+what: Ultimate that stacks strength per kill.
+
+k: legion
+what: Ultimate armor enchant that boosts stats per nearby player.
+
+k: last stand
+what: Ultimate armor enchant that boosts defense when low health.
+
+k: wisdom ult, ultimate wise
+what: Ultimate Wise lowers ability mana cost. Wisdom adds intelligence on armor.
+
+k: duplex, reiterate
+what: Ultimate bow enchant that shoots a second arrow. Was renamed from Reiterate.
+
+k: fatal tempo
+what: Ultimate weapon enchant that stacks ferocity with fast hits.
+
+k: inferno
+what: Ultimate sword enchant that lights mobs and deals burst damage.
+
+k: bank
+what: Ultimate armor enchant that saves coins on death.
+
+k: no pain no gain
+what: Ultimate armor enchant that gives XP when hit.
+
+k: swarm
+what: Ultimate sword enchant that gets stronger with more nearby mobs.
+
+k: rend
+what: Ultimate bow enchant that rips arrows out for damage.
+
+k: bobbin' time
+what: Ultimate fishing rod enchant that boosts with nearby bobbers.
+
+k: sharpness, sharp
+what: Sword damage boost. Sharpness VI from the DA and VII from rare sources.
+
+k: smite
+what: Bonus vs undead. Smite VI and VII for Rev.
+
+k: bane of arthropods, boa
+what: Bonus vs spiders.
+
+k: critical, crit enchant
+what: More crit damage. Critical VI from Sven, VII from rare sources.
+
+k: first strike, triple strike
+what: Bonus damage on first hits.
+
+k: giant killer
+what: Bonus vs mobs with more health than you.
+
+k: ender slayer
+what: Bonus vs endermen and dragons.
+
+k: execute
+what: Bonus vs low health mobs.
+
+k: cubism
+what: Bonus vs creepers, slimes and magma cubes.
+
+k: impaling
+what: Bonus vs sea creatures.
+
+k: life steal, syphon, vampirism
+what: Healing enchants. Life Steal and Syphon heal on hit. Vampirism heals on kill.
+
+k: looting, scavenger, luck
+what: Looting gives more drops. Scavenger gives coins on kill. Luck boosts drops.
+
+k: venomous
+what: Poison and slow on hit.
+
+k: thunderlord, thunderbolt
+what: Lightning on hit.
+
+k: lethality
+what: Lowers enemy defense.
+
+k: prosecute
+what: Bonus damage vs high health mobs.
+
+k: titan killer
+what: Bonus vs mobs with high defense.
+
+k: dragon hunter
+what: Bonus vs dragons.
+
+k: champion
+what: Bonus coins and XP on kills.
+
+k: cleave
+what: Hits nearby mobs too.
+
+k: fire aspect
+what: Sets mobs on fire.
+
+k: telekinesis
+what: Old enchant that sent drops straight to your inventory.
+was: Removed in a later update when auto pickup became default.
+
+k: growth
+what: Armor health enchant.
+
+k: protection
+what: Armor defense enchant.
+
+k: rejuvenate
+what: Armor health regen enchant.
+
+k: strong mana, ferocious mana, hardened mana
+what: Armor enchants that turn some of your max mana into other stats.
+
+k: smarty pants
+what: Leggings intelligence enchant.
+
+k: sugar rush
+what: Boots speed enchant.
+
+k: pesterminator
+what: Armor enchant for pests in the Garden.
+
+k: green thumb
+what: Farming armor enchant.
+
+k: dedication
+what: Farming tool enchant that scales with crop milestones.
+
+k: compact
+what: Mining tool enchant that compacts drops.
+
+k: fortune
+what: Mining fortune enchant.
+
+k: efficiency
+what: Mining speed enchant.
+
+k: pristine enchant
+what: Mining enchant that boosts pristine.
+
+k: experience enchant
+what: More XP orbs.
+
+k: angler, caster, frail, blessing, expertise, luck of the sea, lure
+what: Fishing enchants. Angler raises sea creature chance. Caster gives a chance not to use bait. Frail lowers sea creature health. Blessing boosts loot. Expertise counts sea creature kills and grows. Luck of the Sea and Lure work like vanilla but stronger.
+
+k: power, snipe, overload, infinite quiver
+what: Bow enchants. Power is damage. Snipe for distance. Overload for crits. Infinite Quiver saves arrows.
+
+k: respite, counter-strike, true protection, reflection, feather falling, depth strider, thorns, big brain
+what: Armor enchants. True Protection adds true defense. Big Brain adds intelligence. Thorns reflects damage.
+
+k: divine gift
+what: Magic find enchant.
+
+k: transylvanian
+what: Rift enchant.
+
+k: experimentation table, experiments, superpairs, chronomatron, ultrasequencer
+what: Enchanting minigames for XP and enchant books.
+
+k: enchanted books, books, book bundle
+what: Books apply enchants via the Anvil.
+
+k: hot potato book, hpb, fuming potato book, fpb
+what: Each hot potato book adds stats. Up to 10 HPB then 5 FPB.
+
+k: art of war
+what: Book that adds strength to a weapon.
+
+k: art of peace
+what: Book that adds health to armor.
+
+k: farming for dummies
+what: Book that adds farming fortune.
+
+k: polarvoid book
+what: Upgrade book for mining tools and drills.
+
+k: mana disintegrator
+what: Upgrade that lowers mana cost.
+
+k: transmission tuner
+what: Upgrade that raises AOTV teleport range.
+
+k: silex
+what: Item that lets you push Efficiency past level V.
+
+k: etherwarp conduit, etherwarp
+what: AOTV upgrade that lets you teleport where you look.
+
+k: early game gear, starter gear, first armor, beginner armor
+what: Early armor: Leaflet, Mushroom, Lapis (for XP), Pumpkin, Cactus, Golem, Hardened Diamond, Miner's Outfit. Then Young or Unstable Dragon, Tarantula, Ender Armor and Superior Dragon as a mid game goal.
+how: Craft from collections or buy cheap on the AH.
+
+k: early game weapons, starter sword, first weapon
+what: Early weapons: Undead Sword, Spider Sword, Golem Sword, Raider Axe, Zombie Sword, Ornate Zombie Sword, Tactician's Sword, Aspect of the End, Revenant Falchion, Ember Rod, Ink Wand.
+
+k: aspect of the end, aote
+what: Teleports you 8 blocks forward. The most famous early item. Everyone had one in 2019.
+how: Craft with Ender Pearl collection.
+
+k: aspect of the void, aotv
+what: Upgrade of AOTE with longer teleport and the Ether Transmission when sneaking (with Etherwarp Conduit).
+how: Craft from AOTE with Null Ovoids and Voidgloom drops. Upgrade with Etherwarp Merger and Transmission Tuners.
+
+k: aspect of the dragons, aotd, aotd sword
+what: Ender Dragon sword with Dragon Rage knockback blast. Was a big early end game weapon in 2019 and 2020.
+
+k: emerald blade
+what: Sword that gets stronger the more coins you carry. Was a rich player meme weapon early on.
+
+k: raider axe
+what: Cheap early axe that scales with kills.
+
+k: ink wand
+what: Wand that shoots ink for damage and blindness.
+
+k: midas sword
+what: Dark Auction sword. Damage scales with the price paid, capping at a high bid.
+
+k: midas staff
+what: Dark Auction mage staff that shoots molten waves.
+
+k: yeti sword
+what: Sword from winter content that throws ice.
+
+k: livid dagger mid
+what: Mid game melee choice before Hyperion era.
+
+k: daedalus axe
+what: Diana axe that boosts magic find and coins from kills.
+
+k: frozen scythe
+what: Mage weapon that shoots ice.
+
+k: ice spray wand
+what: Mage wand that freezes mobs. Paired with Necron blades in old mage setups.
+
+k: gyrokinetic wand, gyro
+what: Mage wand that pulls mobs together. Used in dungeons.
+
+k: soul whip
+what: Weapon that whips mobs at range.
+
+k: bonzo's staff
+what: F1 mage staff that shoots balloons.
+
+k: superior dragon armor, superior, sup
+what: Dragon armor with all stats. The classic mid to late game set.
+
+k: strong dragon armor, young dragon armor, unstable dragon armor, wise dragon armor, old dragon armor, protector dragon armor, holy dragon armor
+what: Dragon armors from Ender Dragons. Strong for strength (and AOTD), Young for speed, Unstable for crit and lightning, Wise for mana, Old for health, Protector for defense, Holy for healing.
+
+k: ender armor
+what: End armor that doubles in the End.
+
+k: tarantula armor
+what: Tarantula slayer armor with crit damage.
+
+k: golem armor
+what: Early tank armor.
+
+k: lapis armor
+what: Gives extra XP. Good for early skill grinding.
+
+k: mid game, mid game gear, what next
+what: Mid game: Shadow Assassin, Superior Dragon, Frozen Blaze, Spirit Sceptre, Giant's Sword, Livid Dagger. Start F5 to F7 and T3-T4 slayers.
+
+k: late game, end game, endgame gear
+what: Late game: Hyperion, Terminator, Dark Claymore, Wither armor, Infernal Kuudra armor. Run M7, T4/T5 slayers, Infernal Kuudra.
+
+k: end game money, best money, money making
+what: Money depends on stage. Prices change. Check Bazaar and AH before investing.
+
+k: early money, beginner money, how to make money early
+what: Early: farm crops, mine in the Dwarven Mines, set up minions, do commissions, fish, sell on Bazaar, NPC flip, do Jacob's contests.
+
+k: mid money, mid game money
+what: Mid: Dwarven commissions, gemstone mining, F5 to F7 runs, Sven and Rev T4, Blaze slayer, Basic to Hot Kuudra, Garden visitors.
+
+k: late money, rich, end game money
+what: Late: M7 runs, Infernal Kuudra, T4 Voidgloom, T5 Rev, Diana with Diana mayor, Glacite Mineshafts, high fortune Garden farming, Bazaar flipping.
+
+k: bazaar flipping, bz flip, flipping
+what: Place buy orders lower and sell offers higher on the Bazaar. Profit from the spread minus tax.
+how: Pick items with good volume and spread. Do not overstack one item.
+
+k: npc flip, npc flipping
+what: Buy cheap items on the Bazaar and sell to NPCs for more. Margins are small.
+
+k: craft flip, crafting flip
+what: Buy materials, craft an item, sell for more.
+
+k: ah flipping, auction flipping, sniping
+what: Buy underpriced BINs and relist higher. Mods help. Watch taxes.
+
+k: lowball, lowballer
+what: Buying items cheap from players who want fast coins.
+
+k: bin, buy it now
+what: Auction House instant buy listing.
+was: Added in 2020. Before BIN, everything was auctions.
+
+k: auction tax, ah tax, claim tax
+what: Taxes when you claim high value auction sales. A small listing fee also exists.
+
+k: market manipulation, manip, bz manip
+what: People buying up items to raise prices. Hypixel has punished some cases. Avoid buying hyped items at the top.
+
+k: minions, minion, minion slots, unique minions
+what: Minions gather resources on your island. Unlock more slots by crafting unique minions and with Community upgrades.
+how: Craft minions, place them, add fuel and upgrades, collect.
+
+k: minion tiers, tier xi, tier xii, minion upgrade
+what: Minions go up to Tier XI, some to XII. Higher tiers work faster.
+
+k: minion fuel, fuel, coal fuel, enchanted lava bucket, magma bucket, plasma bucket, hamster wheel fuel, foul flesh fuel, catalyst, hyper catalyst, everburning flame, inferno fuel
+what: Fuels boost speed. Enchanted Lava Bucket, Magma Bucket and Plasma Bucket are permanent. Catalysts multiply production for a short time. Inferno fuel is for Inferno minions.
+
+k: minion upgrades, super compactor, super compactor 3000, compactor, diamond spreading, auto smelter, budget hopper, enchanted hopper, flycatcher, minion expander, soulflow engine
+what: Upgrades. Super Compactor compacts to enchanted items. Diamond Spreading adds diamonds. Hoppers auto sell. Flycatcher and Minion Expander speed or range. Soulflow Engines are for specific minions.
+
+k: best minions, minion money, best minion
+what: Historically: Snow, Clay, Slime, Magma Cube, Tarantula, Revenant, Voidling, Inferno, Flower, Fishing. Best changes with prices.
+
+k: snow minion
+what: Classic easy money minion with diamond spreading.
+
+k: inferno minion
+what: Blaze-themed minion that makes special drops with Inferno fuel. Huge money in 2022.
+
+k: minion chest, small storage, medium storage, large storage
+what: Extra storage for minions.
+
+k: crystals, farm crystal, woodcutting crystal, mithril crystal
+what: Island crystals that boost nearby minions.
+
+k: beacon, private island beacon
+what: Boosts minion speed on your island.
+
+k: corrupt soil
+what: Minion upgrade that spawns corrupt mobs for drops.
+
+k: commands, cmds, useful commands
+what: Common commands: /sbmenu, /warp, /hub, /is, /bz, /ah, /pets, /wardrobe, /eq, /storage, /ec, /acc, /recipe, /viewrecipe, /collection, /skills, /stats, /calendar, /party, /pc, /ac, /cc, /gc, /msg, /r, /visit, /trade, /hotm, /desk, /cf, /pf, /wiki.
+
+k: /wardrobe, wardrobe
+what: Save armor sets and swap fast.
+
+k: /eq, equipment, /equipment
+what: Opens equipment slots (necklace, cloak, belt, gloves).
+
+k: /storage, storage, backpacks, ender chest
+what: Opens ender chest pages and backpacks.
+
+k: /recipe, /viewrecipe
+what: Shows how to craft an item.
+
+k: /pc, /ac, /cc, /gc, chat channels
+what: Party chat, all chat, coop chat, guild chat.
+
+k: /party, /p, party commands, /p warp, /p transfer, /p kick, /p list
+what: Make and manage parties.
+
+k: /visit, visit island
+what: Visit someone's island.
+
+k: /trade, trading
+what: Trade items with another player. Check both sides carefully.
+
+k: /wiki
+what: Opens the official wiki link for what you hold or search.
+
+k: abiphone, phone, call npc
+what: Phone to call NPCs like Maddox and others. Contacts unlock over time.
+
+k: shortcuts, hotkeys, quick menu
+what: Use your hotbar menu item and commands for speed. Many mods add more.
+
+k: mods, allowed mods, sb mods, neu, skyhanni, skytils
+what: Common SkyBlock mods: NotEnoughUpdates, SkyHanni, Skytils and others. Some features may break rules. Hypixel bans macros and cheats.
+
+k: macros, macroing, auto farm, bans
+what: Hypixel bans macros and automation. Do not use them.
+
+k: progression, what should i do, where to start, guide, roadmap
+what: Rough path: farm, mine and fight early, set up minions, get combat to unlock slayers and dungeons, grind skills, then go deeper into dungeons, mining, Garden, Crimson Isle and Kuudra.
+
+k: early game progression, beginner, new player, first day
+what: Do starter quests, get basic tools, farm and mine for coins, craft early minions, get fairy souls, grind combat. Buy a Booster Cookie when you can.
+
+k: mid game progression
+what: Get Superior or Shadow Assassin, do F5 to F7, Sven and Rev T4, Blaze slayer, Garden levels, HOTM, and start Kuudra Basic or Hot.
+
+k: late game progression
+what: Push M7, Infernal Kuudra, T4 Voidgloom, T5 Rev, high HOTM, max Garden, and big accessory bag with high magical power.
+
+k: beginner mistakes, newbie mistakes, common mistakes
+what: Spending all coins on gear too early, selling rare drops to NPCs, buying from scammers, ignoring accessories and magical power, not using the Bazaar, wasting money on hype items.
+
+k: scams, scammer, coin scam, trade scam
+what: Common scams: fake middlemen, fake carries, trade swaps, "lend me" scams, fake giveaways. Never give items first. Always check trades.
+
+k: skyblock history, old skyblock, 2019 skyblock
+what: SkyBlock launched in June 2019 with a small map and simple skills. Many systems came later: Bazaar in 2019, Dungeons in 2020, Dwarven Mines 2021, Crystal Hollows 2021, Crimson Isle 2022, Garden 2023, Rift 2023, Glacite 2024, Galatea 2025.
+
+k: old metas, old meta, previous meta
+what: Old metas included AOTE and AOTD early, AOTS and Reaper for rev, Superior Dragon, Necron blade mage meta, Terminator archer meta.
+
+k: removed items, removed, nerfed, old items
+what: Many items were nerfed or removed, like old Telekinesis enchant, Heat in the Crystal Hollows, Barry mayor, and old talisman name.
+
+k: nerfs, big nerfs
+what: Notable nerfs: damage formula changes, Terminator changes, Hyperion changes, minion profit changes. Check the patch notes.
+
+k: famous updates, big updates
+what: Dungeons 2020, Mining update 2021, Crystal Hollows 2021, Crimson Isle 2022, SkyBlock Levels 2022, Garden 2023, Rift 2023, Glacite 2024, fishing 2024, Galatea 2025.
+
+k: dupe, duping, coin dupe
+what: There were dupes in SkyBlock history that Hypixel fixed and wiped. Duped items got removed.
+
+k: wipes, profile wipe, alpha wipe
+what: The alpha had wipes. The public game has not had a full wipe.
+
+k: skyblock alpha, alpha network
+what: Hypixel uses an Alpha network to test SkyBlock updates.
+
+k: minikloon
+what: Early SkyBlock lead developer.
+
+k: hypixel team, admins
+what: Hypixel staff make updates and post patch notes on the forums.
+
+k: patch notes, update notes
+what: Read updates on the Hypixel forums.
+
+k: skyblock 1.21, version, modern version
+what: Hypixel has worked on moving SkyBlock to newer Minecraft versions. Status may have changed.
+
+k: trivia, fun facts
+what: Fun facts: Jerry is the villager mascot. The Rat pet exists. Fairy souls have grown over time. Hyperion was once called Necron's Blade.
+
+k: jerry, jerry the villager, jerry box
+what: Jerry is the SkyBlock mascot villager. He has his own island event, and Jerry boxes give random loot.
+
+k: fairy soul tips, fairy souls where
+what: Use the wiki or a mod to find fairy souls. Many are on every island.
+
+k: skyblock xp tips, sb level fast
+what: Do tasks across all categories. Collections, skills, slayers, dungeons, museum and more give XP.
+
+k: magical power tips, mp fast
+what: Buy cheap accessories, recombobulate, fill your bag, and get the Rift Prism.
+
+k: dungeon tips, dungeons tips
+what: Learn secrets, do puzzles, don't die, and pick a class you like.
+
+k: slayer tips
+what: Start low tiers, gear up for each boss, and use Aatrox years.
+
+k: mining tips early
+what: Do commissions daily and get HOTM up.
+
+k: farming tips early
+what: Get the Garden, do visitors, and farm one crop well.
+
+k: fishing tips early
+what: Fish where creatures are good for your level and kill them fast.
+
+k: crimson tips
+what: Pick a faction, do daily quests, and work toward Kuudra.
+
+k: rift tips
+what: Do the main story, grab enigma souls and the Rift Prism.
+
+k: bazaar tips
+what: Use buy orders, avoid instant buy when you can wait.
+
+k: ah tips
+what: Check price history, don't overpay for BINs.
+
+k: minion tips
+what: Fill slots, use fuel and compactors, and collect often.
+
+k: pet tips
+what: Use the right pet for the activity and level them with Exp Share.
+
+k: accessory tips
+what: Buy cheap accessories first for MP.
+
+k: reforge tips
+what: Use stones on main gear, random ones are fine early.
+
+k: enchant tips
+what: Use books from the Bazaar, and get the key ones like Sharpness, Critical, Protection and Growth.
+
+k: money tips
+what: Don't waste coins, save for upgrades, and use the Bazaar.
+
+k: ender dragons, dragon types, protector dragon, old dragon, wise dragon, unstable dragon, young dragon, strong dragon, superior dragon
+what: Dragon types in the Dragon's Nest: Protector, Old, Wise, Unstable, Young, Strong and Superior (rarest). Each drops its own armor fragments.
+how: Fragments craft that dragon's armor. Superior is the rare one everyone hopes for.
+
+k: dragon fragments, superior fragment, strong fragment, frags
+what: Dragon armor is crafted from fragments: helmet 5, chestplate 8, leggings 7, boots 4. You get more fragments by doing more damage and placing eyes.
+
+k: dragon egg, ender dragon egg, aote egg
+what: Rare drop from dragon fights used toward the Ender Dragon pet.
+
+k: summoning eye, eye, zealot eye
+what: Needed to summon dragons. Dropped by Zealots (Special Zealots are guaranteed) and Voidgloom.
+
+k: special zealot
+what: Rare pink-ish Zealot that always drops a Summoning Eye. Hunting them was a classic 2019-2020 grind.
+
+k: golden dragon egg
+what: Egg that hatches into a Golden Dragon pet. Comes from rare sources, check current way.
+
+k: wither cloak sword, wither cloak
+what: F7 sword that makes you immune to damage for a short time but drains mana.
+
+k: wither goggles
+what: Mage helmet that gives intelligence and ability damage.
+
+k: dungeon gear tips, dungeon item stars
+what: Upgrade main dungeon gear with stars using essence before buying something new.
+
+k: crimson isle shops, crimson shop
+what: Faction shops sell Kuudra keys, armor pieces, and faction gear. Higher rep unlocks more.
+
+k: mana flux, overflux, plasmaflux, radiant power orb, power orbs
+what: Power Orbs placed on the ground buff your health, mana and regen. Radiant, Mana Flux, Overflux, Plasmaflux from weakest to best.
+
+k: warden helmet
+what: Helmet from the Warden Heart (Rev T5 drop). Huge damage scaling with lower speed.
+
+k: reaper scythe
+what: Rev-themed scythe that summons zombies.
+
+k: bow, bows, archer weapons
+what: Bows: Hurricane Bow, Runaan's Bow, Mosquito Bow, Explosive Bow, Last Breath, Spirit Bow, Juju Shortbow, Terminator.
+was: Runaan's and Hurricane were early 2019 archer picks.
+
+k: hurricane bow, runaan's bow
+what: Early multi-arrow bows. Hurricane builds up arrows with kills. Runaan's shoots three arrows.
+
+k: mosquito bow
+what: Tarantula-themed bow that heals.
+
+k: shortbow, shortbows
+what: Bows that shoot instantly on click. Juju and Terminator are the famous ones.
+
+k: wands, staffs, mage weapons
+what: Mage weapons: Bonzo's Staff, Spirit Sceptre, Midas Staff, Ice Spray Wand, Hyperion, Fire Veil Wand, Gyrokinetic Wand.
+
+k: fire veil wand
+what: Wand that surrounds you with fire.
+
+k: healing wand, wand of healing, wand of mending, wand of restoration, wand of atonement
+what: Healing wand line for healers and early survival.
+
+k: grappling hook
+what: Hook to pull yourself around. Classic movement item.
+
+k: jumbo backpack, greater backpack, large backpack, backpack
+what: Backpacks give extra storage. Jumbo is the biggest.
+
+k: builder's wand
+what: Places lots of blocks at once. Great for building farms.
+
+k: infini vacuum, vacuum
+what: Garden tool to suck up pests.
+
+k: personal bank
+what: Item to access your bank anywhere.
+
+k: travel scroll
+what: Unlocks extra warp spots.
+
+k: experience bottle, colossal experience bottle
+what: XP bottles for enchanting.
+
+k: sacks, sack, sack of sacks, mining sack, farming sack
+what: Sacks store materials and auto pick them up. Sack of Sacks holds sacks.
+
+k: quiver
+what: Stores arrows for bows.
+
+k: fishing bag
+what: Stores bait.
+
+k: potion bag
+what: Stores potions.
+
+k: talisman bag, accessory bag size
+what: Accessory bag size grows with Redstone collection upgrades and Jacobus.
+
+k: jacobus, jacobus register
+what: NPC who sells Accessory Bag upgrades.
+
+k: elizabeth items, cookie items
+what: Bits shop items include God Potion, Kat Flower, Kismet Feather, Heat Core, Hologram, Builder's Wand and Jumbo Backpack upgrades. Shop may have changed.
+
+k: rank, vip, mvp, mvp+, mvp++
+what: Hypixel ranks give perks like more profiles and some cosmetics. They are not needed to progress.
+
+k: guild, guilds, sb guild
+what: Join a guild for help, parties and chat.
+
+k: coop tips, coop
+what: Coops share islands and some progress. Be careful who you coop with, they can take items.
+
+k: coop kick, coop leave
+what: You can leave or kick coop members. Check rules before doing it.
+
+k: skin, cosmetics
+what: Skins change how items or pets look. Purely cosmetic.
+
+k: runes cosmetic
+what: Runes add particle effects to items.
+
+k: emblems
+what: Show next to your name, from SkyBlock levels.
+
+k: dye, dyes
+what: Cosmetic armor dyes. Some are very rare and expensive.
+
+k: money, coins, how to make money, make coins, get rich, fast coins, coin methods, best money maker, money making guide
+what: There is no single best money maker, it scales with where you are. Early: sell crops, ores and mob drops, run minions. Mid: slayers, Crystal Hollows, fishing, flipping on the bazaar. Late: Kuudra, high floor dungeons, Garden with good gear, rare drop RNG.
+how: Pick what you already have gear for and keep doing it while it pays, then swap when something better opens up. Check the bazaar for what actually sells instead of trusting a video from last year.
+was: Old money makers like plain Zealot farming and early Sadan runs got nerfed or replaced over the years. Treat old coins per hour numbers as stale.
+
+k: what to spend coins on, what to buy, spending coins, what should i buy, coin sink, where to put coins
+what: Rough priority: upgrade the weapon and armor you actually fight with, fill missing accessories, then pets, then enchants and reforges, then luxury stuff. Don't blow everything on one flashy item.
+how: Ask what is slowing you down. Dying a lot means armor, killing slowly means weapon, low drops means magic find or a better farm.
+was: People used to save for one big item. These days upgrading many cheap slots usually gives more per coin.
+
+k: purse, coins in purse, lose coins, coin loss on death, purse coins
+what: Your purse is the coins you carry on you. If you die you lose half of it. Coins in the bank are safe.
+how: Keep big amounts in /bank and withdraw only when you are buying something.
+was: Banks were added early mainly because of purse loss on death.
+
+k: death, dying, die, respawn, items lost on death, keep inventory, soulbound
+what: Dying in most places costs half your purse and nothing else, you keep your items. Dungeons have their own death rules, like a lower score and ghosts not being revived normally. Soulbound items cannot be traded.
+how: Use life saves and revive stones in harder content, and keep coins in the bank.
+was: Death rules were rougher in the early alpha and got softened later.
+
+k: item rarity, rarity colors, common, uncommon, rare, legendary, divine, special, very special
+what: Items go Common (white), Uncommon (green), Rare (blue), Epic (purple), Legendary (gold), Mythic (pink), Divine (cyan), Special (red), Very Special (red). Higher rarity gives stronger base stats on gear and bigger boosts on pets.
+how: A Recombobulator 3000 lifts an item one rarity tier.
+was: Mythic and Divine came later than the original set of tiers.
+
+k: gear score, gearscore, gear check, net worth, networth, nw
+what: Networth is a rough total coin value of everything on your profile, used by some players to judge you. It is not an official stat that stops you playing.
+how: Websites and mods can show it. Don't trust one number, look at the actual gear.
+was: Networth checking became a community habit as a way to screen carries and trades.
+
+k: skycrypt, sky crypt, stats site, check profile, profile viewer, stat websites
+what: A community website where you type a player name to see their skills, gear, pets, accessories and collections. Players use it to check someone before a carry or trade.
+how: Search the player name on the site. It reads public profile data.
+was: It replaced older community stat viewers from 2019 and 2020.
+
+k: api, api settings, enable api, api on, api toggles
+what: The Hypixel API lets websites and mods read your profile. Parts of it used to be toggled on or off in settings.
+how: SkyBlock Menu then Settings.
+was: Per category API toggles used to be easy to forget, which left stat sites showing blank data. Details may have changed since.
+
+k: what to do next, bored, nothing to do, i'm stuck, what do i do now, stuck progress, next step
+what: Ask what limits you. Low skill average, level the lowest skill. Low damage, upgrade weapon or reforge. Low coins, run a money method. Bored, try a system you have ignored like Garden, fishing, Rift or Crimson Isle.
+how: Open the SkyBlock Leveling menu, it lists tasks you have not done yet.
+was: Level tasks were added to give directionless players a checklist.
+
+k: skyblock level tasks, level tasks, level rewards, skyblock leveling menu
+what: The SkyBlock Leveling menu shows tasks across skills, collections, dungeons, slayers, pets and misc. Doing them raises SkyBlock Level and unlocks rewards.
+how: SkyBlock Menu then SkyBlock Leveling.
+was: SkyBlock Level started as a simple XP number and grew into a proper progression system.
+
+k: best weapon early, best sword early, first sword, early weapon upgrade, early game sword, early game weapon, best early weapon, weapon early game
+what: The Aspect of the End, Undead Sword and Spider Sword cover most early fights. The AOTE is also a movement tool through its teleport.
+how: Don't overspend on an early sword, you'll replace it within a few hours.
+was: The AOTE has been the first big milestone item since the very early days.
+
+k: best weapon mid, best sword mid, best mage weapon, mid game sword, mid game weapon
+what: Common mid game picks are Yeti Sword, Midas Sword, Shadow Fury, Reaper Falchion for undead, Livid Dagger for speed, Terminator or Juju for bows. Mages often use Midas Staff, Bonzo Staff or Spirit Sceptre.
+how: Match the weapon to what you fight. Slayer weapons often have bonuses against their own boss type.
+was: Different eras had different defaults, so check recent advice before spending big.
+
+k: best weapon late, best sword late, endgame weapon, best melee, late game sword
+what: Late game melee includes the Wither Blades (Hyperion, Valkyrie, Scylla, Astraea), Giant's Sword for burst and Shadow Fury family for budget. Ranged players use Terminator. Mages use Hyperion plus Wither Impact.
+how: Check what your dungeon class wants. Berserk uses a sword, Archer uses a bow, Mage uses a Wither Blade or staff.
+was: The Wither Blades came with the Catacombs Floor 7 era and reshaped late game damage.
+
+k: best armor early, early armor progression, beginner armor setup
+what: Early path is Leather or Mushroom then Mineral or Lapis, then Superior Dragon or Tarantula later. Don't spend much on armor in the first hour, level skills first.
+how: Gold or Iron armor from early areas works as a stopgap.
+was: Early armors like Mushroom were a staple from the first SkyBlock weeks.
+
+k: best armor mid, mid game armor, armor progression mid, armor for slayers
+what: Common picks: Superior Dragon as all round, Final Destination for Enderman, Tarantula for spiders, Revenant or Reaper sets for undead, Crimson Isle sets on the Isle, Divan for mining.
+how: Swap sets per activity and use /wardrobe so changing is one click.
+was: Superior Dragon was the long standing universal mid game suggestion.
+
+k: best armor late, endgame armor, best dungeon armor, best armor for dungeons
+what: For dungeons the Wither armors (Necron, Storm, Goldor, Maxor) and Shadow Assassin are the top choices, with Superior as a budget one. For Kuudra the Crimson sets. For fishing Thunder or Diver's armor.
+how: Look at the set bonus, not only stats. The bonus often decides the best piece.
+was: Wither armors came with Floor 7 and Master Mode.
+
+k: best pet early, best pets, first pet, pet recommendation, what pet should i get
+what: Early picks: Bee or Rabbit for farming, Lion for combat, Elephant for farming, Rock or Silverfish for mining, Monkey for foraging, Flying Fish or Dolphin for fishing. Later the big ones are Golden Dragon, Ender Dragon, Tiger.
+how: Only one pet can be out at a time. Swap them in the Pets menu.
+was: Pets have been rebalanced many times, so what was best in 2020 isn't always best now.
+
+k: best pet combat, pet for combat, pet for damage, pet for slayers
+what: Tiger and Lion for crit and damage, Golden Dragon for pure stats at high level, Enderman for Enderman slayer, Wither Skeleton and Spirit for specific uses.
+how: Read the pet perks. Many only work against certain mobs.
+was: Lion was the early combat pet. Tiger rose after crit focused changes.
+
+k: best pet mining, pet for mining, mining pet, pet for drills
+what: Common mining pets are Mithril Golem for powder, Rock for early mining, Scatha for Hollows worms, Silverfish and Mole for fortune and gemstones.
+how: Level the pet with Exp Share or by mining while it's out.
+was: Rock and Silverfish used to be the only options before the Dwarven Mines update.
+
+k: best pet farming, pet for farming, farming pet setup
+what: Elephant, Mooshroom Cow and Bee give farming fortune. Slug helps in the Garden. Rabbit works early. Swap pets for contests if a different one helps your crop.
+how: Use the pet menu to switch quickly.
+was: Rabbit was the early farming pet before the Garden brought new options.
+
+k: best pet fishing, pet for fishing, fishing pet setup
+what: Flying Fish and Dolphin are the common fishing pets. Squid for starting. Megalodon and Blue Whale for more stats. Ammonite and Spinosaurus show up for Hollows fishing.
+how: Swap pets to match your rod and zone.
+was: Dolphin and Flying Fish have been fishing standards for years.
+
+k: best pet foraging, pet for foraging, pet for chopping, foraging pet
+what: Monkey is the standard foraging pet. Ocelot helps early. Galatea content has pets that fit its own zones.
+how: Level it while chopping or use pet candy.
+was: For a long time Monkey was the only real foraging pet.
+
+k: best pet dungeons, pet for dungeons, dungeon pet
+what: Golden Dragon, Ender Dragon, Tiger and Spirit are all used. Spirit is picked for the life save part. Healers sometimes pick Jellyfish.
+how: Match the pet to your class and gear.
+was: Spirit was the default dungeon pet for years.
+
+k: best pet money, pet for coins, magic find pet, pet for magic find
+what: Black Cat gives magic find and pet luck and is the usual choice for drop RNG. Rabbit or Rock for early farming and mining coins.
+how: Swap to the pet that fits the method before starting the run.
+was: Black Cat has held the magic find slot for a long time.
+
+k: best accessory early, best talisman early, first accessories, beginner talismans
+what: Early targets: Zombie Talisman, Speed Talisman, Feather Talisman, Farming Talisman, Potion Affinity, Wolf Paw. Then upgrade them into Rings and Artifacts.
+how: Check your accessory bag, duplicates of the same family don't stack.
+was: Talismans were one of the first systems in 2019. Magical Power later made every accessory count.
+
+k: accessory upgrades, talisman upgrades, ring artifact, upgrade accessories, accessory tiers
+what: Many accessories upgrade in tiers: Talisman, Ring, Artifact, sometimes Relic or Crest. Only the highest tier in a family gives stats.
+how: Craft up with the lower tier plus more of the base item.
+was: The Talisman, Ring, Artifact ladder was the first accessory ladder in the game.
+
+k: skyblock tips, tips and tricks, general tips, advice, noob tips
+what: Use the bazaar instead of NPC selling, set up minions early, don't buy from random players without checking, keep a list of what you need. Join a guild for help.
+how: Ask here for what to do next.
+was: Early wiki guides said to make a lot of cakes. Many tips from old videos are not accurate today.
+
+k: afk, afk money, passive income, passive money, afk farming, idle coins
+what: The reliable idle income is minions, bank interest, and long forge timers. Macro farming and AFK grinding can get you banned.
+how: Fill minion chests and storage, run long forge items, keep coins in the bank for interest.
+was: AFK fishing and macro farming used to be common. Hypixel banned a lot of them over time.
+
+k: coins per hour, cph, how much coins an hour, money per hour, how much do you make
+what: Rough ranges only. A new player earns a small amount, mid game is hundreds of thousands to a few million an hour, late game several million or more with good gear and RNG. Don't treat any exact number as fixed.
+how: Time your own runs rather than trusting a chart.
+was: Hourly values were much smaller in 2019. Inflation has moved everything up.
+
+k: inflation, price inflation, why is everything expensive, coin inflation
+what: Prices drift up because more coins enter the economy than leave. Hypixel adds sinks like auction tax and events to slow it down.
+how: Hold items that keep value, not only coins.
+was: A late game item cost a fraction of today's price in 2019.
+
+k: ah scams, auction scams, hidden enchants, check lore
+what: Common auction tricks include a low reforge, missing stars, name similarity, and same name different item. Always read the full lore before clicking buy.
+how: Compare to other listings or the bazaar first.
+was: Some old scams got patched after player reports.
+
+k: trade scams, trading scams, risky trade, middleman
+what: Trade scams include fake carries, last second item swaps, and asking for coins first. Don't trade what you can't afford to lose with a stranger.
+how: Watch the trade menu carefully until both sides accept.
+was: The trade menu got a short safety delay after last second swap scams.
+
+k: account hacked, hacked, stolen items, lost items, scammed items
+what: If you lose items to a scam, Hypixel may not give them back. If your account was hacked, change password and contact support.
+how: Use a unique password and watch for fake links.
+was: Replacement rules have changed over the years.
+
+k: skyblock settings, settings, toggles, auto sprint
+what: Settings cover toggles like pets, auto pickup, AH notifications and API.
+how: SkyBlock Menu then Settings.
+was: Many toggles used to be separate commands.
+
+k: stat breakdown, /stats, check stats, stat menu, hover stats
+what: You can see your full stats in the SkyBlock Menu under Your Equipment and Stats. Hover a stat to see where it comes from.
+how: SkyBlock Menu then Stats.
+was: The breakdown was added as a quality of life update around late 2019.
+
+k: how to level farming fast, farming xp fast, farming 50, farming 60, level farming
+what: Farm the crop with the best xp for your setup. Melon and pumpkin with a dicer, wheat or carrots with a good hoe, and Nether Wart with a high farming fortune hoe are standard. Garden crops give skill xp too.
+how: Use Jacob's contest, the Garden, and a good hoe with Harvesting or Cultivating. Wisdom boosts help skill xp.
+was: Farming used to be done on the Private Island with minion crops. The Garden changed it.
+
+k: how to level mining fast, mining xp fast, mining 50, mining 60, level mining
+what: Mine ores in the Dwarven Mines, Crystal Hollows and Glacite Tunnels. Gemstones and Mithril give good xp per break. Powder Mining is the high xp route.
+how: Use a drill with Efficiency, commissions for fast xp, and a mining speed boost.
+was: Early on players mined coal and cobblestone in the Coal Mine for skill xp. That's slow now.
+
+k: how to level combat fast, combat xp fast, combat 50, combat 60, level combat
+what: Fight high health mobs you can kill quickly. Zealots and Bruisers in the End, Blazes in the Crimson Isle, and slayer bosses give good combat xp.
+how: Combat Wisdom, Dragon pets, and a strong weapon make it faster. Dungeons also give combat xp.
+was: Combat used to be done by killing Zombies at the Graveyard. That is a very slow route now.
+
+k: how to level foraging fast, foraging xp fast, foraging 50, foraging 60, level foraging
+what: Chop jungle logs or the highest xp logs with a Treecapitator or Jungle Axe. Monkey pet and foraging wisdom help.
+how: Galatea has better foraging content than the old Park. Use axes with Efficiency.
+was: Forest foraging in the Park was the old route. The newer Galatea island changed the best methods.
+
+k: how to level fishing fast, fishing xp fast, fishing 50, fishing 60, level fishing
+what: Fish where sea creatures give lots of xp, like the Backwater Bayou, Crimson Isle and Crystal Hollows. Sea creatures give much more xp than regular catches.
+how: Boost fishing speed, sea creature chance, and pet. Fishing wisdom helps.
+was: Early fishing was just standing on the Hub pond. That is slow.
+
+k: how to level enchanting fast, enchanting xp fast, enchanting 50, enchanting 60, level enchanting
+what: Enchanting skill levels from using the Experimentation Table, enchanting items at the table, and using the anvil. Superpairs, Chronomatron and Ultrasequencer give most xp.
+how: Run experiments and keep the table cooldown up.
+was: Experiments were added in the Enchanting update in 2021.
+
+k: how to level alchemy fast, alchemy xp fast, alchemy 50, alchemy 60, level alchemy
+what: Brew potions at the brewing stand. Higher level potions and bulk brewing give more xp. Some players use Nether Wart and Sugar Cane potions at scale.
+how: Use the Alchemy Wisdom perks and brew in bulk.
+was: Alchemy was a slow skill for years and an easy one to ignore.
+
+k: how to level taming fast, taming xp fast, taming 50, taming 60, level taming
+what: Taming levels come from levelling pets. Use pet xp boost items or fight with the pet out.
+how: Exp Share is a big help. Pet candy and pet xp boosts also help.
+was: Taming was only affected by pet levels for a long time.
+
+k: how to level carpentry fast, carpentry xp fast, carpentry 50, carpentry 60, level carpentry
+what: Craft carpentry recipes. The Carpenter in the Hub takes crafts for xp and coins.
+how: Fill queues with the highest xp recipes you can afford.
+was: Carpentry is one of the quieter skills and rarely a priority.
+
+k: how to level runecrafting fast, runecrafting xp fast, runecrafting 25, level runecrafting
+what: Fuse runes at the rune table with the help of the Runecrafter. Level one runes give small xp and higher tiers give more.
+how: Spend on cheap runes to level, don't waste rare ones.
+was: Runes arrived in 2020 as a cosmetic system.
+
+k: how to level social fast, social xp fast, social 25, level social
+what: Social skill is mostly passive and comes from playing with coop members. It is slow and not worth chasing.
+how: Play on a coop profile and let it come naturally.
+was: Social is rarely a priority.
+
+k: skill rewards, skill level rewards, skill stats, skill perks, skill bonus
+what: Each skill gives stats per level. Farming gives health and farming fortune, Mining gives defense and mining fortune, Combat gives crit chance and ranged damage, Foraging gives strength and foraging fortune, Fishing gives health and sea creature chance, Enchanting gives intelligence and wisdom, Alchemy gives intelligence, Taming gives pet luck and pet bonuses.
+how: Check each skill menu for the exact rewards at a level.
+was: Rewards changed several times, especially with the 2021 Skill Update.
+
+k: skill 60 cap, skill level 60, skill cap, maxed skill, skill 50
+what: Some skills cap at 50 and some at 60 when boosted by other upgrades. Hitting the next cap takes much more xp than the previous.
+how: Check the skill menu for the cap.
+was: The cap for several skills was raised from 50 to 60 over the years.
+
+k: skill xp boost, skill wisdom, skill xp potions, wisdom boosts
+what: Wisdom stats raise skill xp gained per action. Potions, pets, enchantments and accessories can give extra xp.
+how: Combine wisdom boosts before long sessions.
+was: Old wisdom boosts were small and mostly from potions.
+
+k: skill order, which skill first, what skill to level first, best skill to start
+what: A common order is Combat and Mining first for gear, Foraging and Farming next for coins, then Fishing, Enchanting, Alchemy and Taming. Level whatever helps your current goal.
+how: Don't grind every skill at once.
+was: Older guides said to level every skill equally. That is not required.
+
+k: collections early, early collections, which collections first
+what: Early collections worth working on are Cobblestone, Coal, Iron, Gold, Wheat, Carrot, Potato, Log, and Rotten Flesh because they unlock minions and crafts.
+how: Place minions on your island to fill collections.
+was: Collections arrived with minions in 2019.
+
+k: best minion for coins, minion money early, cheap minions, good minions
+what: Early cheap minions with decent returns include Cobblestone, Wheat, Carrot, Potato, and Cow. Fishing and Pumpkin minions can also be good.
+how: Craft with fuel and keep them in a chest or storage.
+was: The best minion list changes with prices.
+
+k: mining pickaxe progression, pickaxe upgrade order, pickaxes, best pickaxe
+what: Wood, stone, iron, diamond, then Mithril Pickaxe, Titanium Pickaxe, Jungle Pickaxe, Stonk, then drills like Mithril Drill, Titanium Drill, Gemstone Drill, Divan's Drill. Pickobulus in the Mines and Mining Speed Boost help.
+how: Check mining speed and breaking power requirement.
+was: Drills replaced pickaxes in the Dwarven Mines update.
+
+k: axe progression, best axe, foraging axe, axes
+what: Wood axe then Jungle Axe, Treecapitator, Sweet Axe and Efficient Axe. Galatea has newer axes.
+how: Match the axe to the tree type you're cutting.
+was: Treecapitator was long the best foraging axe.
+
+k: hoe progression, best hoe, hoes, farming hoe
+what: Early Hoes lead to Mathematical Hoes for each crop (Euclid's Wheat Hoe, Pythagorean Potato Hoe and so on), then Gauss Carrot Hoe and Turing Cane Hoe style tools. The Theoretical Hoe lines are the main ones.
+how: Pick the hoe for the crop you farm and enchant it.
+was: Theoretical Hoes arrived in 2021 and made wheat and carrot farming much faster.
+
+k: fishing rod progression, rod order, best rod
+what: Start with Fishing Rod, then Challenging Rod, then Rod of the Sea, Rod of Champions and Rod of Legends. Lava rods like Inferno Rod and Magma Rod are for lava.
+how: Upgrade with parts like hooks and lines.
+was: Rod of Legends was the long time best until parts arrived.
+
+k: sword progression, sword upgrade order, best sword for level
+what: Wooden to Stone to Iron early. Then Undead, Spider, Silver Fang, Aspect of the End. After that Midas, Yeti, Shadow Fury, Hyperion and so on depending on role.
+how: Use the one that makes slayers and dungeons easier.
+was: Old guides always featured the Aspect of the End.
+
+k: bow progression, bow upgrade order, best bow
+what: Basic bow then Explosive Bow, Machine Gun Bow, Mosquito Bow, Hurricane Bow, Juju, Terminator. Use the best one you can afford.
+how: Check bow enchants like Power and Snipe.
+was: Terminator became the best bow after Floor 6.
+
+k: wand progression, mage progression, mage setup, magic weapons
+what: Mages rely on Ink Wand, Fire Veil, Midas Staff, Spirit Sceptre, Bonzo Staff, Hyperion. Intelligence and ability damage drive them.
+how: Boost mana and intelligence with armor and accessories.
+was: Mage was the weakest class early then rose with Hyperion.
+
+k: what skills matter most, important skills, useful skills
+what: Combat, Mining and Fishing give the most direct power. Farming and Foraging give easy coins. Enchanting and Alchemy add intelligence and XP boosts. Taming gives pet bonuses.
+how: Level the ones that match your goals.
+was: Skills got balanced after the 2021 update.
+
+k: undead sword, zombie sword, ornate zombie sword, florid zombie sword, zombie swords
+what: Early swords that do bonus damage to undead mobs. Zombie Sword heals you with its ability, Ornate and Florid upgrade it. Good for Graveyard, Crypts and zombie slayer early.
+how: Craft from Rotten Flesh collection recipes, then upgrade the tier with more flesh.
+was: The Zombie Sword line was one of the first healing weapons from 2019.
+
+k: spider sword, silver fang, scorpion foil, early swords
+what: Spider Sword and Silver Fang hit extra against spiders. Silver Fang is a Spider's Den weapon useful for Tarantula slayer early.
+how: Buy or craft once you reach the Den.
+was: These were early-game specialist swords.
+
+k: rogue sword, rogue, speed sword
+what: A cheap sword with a speed boost ability. Handy for moving fast while fighting. Not good damage but a cute mobility pick.
+how: Craft it early.
+was: Rogue Sword was a classic budget travel item in 2019.
+
+k: aspect of the jerry, jerry sword, jerry-chine gun, jerry chine gun, jerrychine gun
+what: A joke Jerry themed weapon line. Aspect of the Jerry is a cheap silly sword, Jerry-chine Gun shoots Jerry bullets.
+how: Craft from Jerry items.
+was: Jerry items were always meant as a joke and are mostly cosmetic.
+
+k: explosive bow, machine gun bow, savanna bow, magma bow, scorpion bow, early bows
+what: Mid early bows. Explosive Bow shoots arrows that blow up, Machine Gun Bow fires fast, Savanna Bow gives a speed bonus, Magma Bow burns. Good until you reach Mosquito or Hurricane.
+how: Craft with Gunpowder, Iron and Enchanted items.
+was: These were typical beginner bows for archers in 2019.
+
+k: jungle pickaxe, mithril pickaxe, titanium pickaxe, fractured pickaxe, early pickaxes
+what: Jungle Pickaxe is an early pickaxe with a big mining speed. Mithril Pickaxe and Titanium Pickaxe come from mining Mithril and Titanium. Fractured Mithril Pickaxe is a cheaper stepping stone.
+how: Craft in the Dwarven Mines.
+was: These were the first pickaxes before drills.
+
+k: rookie hoe, bingo hoe, early hoe, wooden hoe
+what: Early farming tools. Rookie Hoe is a starting hoe, Bingo Hoe is a bingo exclusive hoe.
+how: Replace quickly with a Mathematical Hoe.
+was: Rookie hoe was the standard start for farming.
+
+k: mushroom armor, cactus armor, leaflet armor, squire armor, early set armors
+what: Early armors with small perks. Mushroom Armor has a bonus for Mushroom Desert, Cactus Armor helps in the Desert, Leaflet Armor is a forest set, Squire Armor is for starter fighting.
+how: Craft with cheap items.
+was: The first armor sets from 2019.
+
+k: lost adventurer, angry archaeologist, dungeon mobs, skeletor, withermancer, sniper
+what: Dungeon mobs include Lost Adventurer, Angry Archaeologist, Skeletor, Withermancer and Sniper. Lost Adventurers sometimes drop revive stones.
+how: Kill them in rooms to open secrets.
+was: Dungeon mob lists were reworked often.
+
+k: crystal hollows tips, ch money, hollows money, hollows setup
+what: Crystal Hollows makes coins from mining gemstones, killing Automatons, fishing worms, and treasure chests. Bring a drill, mining speed boosts and a Scatha pet.
+how: Buy a Crystal Hollows pass and run your setup.
+was: The Hollows replaced the old Deep Caverns grinds for many players.
+
+k: dwarven mines money, mines money, commissions money, mithril money
+what: The Mines make coins from commissions, Mithril and Titanium selling, and powder. Run commissions for xp and powder.
+how: Use a drill and gemstones.
+was: Dwarven Mines was the first high-tier mining area.
+
+k: zealot farming, zealot grinding, zealots money, eye farming
+what: Zealots in the Dragon's Nest or Zealot Bruiser Hideout drop Summoning Eyes. Used for dragon summoning. Common way to farm Ender gear.
+how: Kill them in the End, use a Zealot Rune.
+was: Zealot farming was the standard combat money in 2020.
+
+k: first million, how to get 1 million, 1m coins, get my first million, first mil
+what: The first million usually comes from selling crops or ores on the bazaar, running a few minions, and doing early slayers. Tier 1 revenant or tarantula boss drops and early dragon loot start paying after that.
+how: Fill every minion slot, sell what the bazaar pays more for than NPCs, and don't buy flashy gear before you hit it.
+was: A million coins used to be a big milestone in 2019. Now many players pass it in a couple of play sessions.
+
+k: ten million, 10m, how to get 10 million, get 10m coins
+what: Around ten million you usually have a decent weapon and armor and some minions. Common ways: higher tier slayers, Crystal Hollows mining, fishing sea creatures, bazaar flips, and early dungeon floors.
+how: Spend an hour on what pays best for you, not on what a video says.
+was: Ten million felt rich in the first year. It is mid game spending money now.
+
+k: hundred million, 100m, how to get 100 million, get 100m coins
+what: Around 100m you can buy mid to late game gear. Typical routes are higher floor dungeons, Kuudra, strong Garden farms, and flipping with a large starting purse.
+how: Invest in tools that earn more per hour rather than pure cosmetic upgrades.
+was: Late 2020 was when 100m turned from rare to normal.
+
+k: one billion, 1b, how to get a billion, billionaire
+what: A billion coins comes from high end methods plus RNG. Kuudra high tiers, Master Mode dungeon drops, rare drops from slayers, and flipping rare items all contribute.
+how: Reinvest in the one or two methods that scale with gear, and expect a long timeline.
+was: Billions used to be rare. Inflation has made them more common.
+
+k: when to start dungeons, ready for dungeons, dungeon requirements, should i do dungeons
+what: You can enter dungeons whenever you have the entrance unlocked and some combat levels. Early floors are doable with mid gear. Don't rush Floor 7 until your damage and health are solid.
+how: Start at Floor 1 with a group through party finder, then step up.
+was: When Catacombs launched floors were harder to access. The curve is gentler now.
+
+k: when to start slayers, ready for slayers, slayer requirements, slayer for beginners
+what: You can start slayers right after you have a few combat levels and a sword. Tier 1 and 2 bosses are fine for beginners. Slayer xp unlocks stat bonuses and drops that open mid game.
+how: Talk to Maddox, pick a tier and kill the boss.
+was: Slayers launched in 2019 and are a staple of mid game.
+
+k: slayer order, which slayer first, first slayer, best slayer to start, slayer priority
+what: A common order is Revenant, Tarantula, Sven, then Enderman, Blaze and Vampire. Revenant is the easiest for gear and money, Enderman is great for drops and gear.
+how: Level every slayer to the tier where gear and drops pay for it, then specialise.
+was: Revenant used to be the default first slayer and still is.
+
+k: when to start kuudra, kuudra requirements, ready for kuudra
+what: Kuudra is Crimson Isle end content. You want a good armor set, strong weapon and decent attributes. Basic and Hot tiers are doable earlier, Burning and Fiery need good gear.
+how: Join a party through the Crimson Isle NPC and start at the lowest tier you can clear.
+was: Kuudra arrived in 2022 as a new endgame boss.
+
+k: unlock crystal hollows, how to get to crystal hollows, hollows requirement
+what: You need Heart of the Mountain level 3 and a Crystal Hollows pass. The Hollows are reached from the Dwarven Mines.
+how: Mine Mithril in the Mines to get HotM xp.
+was: The Hollows were added in the 2021 Dwarven Mines expansion.
+
+k: how to join dungeons, enter catacombs
+what: Go to the Dungeon Hub and stand in the Catacombs entrance, or talk to Mort, then choose a floor.
+how: Use /warp dh then enter.
+was: The Dungeon Hub was added with the first dungeon update.
+
+k: returning player, back after a break, i quit, came back, what changed
+what: Welcome back. Big changes have been new islands, the Garden, the Rift, Hunting, Kuudra, and reworked items. Check the SkyBlock menu for tasks, and reread skill and slayer rewards.
+how: Don't trust old guides. Use the wiki for the item you want to upgrade.
+was: Old metas like heavy minions or pure zealot farming are gone.
+
+k: mage abilities, healer abilities, tank abilities, berserk abilities, archer abilities
+what: Healer has Healing Circle and Wish. Mage has Guided Sheep and Thunderstorm. Archer has Explosive Shot and Rapid Fire. Berserk has Throwing Axe and Ragnarok. Tank has Seismic Wave and Castle of Stone.
+how: Class abilities use the class menu.
+was: Classes were part of the first dungeon update.
+
+k: healing circle, wish, guided sheep, thunderstorm, explosive shot, rapid fire, throwing axe, ragnarok, seismic wave, castle of stone
+what: Healing Circle heals players inside the circle, Wish heals the party, Guided Sheep sends a sheep to hit mobs, Thunderstorm shocks mobs, Explosive Shot is an area arrow, Rapid Fire shoots fast, Throwing Axe hits and returns, Ragnarok is Berserk's ultimate, Seismic Wave damages mobs near the Tank, Castle of Stone reduces damage.
+how: Each class has an ultimate unlocked at higher levels.
+was: These abilities are from the original 2020 classes.
+
+k: damage reduction, defense formula, how much defense do i need, defense calculator
+what: Each point of defense reduces damage by about defense divided by defense plus 100. That means 100 defense takes about half off. The more you have the less each point helps.
+how: Stack health and defense for a good ehp.
+was: The formula has been the same for years.
+
+k: crit chance cap, 100 crit chance, max crit chance
+what: Crit chance is capped at 100 percent. More than that gives no extra crits.
+how: Check your stats. Use leftover on crit damage.
+was: This cap has been in the game from the beginning.
+
+k: bazaar orders, buy order, sell offer, instant buy, instant sell, bazaar fee, bazaar tax
+what: On the bazaar you can instant buy or instant sell at the current price, or place a buy order or sell offer at your price. Orders take time but give a better margin. A small tax applies on sales.
+how: Use orders for better margins and instant for speed.
+was: The Bazaar launched in 2020.
+
+k: kuudra setup, kuudra gear, kuudra build, kuudra tips
+what: Common Kuudra gear is Crimson armor with attributes, a strong bow or sword, and mana or health attributes. Bring the right pet and potions.
+how: Check attributes, enchants and reforges before pushing tiers.
+was: Kuudra stats reworked in 2023.
+
+k: f7 gear, f7 setup, f7 checklist, dungeon f7 build, what do i need for f7
+what: For Floor 7 you want Wither or Shadow Assassin armor, a Wither Blade or Terminator, a Spirit or Tiger pet, enough health and defense, and decent stars on your gear. Check your class and role too.
+how: Run lower floors to gather essence for stars.
+was: Floor 7 is the main endgame dungeon floor.
+
+k: sky mall, skymall, hotm sky mall, daily mining buff
+what: A Heart of the Mountain perk that gives you a random buff each day while mining, like extra mining speed or fortune or powder. You get a new roll every day.
+how: Unlock it in the HotM tree. Check what you got in the perk menu and plan your mining around it.
+
+k: star powder, hotm star powder
+what: A HotM perk that gives extra powder when you mine Mithril while it's active.
+how: Take it if you grind Mithril Powder.
+
+k: seasoned mineman, mining xp perk, mining skill xp boost
+what: A HotM perk that raises the mining skill xp you earn, so it speeds up mining levels.
+how: Pick it when you're levelling Mining.
+
+k: professional, fortunate, hotm stat perks, mining speed perk, mining fortune perk
+what: Professional gives bonus mining speed and Fortunate gives bonus mining fortune. They are flat stat perks in the HotM tree that you upgrade with powder.
+how: Upgrade them when you want more raw mining stats.
+
+k: set bonus, armor set bonus, full set bonus, armor perks
+what: Wearing the full set of a certain armor unlocks an extra perk on top of the stats. Mix and match pieces and you lose the bonus.
+how: Check the armor lore. If the bonus matters, wear four matching pieces.
+
+k: pet level 200, level 200 pet, pet max level
+what: Most pets cap at level 100. A few special pets can go up to level 200, like the Golden Dragon. The jump past 100 takes a huge amount of xp.
+how: Use exp share and pet candy to keep levelling.
+
+k: magical map, dungeon map, map item
+what: A dungeon item that shows the layout of the dungeon floor and where rooms and secrets are. Many players use it with mods.
+how: Craft or buy it in the dungeon shop.
+
+k: money mining, mining money, how to make money mining, mining coins
+what: Mining coins come from selling Mithril, Titanium, gemstones and enchanted ores. Gemstones in the Hollows pay best once you have a good drill.
+how: Mine gemstone nodes in the Crystal Hollows with a strong drill and sell cut gems on the bazaar.
+
+k: money farming, how to make money farming, farm coins
+what: Farming coins come from selling crops, composter drops, and Jacob's contest rewards. Good tools and Garden upgrades push this up.
+how: Farm the crop that pays best per minute for your setup, then compost the leftovers.
+
+k: money combat, combat money, how to make money combat, mob money
+what: Combat pays through mob drops, slayer boss drops, and dungeon loot. Rare drops and chests carry most of the profit.
+how: Pick slayers or floors you can clear fast and keep running them.
+
+k: money fishing, how to make money fishing, fish coins
+what: Fishing pays via sea creature drops, trophy fish and rare items. Crimson Isle and Hollows fishing is good once you have a Rod and armor.
+how: Fish sea creatures with high fishing speed and sell the drops.
+
+k: money foraging, how to make money foraging, tree money
+what: Foraging coins come from selling logs and enchanted logs. It's steady early income with Treecapitator.
+how: Chop in a spot with lots of trees and sell the logs.
+
+k: money slayers, slayer money, slayer coins, slayer profit
+what: Slayer profit is drops divided by cost. Higher tiers usually pay more as drops get rarer and more valuable.
+how: Pick a tier where you win quickly, and reinvest drops into better gear.
+
+k: money dungeons, dungeon money, dungeon profit, chest profit
+what: Dungeon profit comes from chest loot and drops. Higher floors pay more but need better gear. Reroll chests with kismet feathers when a run was great.
+how: Buy chests that are worth more than their key cost.
+
+k: money kuudra, kuudra money, kuudra profit
+what: Kuudra profit comes from key chests, Teeth and rare drops. Higher tiers cost more keys but pay out better.
+how: Clear a tier fast, keep your keys and loot.
+
+k: money flipping, flip coins, flip money, flipping tips
+what: Flipping is buying low and selling high. It is safest on the bazaar where you can see order books. Start small and watch the spread.
+how: Use buy orders and sell offers and don't tie up too much coin at once.
+
+k: money garden, garden coins, garden profit
+what: The Garden earns from crop sales, composter output and visitor rewards. Visitors pay well in coins and bonus items.
+how: Keep plots full and do visitors when they show up.
+
+k: mining ladder, mining progression, mining stages
+what: Stage one: Gold Mine and Deep Caverns. Stage two: Dwarven Mines with commissions. Stage three: Crystal Hollows with a drill. Stage four: Glacite Tunnels and Mineshafts.
+how: Move on when your tools and pet are ready.
+
+k: farming ladder, farming progression, farming stages
+what: Stage one: private island and minions. Stage two: the Barn and Desert. Stage three: the Garden with a good hoe. Stage four: high fortune setup with pests managed.
+how: Move to the Garden as soon as you can.
+
+k: combat ladder, combat progression, combat stages
+what: Stage one: Hub and Spider's Den. Stage two: Slayers and Crypts. Stage three: End and Crimson Isle. Stage four: Dungeons and Kuudra.
+how: Move to the next stage when you clear the current one with ease.
+
+k: fishing ladder, fishing progression, fishing stages
+what: Stage one: Hub pond. Stage two: Spider's Den and Bayou. Stage three: Crimson Isle and Hollows. Stage four: Trophy fishing and rare sea creatures.
+how: Upgrade rod, armor and pet at each step.
+
+k: foraging ladder, foraging progression, foraging stages
+what: Stage one: Park trees. Stage two: Jungle logs. Stage three: Galatea trees with a good axe.
+how: Replace your axe as soon as you can.
+
+k: best accessory slot, accessory bag slots, how many accessories
+what: The accessory bag has limited slots at first. More slots come from Magical Power and accessory bag upgrades.
+how: Check Accessory Bag in the menu.
+
+k: hypixel report, report player, /report, report hacker
+what: You can report cheaters or rule breaking with the in game report command, or on the forums.
+how: Use /report with the player name and reason.
+
+k: hypixel discord, hypixel forums, official community
+what: Hypixel runs official forums with patch notes and a Discord for help. The forums are where updates and appeals live.
+how: Search hypixel.net forums.
+
+k: wiki, skyblock wiki, wiki.hypixel.net, official wiki
+what: The Hypixel SkyBlock wiki is the main reference for items, mobs, recipes, and NPCs. It is player maintained.
+how: Search the item name in the wiki.
+
+k: ironman tips, ironman beginner, ironman guide
+what: On Ironman you can't trade or use the auction house or bazaar. Focus on minions and farmable resources. Pick up everything.
+how: Save your drops and don't sell them.
+
+k: where to get gunpowder, gunpowder, creeper drops, how to get gunpowder
+what: Gunpowder comes from Creepers. The Gunpowder Mines in the Deep Caverns are the classic place to farm it, and creepers in the Hub Graveyard area also drop it.
+where: /warp deep then head to the Gunpowder Mines.
+
+k: where to get string, string, spider drops, how to get string, spider eye
+what: String and Spider Eyes drop from spiders in Spider's Den. Cave Spiders and Tarantulas also drop them.
+where: /warp spider.
+
+k: where to get bones, bone, rotten flesh drops, how to get bones, zombie drops
+what: Bones come from Skeletons and rotten flesh from Zombies. The Hub Graveyard and the Crypts are the usual early spots.
+where: Hub Graveyard or /warp crypt.
+
+k: where to get ender pearls, ender pearl, pearls, how to get ender pearls, end drops
+what: Ender Pearls drop from Endermen in the End. They are a main income for early End grinders.
+where: /warp end.
+
+k: where to get blaze rods, blaze rod, blaze drops, how to get blaze rods
+what: Blaze Rods come from Blazes in the Blazing Fortress and the Crimson Isle. Blazes there drop rods and sometimes fire based loot.
+where: /warp nether for the Crimson Isle, or the Blazing Fortress from the Hub portal.
+
+k: where to get magma cream, magma cream, magma cube drops, how to get magma cream
+what: Magma Cubes in the Blazing Fortress and Crimson Isle drop Magma Cream.
+where: Blazing Fortress or Crimson Isle.
+
+k: where to get ghast tears, ghast tear, ghast drops, how to get ghast tears
+what: Ghasts in the Blazing Fortress drop Ghast Tears. They are tough because of fireballs.
+where: Blazing Fortress.
+
+k: where to get nether quartz, nether quartz, quartz, how to get quartz
+what: Nether Quartz is mined in the Blazing Fortress and Crimson Isle.
+where: Blazing Fortress.
+
+k: where to get glowstone, glowstone dust, how to get glowstone
+what: Glowstone is mined in the Blazing Fortress and in some Nether areas.
+where: Blazing Fortress or Crimson Isle.
+
+k: where to get cocoa beans, cocoa, cocoa beans, how to get cocoa
+what: Cocoa beans grow on jungle trees and in the Park. Farm them in the Garden or use cocoa minions.
+where: The Park or the Garden.
+
+k: where to get cactus, cactus, sand, how to get cactus
+what: Cactus and sand are in the Mushroom Desert. They are also grown on the island.
+where: /warp desert.
+
+k: where to get coal, coal, how to get coal early
+what: Coal is mined in the Coal Mine in the Hub, and more in the Gold Mine and Deep Caverns.
+where: Hub Coal Mine.
+
+k: where to get iron, iron ore, iron ingot, how to get iron
+what: Iron ore is mined in the Gold Mine and Deep Caverns. Iron minions are also an easy source.
+where: /warp gold.
+
+k: where to get lapis, lapis lazuli, how to get lapis
+what: Lapis Lazuli is mined in the Lapis Quarry in the Deep Caverns.
+where: /warp deep.
+
+k: where to get redstone, redstone, how to get redstone
+what: Redstone is mined in the Deep Caverns, and is also made by minions.
+where: /warp deep.
+
+k: where to get diamond, how to get diamonds
+what: Diamonds are mined in the Diamond Reserve in the Deep Caverns, which is the standard diamond spot.
+where: /warp deep then Diamond Reserve.
+
+k: where to get obsidian, how to get obsidian
+what: Obsidian is mined in the Obsidian Sanctuary in the Deep Caverns.
+where: /warp deep.
+
+k: where to get gold, gold ore, gold ingot, how to get gold
+what: Gold is mined in the Gold Mine, and is a very common early resource.
+where: /warp gold.
+
+k: where to get mithril, how to get mithril, mithril ore
+what: Mithril is mined in the Dwarven Mines. It is the first resource there and gives powder and HotM xp.
+where: /warp mines.
+
+k: where to get titanium, how to get titanium, titanium ore
+what: Titanium is mined in the Dwarven Mines, usually in Titanium veins near the middle. It is a rare ore.
+where: /warp mines.
+
+k: where to get glacite, how to get glacite, glacite ore
+what: Glacite is mined in the Glacite Tunnels and Mineshafts.
+where: /warp base.
+
+k: where to get wood, how to get logs, oak logs, birch logs, spruce logs, dark oak logs, acacia logs, jungle logs
+what: The Park has all the tree types. Spruce Woods for spruce, Birch Park for birch, Dark Thicket for dark oak, Savanna Woodland for acacia, Jungle Island for jungle, and oak in the Hub.
+where: /warp park.
+
+k: where to get sugar cane, wheat, carrots, potatoes, pumpkins, melons, how to get crops, early crops
+what: Crops are grown on your island and in the Barn. Wheat, Carrots, Potatoes, Sugar Cane, Pumpkin and Melon all sell for coins. The Garden is the long term farm.
+where: Barn or private island or Garden.
+
+k: where to get leather, raw chicken, mutton, pork, raw rabbit, cow drops, animal drops
+what: Animal drops come from cows, pigs, chickens, sheep and rabbits in the Barn and Farm. Minions also make them.
+where: /warp barn.
+
+k: enchanted items, enchanted block, enchanted crafting, 160 rule
+what: Most enchanted items need 160 of the base item to craft. Enchanted blocks use 160 of the enchanted item. That is why bulk farming pays on the bazaar.
+how: Use the crafting grid or bulk craft.

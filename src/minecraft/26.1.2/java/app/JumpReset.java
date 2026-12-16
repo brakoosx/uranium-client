@@ -27,10 +27,10 @@ final class JumpReset {
         }
         if (jumpUntilTick >= 0) {
             if (player.tickCount >= jumpUntilTick || Mc.screen(minecraft) != null) {
-                minecraft.options.keyJump.setDown(WTap.physicallyDown(minecraft, minecraft.options.keyJump));
+                Mc.key(minecraft, minecraft.options.keyJump, WTap.physicallyDown(minecraft, minecraft.options.keyJump));
                 jumpUntilTick = -1;
             } else {
-                minecraft.options.keyJump.setDown(true);
+                Mc.key(minecraft, minecraft.options.keyJump, true);
             }
             return;
         }
@@ -42,7 +42,7 @@ final class JumpReset {
                 || (onlyWhileSprinting && !player.isSprinting()) || !Settings.combatAllowed(minecraft)) {
             return;
         }
-        minecraft.options.keyJump.setDown(true);
+        Mc.key(minecraft, minecraft.options.keyJump, true);
         jumpUntilTick = player.tickCount + 1;
     }
 
@@ -73,7 +73,7 @@ final class JumpReset {
     /** Turns the module off when this injection is unloaded, giving jump back. */
     static void reset(Minecraft minecraft) {
         if (jumpUntilTick >= 0) {
-            minecraft.options.keyJump.setDown(WTap.physicallyDown(minecraft, minecraft.options.keyJump));
+            Mc.key(minecraft, minecraft.options.keyJump, WTap.physicallyDown(minecraft, minecraft.options.keyJump));
         }
         enabled = false;
         jumpUntilTick = -1;

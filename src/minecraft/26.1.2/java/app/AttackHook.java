@@ -208,7 +208,7 @@ final class AttackHook {
         return false;
     }
 
-    private static Channel channelOf(Connection connection) {
+    static Channel channelOf(Connection connection) {
         try {
             Field field = connectionChannel;
             if (field == null) {
@@ -230,10 +230,16 @@ final class AttackHook {
         @Override
         public void write(ChannelHandlerContext context, Object message, ChannelPromise promise)
                 throws Exception {
+            try {
+                message = NoFall.rewrite(message);
+            } catch (RuntimeException ignored) {
+                // never hold a packet back: it goes out as it was
+            }
             if (Mc.isSwingPacket(message)) {
                 SWINGS.incrementAndGet();
             } else if (message instanceof ServerboundAttackPacket attack) {
                 ATTACKS.incrementAndGet();
+                AimLock.onAttack(attack.entityId());
                 if (claimOwn(attack.entityId())) {
                     OWN.incrementAndGet();
                 } else {
@@ -244,6 +250,17 @@ final class AttackHook {
                     } catch (RuntimeException ignored) {
                         // Game state read from this thread can be mid-change; the hit goes out as it was.
                     }
+                }
+            }
+            if (message instanceof net.minecraft.network.protocol.game.ServerboundPlayerActionPacket action && action.getAction()
+                    == net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action.RELEASE_USE_ITEM) {
+                net.minecraft.network.protocol.game.ServerboundMovePlayerPacket[] views = AutoBow.onRelease();
+                if (views != null) {
+                    // The aimed view, the shot, then your own view again: all in one go.
+                    context.write(NoFall.rewrite(views[0]));
+                    context.write(message, promise);
+                    context.write(NoFall.rewrite(views[1]));
+                    return;
                 }
             }
             context.write(message, promise);

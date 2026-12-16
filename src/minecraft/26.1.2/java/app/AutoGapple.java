@@ -27,6 +27,35 @@ final class AutoGapple {
 
     private AutoGapple() {}
 
+    // Hit streak: three hits taken within 3 s raise Health by 2 hearts, so a combo gets a
+    // gapple sooner.
+    private static volatile boolean hitStreak = true;
+    private static final java.util.ArrayDeque<Long> HITS = new java.util.ArrayDeque<>();
+    private static int lastHurtTime;
+
+    private static int streakBonus(LocalPlayer player, long now) {
+        if (player.hurtTime > lastHurtTime && player.hurtTime >= 9) {
+            HITS.addLast(now);
+        }
+        lastHurtTime = player.hurtTime;
+        while (!HITS.isEmpty() && now - HITS.peekFirst() > 3000) {
+            HITS.removeFirst();
+        }
+        return hitStreak && HITS.size() >= 3 ? 4 : 0;
+    }
+
+    static boolean isHitStreak() {
+        return hitStreak;
+    }
+
+    static void setHitStreak(boolean on) {
+        hitStreak = on;
+    }
+
+    static void toggleHitStreak() {
+        hitStreak = !hitStreak;
+    }
+
     /** Called from the input loop. */
     static void update(Minecraft minecraft) {
         LocalPlayer player = minecraft.player;
@@ -44,7 +73,8 @@ final class AutoGapple {
             return;
         }
         if (!enabled || Mc.screen(minecraft) != null || now < readyAtMs || player.isUsingItem()
-                || player.getHealth() > HEALTH[healthIndex] || player.hasEffect(MobEffects.REGENERATION)
+                || player.getHealth() > HEALTH[healthIndex] + streakBonus(player, now)
+                || player.hasEffect(MobEffects.REGENERATION)
                 || !Settings.combatAllowed(minecraft)) {
             return;
         }

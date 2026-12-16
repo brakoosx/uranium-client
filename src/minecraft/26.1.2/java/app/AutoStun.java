@@ -32,6 +32,15 @@ import net.minecraft.world.phys.Vec3;
  * target it runs the shield break instead of the plain hit, otherwise it is a normal hit.
  * Your press or click is always the trigger; nothing fires on its own. With Trigger on Any
  * attack, every attack your client sends counts as that click (see AttackHook).
+ *
+ * Timing (for a break started while you fall into a slam):
+ * - 0 tick: axe, mace and swap back all at once, the moment you trigger it.
+ * - +0 tick: the axe breaks the shield right away, way up (as far as your weapon reaches,
+ *   4.5 with a spear), and you're swapped back to your slot. The mace slam then goes out
+ *   by itself the moment they're in the mace's own reach, before you land, so it carries
+ *   the whole fall. The axe disables a shield for 5 s and a blocked axe hit deals nothing,
+ *   so it leaves no immunity: the slam lands in full. It gives up if you land first, they
+ *   die, or 3 s pass.
  */
 final class AutoStun {
     // 0 is Auto: extra hits only when your ping is low enough for them to be skipped
@@ -71,6 +80,12 @@ final class AutoStun {
     private static volatile boolean onAttackClick = true;
     private static volatile boolean anyAttack;
     private static volatile boolean awaitingBinding;
+    private static final String[] TIMINGS = {"0 tick", "+0 tick"};
+    private static volatile int timing;
+    // +0 tick: the shield is broken and the slam waits for them to come into mace reach.
+    private static final long SLAM_WAIT_MS = 3000;
+    private static LivingEntity slamTarget;
+    private static long slamArmedMs;
     // Reach follows the weapon in your hand: the axe and mace reach their own 3 blocks, and
     // holding something that reaches further (a spear's 4.5) stretches the break to match,
     // past your crosshair. The server takes melee hits up to a weapon's reach + 3 blocks.
@@ -199,6 +214,10 @@ final class AutoStun {
      * Clicks on anything that is not blocking toward you stay normal attacks.
      */
     static boolean handleAttackClick(Minecraft minecraft) {
+        if (slamTarget != null && minecraft.hitResult instanceof EntityHitResult own
+                && own.getEntity() == slamTarget) {
+            slamTarget = null; // you're slamming them yourself: the +0 tick slam stands down
+        }
         if (!enabled || !onAttackClick || minecraft.player == null || Mc.screen(minecraft) != null
                 || !Settings.combatAllowed(minecraft)) {
             return false;
@@ -384,6 +403,7 @@ final class AutoStun {
     static void update(Minecraft minecraft) {
         watchResult();
         if (target == null) {
+            slamWhenInReach(minecraft);
             return;
         }
         LocalPlayer player = minecraft.player;
@@ -472,6 +492,15 @@ final class AutoStun {
                     }
                 }
                 case MACE_SWAP -> {
+                    if (timing == 1 && slamWanted && maceSlot >= 0 && MaceSwap.isSlam(player)) {
+                        // +0 tick: shield's broken up high; the slam waits for mace reach.
+                        slamTarget = target;
+                        slamArmedMs = now;
+                        maceSlot = -1;
+                        phase = BACK;
+                        dueMs = now;
+                        continue;
+                    }
                     landedEarly = maceSlot >= 0 && slamWanted && !MaceSwap.isSlam(player);
                     // Picked now: Density if you are dropping by this point, even if you
                     // pressed on the ground.
@@ -500,6 +529,55 @@ final class AutoStun {
                 default -> finish(minecraft);
             }
         }
+    }
+
+    /**
+     * +0 tick: the shield was broken on the way down; the slam goes out the moment they're
+     * in the mace's own reach (swap, hit and swap back together), or is dropped if you land,
+     * they die or it waits too long.
+     */
+    private static void slamWhenInReach(Minecraft minecraft) {
+        if (slamTarget == null) {
+            return;
+        }
+        LocalPlayer player = minecraft.player;
+        LivingEntity aim = slamTarget;
+        long now = nowMs();
+        String drop = player == null || Mc.screen(minecraft) != null ? "cancelled"
+                : !aim.isAlive() || aim.isRemoved() ? "target gone"
+                : !MaceSwap.isSlam(player) ? "you landed first"
+                : now - slamArmedMs > SLAM_WAIT_MS ? "never got close" : null;
+        if (drop != null) {
+            UraniumLog.log("auto stun: +0 tick slam on " + aim.getName().getString() + " dropped (" + drop + ")");
+            SpearDash.setStatus("+0 tick slam: " + drop);
+            slamTarget = null;
+            return;
+        }
+        int mace = MaceSwap.bestMace(player);
+        if (mace < 0) {
+            slamTarget = null;
+            return;
+        }
+        if (!player.isWithinAttackRange(player.getInventory().getItem(mace), aim.getBoundingBox(), 0)
+                || immuneWhenHitArrives(minecraft, aim)) {
+            return; // not in mace reach yet
+        }
+        int back = player.getInventory().getSelectedSlot();
+        float fall = (float) player.fallDistance;
+        player.getInventory().setSelectedSlot(mace);
+        SpearDash.sendSelectedSlot(minecraft, false);
+        MaceLog.attack(minecraft, aim, mace, back, "Auto Stun +0 tick slam");
+        AttackHook.markOwn(aim.getId());
+        minecraft.gameMode.attack(player, aim);
+        Mc.swingAttack(player, InteractionHand.MAIN_HAND);
+        player.getInventory().setSelectedSlot(back);
+        SpearDash.sendSelectedSlot(minecraft, false);
+        InputLoop.guardSwitchBack(back, mace);
+        UraniumLog.log(String.format(java.util.Locale.ROOT,
+                "auto stun: +0 tick slam on %s, %.1f blocks of fall, %d ms after the break",
+                aim.getName().getString(), fall, now - slamArmedMs));
+        SpearDash.setStatus("+0 tick slam");
+        slamTarget = null;
     }
 
     private static void axeHit(Minecraft minecraft) {
@@ -744,7 +822,23 @@ final class AutoStun {
     }
 
     static boolean isRunning() {
-        return target != null;
+        return target != null || slamTarget != null;
+    }
+
+    static String timingLabel() {
+        return TIMINGS[timing];
+    }
+
+    static int timing() {
+        return timing;
+    }
+
+    static void setTiming(int value) {
+        timing = Math.floorMod(value, TIMINGS.length);
+    }
+
+    static void cycleTiming() {
+        setTiming(timing + 1);
     }
 
     /** The press in progress, else the last one broken; for the Combat stats HUD. */
@@ -962,6 +1056,7 @@ final class AutoStun {
         }
         watchingResult = false;
         lastBroken = null;
+        slamTarget = null;
         enabled = false;
         awaitingBinding = false;
     }

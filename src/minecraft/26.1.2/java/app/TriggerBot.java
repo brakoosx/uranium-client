@@ -31,6 +31,8 @@ final class TriggerBot {
     static final Num DELAY = Num.ms(80, 160, 400);
     private static volatile boolean enabled;
     private static volatile boolean randomDelay;
+    // Wait for crits: in a jump, a hit waits until it would be a crit.
+    private static volatile boolean critWait = true;
     // Auto: Trigger Bot only acts while you look like you're fighting (see fighting()).
     private static volatile boolean auto;
     // Auto's behavior (right-click Auto in the menu): items that turn it off while held, and
@@ -131,13 +133,34 @@ final class TriggerBot {
         if (slam) {
             return target.getId() == lastSlamTargetId && now - lastSlamMs < OWN_SLAM_IMMUNITY_MS ? -1 : SLAM;
         }
+        if (critWait && critPossible(player) && player.fallDistance <= 0) {
+            return -1; // still going up: a hit now wouldn't be a crit, the way down is a moment away
+        }
         return AutoStun.immuneWhenHitArrives(minecraft, target) || player.getAttackStrengthScale(0.5F) < FULL
                 ? -1 : PLAIN;
+    }
+
+    /**
+     * You're in the air the way a crit can come from: off the ground, not climbing, swimming,
+     * riding, gliding, flying or levitating, and not blind. (Sprinting is the last thing the
+     * game checks; strike drops it for the hit.)
+     */
+    static boolean critPossible(LocalPlayer player) {
+        return !player.onGround() && !player.onClimbable() && !player.isInWater() && !player.isInLava()
+                && !player.isPassenger() && !player.isFallFlying() && !player.getAbilities().flying
+                && !player.hasEffect(net.minecraft.world.effect.MobEffects.LEVITATION)
+                && !player.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS);
     }
 
     /** One hit, like your own click (so Mace Swap, Auto Weapon and Auto Stun act on it). */
     static void strike(Minecraft minecraft, LocalPlayer player, LivingEntity target, boolean slam, long now) {
         Debug.click(slam ? "slam hit" : "hit");
+        if (critWait && !slam && player.isSprinting() && critPossible(player) && player.fallDistance > 0) {
+            // The game never crits while you sprint: the server hears you stopped, then the hit.
+            player.connection.send(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(player,
+                    net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.STOP_SPRINTING));
+            player.setSprinting(false);
+        }
         minecraft.gameMode.attack(player, target);
         Mc.swingAttack(player, InteractionHand.MAIN_HAND);
         if (slam) {
@@ -289,6 +312,18 @@ final class TriggerBot {
 
     static void toggleAuto() {
         auto = !auto;
+    }
+
+    static boolean isCritWait() {
+        return critWait;
+    }
+
+    static void setCritWait(boolean on) {
+        critWait = on;
+    }
+
+    static void toggleCritWait() {
+        critWait = !critWait;
     }
 
     static boolean isRandomDelay() {

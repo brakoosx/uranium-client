@@ -34,6 +34,20 @@ final class WTap {
     private static volatile boolean sprintingBeforeHit;
     // Render thread only.
     private static int clickTick = -1;
+    private static int clickTargetId = -1;
+    private static volatile boolean hitConfirm = true;
+
+    static boolean isHitConfirm() {
+        return hitConfirm;
+    }
+
+    static void setHitConfirm(boolean on) {
+        hitConfirm = on;
+    }
+
+    static void toggleHitConfirm() {
+        hitConfirm = !hitConfirm;
+    }
     private static boolean clickWasSprint;
     private static long tapAtMs = -1;
     private static long tapUntilMs = -1;
@@ -47,6 +61,7 @@ final class WTap {
                 && minecraft.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity) {
             clickTick = player.tickCount;
             clickWasSprint = player.isSprinting();
+            clickTargetId = hit.getEntity().getId();
         }
     }
 
@@ -95,8 +110,23 @@ final class WTap {
         }
         // The click turns into a hit during the next game tick.
         if (clickTick >= 0 && player.tickCount > clickTick) {
+            // Hit confirm: only once the target actually took the hit (its hurt flash
+            // started), waiting up to 4 ticks for the server; no hit, no tap.
+            if (hitConfirm && clickTargetId >= 0) {
+                net.minecraft.world.entity.Entity hit = minecraft.level.getEntity(clickTargetId);
+                boolean landed = hit instanceof LivingEntity living && living.hurtTime >= 7;
+                if (!landed && player.tickCount - clickTick <= 4) {
+                    return;
+                }
+                if (!landed) {
+                    clickTick = -1;
+                    clickTargetId = -1;
+                    return;
+                }
+            }
             boolean tap = (!onlySprintHits || clickWasSprint) && CHANCE.roll();
             clickTick = -1;
+            clickTargetId = -1;
             if (tap) {
                 tapAtMs = now + REACTION.pick();
             }
@@ -111,15 +141,15 @@ final class WTap {
     }
 
     private static void holdTap(Minecraft minecraft) {
-        minecraft.options.keyUp.setDown(false);
+        Mc.key(minecraft, minecraft.options.keyUp, false);
         if (mode == 1) {
-            minecraft.options.keyDown.setDown(true);
+            Mc.key(minecraft, minecraft.options.keyDown, true);
         }
     }
 
     private static void restoreKeys(Minecraft minecraft) {
-        minecraft.options.keyUp.setDown(physicallyDown(minecraft, minecraft.options.keyUp));
-        minecraft.options.keyDown.setDown(physicallyDown(minecraft, minecraft.options.keyDown));
+        Mc.key(minecraft, minecraft.options.keyUp, physicallyDown(minecraft, minecraft.options.keyUp));
+        Mc.key(minecraft, minecraft.options.keyDown, physicallyDown(minecraft, minecraft.options.keyDown));
     }
 
     /** Whether you are holding the key or button bound to the mapping right now. */

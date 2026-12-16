@@ -58,6 +58,7 @@ final class CrossbowReload {
         long now = now();
         if (!wanted() || Mc.screen(minecraft) != null || player.isUsingItem() || player.isSpectator()
                 || CrossbowCart.isBusy() || BowCart.isBusy() || CartRefill.isBusy() || AntiCart.isBusy()
+                || InvCrossbow.isBusy()
                 || WTap.physicallyDown(minecraft, minecraft.options.keyUse)
                 || WTap.physicallyDown(minecraft, minecraft.options.keyAttack)
                 || !Settings.combatAllowed(minecraft)) {

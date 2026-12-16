@@ -428,7 +428,7 @@ final class BowCart {
         AIM.stop();
         step = Step.WAIT_CART;
         railSentMs = System.nanoTime() / 1_000_000;
-        nextMs = railSentMs + PlayStyle.delay(Math.round(DELAY.pick() * pace));
+        nextMs = railSentMs + PlayStyle.delay(Math.round(DELAY.pick() * pace / Cart.speed()));
     }
 
     // When the rail click went out; in Macro mode the game puts it down a tick or two later.

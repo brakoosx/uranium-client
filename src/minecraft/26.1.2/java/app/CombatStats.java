@@ -77,6 +77,11 @@ final class CombatStats {
         lines.add(new Line("Result", AutoStun.lastResult(), AutoStun.lastResultGood() ? GOOD
                 : AutoStun.lastResult().startsWith("waiting") || AutoStun.lastResult().equals("-") ? TEXT : BAD));
 
+        if (SpearMace.isEnabled()) {
+            String combo = SpearMace.result();
+            lines.add(new Line("Spr+Mace", combo, SpearMace.resultGood() ? GOOD : combo.equals("-") ? TEXT : BAD));
+        }
+
         Font font = minecraft.font;
         int height = height(lines.size());
         graphics.fill(x, y, x + WIDTH, y + height, BACKGROUND);

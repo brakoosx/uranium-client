@@ -99,8 +99,9 @@ final class AntiCart {
             jumpDone = false;
         }
         double range = RANGE.tenths();
+        MinecartTNT near = nearestCart(minecraft, player, range);
         if (jumpBlock && !jumpDone && !player.onGround() && player.getDeltaMovement().y > -0.2
-                && nearestCart(minecraft, player, range) != null && jumpUnder(minecraft, player)) {
+                && near != null && noticed(minecraft, player, near) && jumpUnder(minecraft, player)) {
             return;
         }
         MinecartTNT threat = null;
@@ -108,7 +109,8 @@ final class AntiCart {
         for (MinecartTNT cart : minecraft.level.getEntitiesOfClass(MinecartTNT.class,
                 player.getBoundingBox().inflate(range + 1))) {
             double d = cart.position().distanceTo(player.position());
-            if (d <= closest && !HANDLED.contains(cart.getId()) && !Cart.isOwn(cart.blockPosition())) {
+            if (d <= closest && !HANDLED.contains(cart.getId()) && !Cart.isOwn(cart.blockPosition())
+                    && noticed(minecraft, player, cart)) {
                 closest = d;
                 threat = cart;
             }
@@ -291,6 +293,128 @@ final class AntiCart {
         pose.popMatrix();
         String far = String.format(java.util.Locale.ROOT, "%.0f", cart.position().distanceTo(player.position()));
         graphics.text(minecraft.font, far, x - minecraft.font.width(far) / 2, y + 30, TAN);
+    }
+
+    // Only seen carts: like a person, it only reacts to a cart that has been on your screen
+    // (in your view, nothing in the way) for at least Reaction; no eyes in the back of your head.
+    private static volatile boolean onlySeen = true;
+    static final Num REACTION = Num.value(180, 500, 10, " ms");
+    private static final java.util.Map<Integer, Long> SEEN_SINCE = new java.util.HashMap<>();
+
+    /** True once this cart has been in sight for Reaction (always true with Only seen carts off). */
+    private static boolean noticed(Minecraft minecraft, LocalPlayer player, MinecartTNT cart) {
+        if (!onlySeen) {
+            return true;
+        }
+        long now = System.nanoTime() / 1_000_000;
+        if (!inSight(minecraft, player, cart)) {
+            SEEN_SINCE.remove(cart.getId());
+            return false;
+        }
+        long since = SEEN_SINCE.computeIfAbsent(cart.getId(), id -> now);
+        if (SEEN_SINCE.size() > 128) {
+            SEEN_SINCE.clear();
+        }
+        return now - since >= REACTION.low();
+    }
+
+    /** The cart is inside your view (the game's FOV) and nothing blocks the line to it. */
+    private static boolean inSight(Minecraft minecraft, LocalPlayer player, MinecartTNT cart) {
+        net.minecraft.world.phys.Vec3 eye = player.getEyePosition();
+        net.minecraft.world.phys.Vec3 center = cart.getBoundingBox().getCenter();
+        net.minecraft.world.phys.Vec3 to = center.subtract(eye);
+        double yaw = Math.toDegrees(Math.atan2(-to.x, to.z));
+        double pitch = -Math.toDegrees(Math.atan2(to.y, Math.hypot(to.x, to.z)));
+        double vertical = minecraft.options.fov().get();
+        double aspect = minecraft.getWindow().getWidth() / (double) Math.max(1, minecraft.getWindow().getHeight());
+        double horizontal = Math.toDegrees(2 * Math.atan(Math.tan(Math.toRadians(vertical / 2)) * aspect));
+        if (Math.abs(Mth.wrapDegrees(yaw - player.getYRot())) > horizontal / 2
+                || Math.abs(pitch - player.getXRot()) > vertical / 2) {
+            return false;
+        }
+        return minecraft.level.clip(new net.minecraft.world.level.ClipContext(eye, center,
+                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE,
+                player)).getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+    }
+
+    static boolean isOnlySeen() {
+        return onlySeen;
+    }
+
+    static void setOnlySeen(boolean on) {
+        onlySeen = on;
+    }
+
+    static void toggleOnlySeen() {
+        onlySeen = !onlySeen;
+    }
+
+    // Spider sense: thin red tendrils creep in from the edge of your screen on the side a
+    // TNT cart is, longer and busier the closer it is. Display only; any cart within Alert
+    // range counts, seen or not.
+    private static volatile boolean spiderSense = true;
+
+    static boolean isSpiderSense() {
+        return spiderSense;
+    }
+
+    static void setSpiderSense(boolean on) {
+        spiderSense = on;
+    }
+
+    static void toggleSpiderSense() {
+        spiderSense = !spiderSense;
+    }
+
+    static void drawSpiderSense(net.minecraft.client.gui.GuiGraphicsExtractor graphics, Minecraft minecraft) {
+        LocalPlayer player = minecraft.player;
+        if (!enabled || !spiderSense || player == null || minecraft.level == null || player.isSpectator()) {
+            return;
+        }
+        double alertRange = ALERT_RANGE.tenths();
+        int w = graphics.guiWidth();
+        int h = graphics.guiHeight();
+        double t = System.nanoTime() / 1.0E9;
+        for (MinecartTNT cart : minecraft.level.getEntitiesOfClass(MinecartTNT.class,
+                player.getBoundingBox().inflate(alertRange + 1))) {
+            double distance = cart.position().distanceTo(player.position());
+            if (distance > alertRange || Cart.isOwn(cart.blockPosition())) {
+                continue;
+            }
+            double near = 1 - distance / alertRange; // 0 far, 1 on top of you
+            double toCart = Math.toDegrees(Math.atan2(-(cart.getX() - player.getX()), cart.getZ() - player.getZ()));
+            double turn = Math.toRadians(Mth.wrapDegrees(toCart - player.getYRot()));
+            // From the screen's middle toward the cart (up = ahead), out to the screen's edge.
+            double dx = Math.sin(turn);
+            double dy = -Math.cos(turn);
+            double reach = Math.min(dx == 0 ? Double.MAX_VALUE : (w / 2.0) / Math.abs(dx),
+                    dy == 0 ? Double.MAX_VALUE : (h / 2.0) / Math.abs(dy));
+            double edgeX = w / 2.0 + dx * reach;
+            double edgeY = h / 2.0 + dy * reach;
+            int tendrils = 3 + (int) Math.round(near * 4);
+            double length = Math.min(w, h) * (0.08 + 0.22 * near);
+            int seed = cart.getId();
+            for (int i = 0; i < tendrils; i++) {
+                // Each tendril starts a little apart along the edge and leans inward.
+                double spread = (i - (tendrils - 1) / 2.0) * (10 + 8 * near);
+                double startX = edgeX - dy * spread;
+                double startY = edgeY + dx * spread;
+                double lean = Math.sin(seed * 1.7 + i * 2.3) * 0.35;
+                double inX = -dx * Math.cos(lean) + dy * Math.sin(lean);
+                double inY = -dy * Math.cos(lean) - dx * Math.sin(lean);
+                double tingle = 0.75 + 0.25 * Math.sin(t * 9 + i * 1.3 + seed);
+                double len = length * (0.6 + 0.4 * Math.abs(Math.sin(seed + i * 0.9))) * tingle;
+                for (double s = 0; s < len; s += 1.5) {
+                    double share = s / len;
+                    double wave = Math.sin(s * 0.18 - t * 7 + i * 1.9) * (2 + 3 * share);
+                    double px = startX + inX * s + -inY * wave;
+                    double py = startY + inY * s + inX * wave;
+                    int alpha = (int) (0xD0 * (1 - share) * (0.45 + 0.55 * near));
+                    int size = share < 0.35 ? 2 : 1;
+                    graphics.fill((int) px, (int) py, (int) px + size, (int) py + size, (alpha << 24) | 0xFF1A1A);
+                }
+            }
+        }
     }
 
     static boolean isJumpBlock() {

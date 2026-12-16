@@ -49,6 +49,11 @@ final class KillAura {
     static final Num CHANCE = Num.percent(90);
     private static volatile boolean enabled;
     private static volatile boolean mobs;
+    /** Wurst: Wurst's Killaura (see WurstAura). Legit: everything below. */
+    private static volatile boolean wurstMode = true;
+    /** Stop after: 0 never, 1 a mace hit (then finish them with the sword or bow), 2 any hit. */
+    private static final String[] STOP_AFTER = {"Off", "Mace hit", "Any hit"};
+    private static volatile int stopAfter;
     // Render thread only.
     private static LivingEntity target;
     private static long targetSinceMs;
@@ -75,6 +80,10 @@ final class KillAura {
         if (!enabled || player == null || minecraft.level == null || minecraft.gameMode == null
                 || Mc.screen(minecraft) != null || !Settings.combatAllowed(minecraft)) {
             drop();
+            return;
+        }
+        if (wurstMode) {
+            WurstAura.update(minecraft, player, mobs);
             return;
         }
         if (player.isUsingItem() || player.isBlocking() || AutoStun.isRunning() || PearlCatch.isRunning()
@@ -164,7 +173,11 @@ final class KillAura {
             nextTryMs = now + SKIP_MS;
             return;
         }
+        boolean mace = player.getMainHandItem().is(net.minecraft.world.item.Items.MACE) || ready == TriggerBot.SLAM;
         TriggerBot.strike(minecraft, player, target, ready == TriggerBot.SLAM, now);
+        if (afterHit(mace)) {
+            return;
+        }
         // A fresh reaction for the next hit, like a person re-timing their click.
         onTargetSinceMs = now;
         reactionMs = PlayStyle.delay(REACTION.pick());
@@ -238,6 +251,47 @@ final class KillAura {
     private static void drop() {
         target = null;
         onTargetSinceMs = -1;
+        WurstAura.drop();
+    }
+
+    /** After a hit (mace: it was a mace hit): Kill Aura turns off if Stop after says so. True when it did. */
+    static boolean afterHit(boolean mace) {
+        if (stopAfter == 0 || stopAfter == 1 && !mace) {
+            return false;
+        }
+        enabled = false;
+        drop();
+        SpearDash.setStatus(mace ? "Kill Aura off after the mace hit" : "Kill Aura off after one hit");
+        return true;
+    }
+
+    static String stopAfterLabel() {
+        return STOP_AFTER[stopAfter];
+    }
+
+    static void cycleStopAfter() {
+        stopAfter = (stopAfter + 1) % STOP_AFTER.length;
+    }
+
+    static void setStopAfter(String name) {
+        stopAfter = Math.max(0, java.util.Arrays.asList(STOP_AFTER).indexOf(name));
+    }
+
+    static boolean isWurstMode() {
+        return wurstMode;
+    }
+
+    static void setMode(String name) {
+        wurstMode = !"Legit".equalsIgnoreCase(name);
+    }
+
+    static String modeLabel() {
+        return wurstMode ? "Wurst" : "Legit";
+    }
+
+    static void cycleMode() {
+        wurstMode = !wurstMode;
+        drop();
     }
 
     private static void note(String what, long now) {

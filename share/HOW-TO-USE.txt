@@ -14,6 +14,12 @@ GETTING STARTED
 4. In the game, press Numpad 8 to open the menu.
    - Left-click a module to turn it on or off.
    - Right-click a module to see its settings.
+   - Middle-click a module (or click "Key" in its settings), then press any
+     key or mouse button, the side buttons too: that key turns it on or off
+     from then on, whenever no menu or chat is open. Backspace removes the
+     key, Esc or left click cancels. The key shows dimmed on the module's row.
+   - Drag a category by its title to move it; click the title to fold it.
+   - Type anywhere to search.
 
 IMPORTANT: inject only ONCE each time you start Minecraft. Injecting again
 without restarting the game loads a second copy, and the two will fight
@@ -74,11 +80,134 @@ COMBAT
                   hit waits a new random time first (100 ms, then 142.1,
                   then ...) inside the Delay range, so no two hits come at
                   the same moment. Slams never wait (you'd land first).
+                  Wait for crits (on to start): when you jump, it doesn't
+                  hit on the way up, only once you're falling, where the
+                  hit is a crit (half again as much damage). Knocked into
+                  the air counts too. Sprinting stops crits in the game, so
+                  for that hit it tells the server you stopped sprinting
+                  first. No waiting when crits can't happen: on the ground,
+                  climbing, swimming, riding, gliding, flying, levitating or
+                  blind. Kill Aura's Legit mode waits the same way.
                   Auto: Trigger Bot only works while you look like you're
                   fighting: a player is in front of you (close, near your
                   crosshair) and in the last 2.5 seconds you jumped,
                   switched hotbar slots, swung, got hit by a player or
                   sprinted at them. Holding a wind charge turns it off.
+                  Quick on/off: hold right-click with a sword in hand and
+                  scroll: up turns it on, down turns it off.
+  Kill Aura       Two modes.
+                  Wurst (the default) works like Wurst's Killaura. It picks
+                  someone in Range and FOV and hits them without moving your
+                  screen: only the server is told you looked at them. Priority
+                  picks who: Angle (closest to where you look), Distance or
+                  Health (lowest). Speed 0 means auto (every full charge);
+                  any other number is hits per second. Speed randomization
+                  moves each hit by a few ms. Aim at: Center, Head or Feet.
+                  Swing: Client (you see it), Server (only the server sees
+                  it) or Off. Damage indicator draws a box inside your
+                  target that grows and turns red as their health drops.
+                  Check line of sight stops hits through walls (off by
+                  default, like Wurst). Anticheats catch this mode fast, so
+                  keep it for singleplayer or servers without one.
+                  Legit turns your view onto the player in front of you and
+                  hits when the hit counts, only once your crosshair is
+                  really on them, after a human reaction delay. Settings:
+                  Range, Rotation speed, FOV, Reaction, Chance.
+                  Both: Stop after turns Kill Aura off by itself. Mace hit:
+                  as soon as it lands a hit with a mace (a slam counts), so
+                  you finish them yourself with the sword or bow. Any hit:
+                  after its first hit of any kind. Put Kill Aura on a key
+                  (middle-click it) to start it again with one press.
+                  Light up weapon (on by default): while Kill Aura is on,
+                  whatever you hold shimmers like an enchanted item (on your
+                  screen only), its hotbar slot glows purple, and a faint
+                  purple light sits by your hand. It all goes away the moment
+                  Kill Aura turns off. Mobs too also hits mobs, not only players. Friends,
+                  creative and spectator players are never hit.
+  Hit Bot         Trigger Bot made for old combat. 1.8 has no attack
+                  cooldown, so it doesn't wait for one: while something is
+                  under your crosshair and in reach, it clicks at CPS (a new
+                  gap every click, between your low and high CPS).
+                  - Players only: leaves mobs and animals alone.
+                  - Block hit: right after each hit it blocks with your
+                    sword for Block time and lets go before the next click
+                    (needs Sword Block on, and a sword in hand).
+                  - Reach gate: only clicks when their hitbox is within
+                    Reach of your eyes (3 blocks in 1.8).
+                  - Sword or axe only: nothing while you hold pots, a rod or
+                    blocks.
+                  - While holding attack: only clicks while your attack
+                    button is down.
+                  - Macro mode: each click is your attack key being pressed.
+                  - Shake camera: each click kicks your view a little, like
+                    jitter-clicking, then it springs right back. It stays
+                    on their hitbox and never moves your aim for good.
+                    Shake strength sets how hard.
+                  - Slot after pot: once Auto Pot is done, the hotbar slot
+                    you pick (Slot, 1 to 9) comes out.
+                  It waits while Auto Pot or Pot Refill is busy, while you
+                  eat, with a menu open, or where combat is off.
+  Aim Lock        A small pull, then a hold. A player near your crosshair
+                  (Nudge angle) pulls it their way a little, at Nudge speed,
+                  on top of your own mouse. Once your crosshair is on them
+                  and they're close enough to hit, your mouse is held and
+                  your view stays on them while you both move, until you hit.
+                  Then your mouse is free for Free after hit. Pull the mouse
+                  away hard and it lets go; so does Longest lock with no hit.
+                  Only with a weapon in hand, unless Any item is on. Aim
+                  Assist goes first while its key is held. Never friends,
+                  never through walls. Off on Hypixel.
+  Auto Bow        Let go of the bow and the arrow goes at a player, without
+                  your view moving. Sensitivity is how close you have to aim:
+                  at 0 you can look straight up and it still goes at them, at
+                  50 you have to be within about 30 degrees, and near 100 it
+                  only fixes a shot that would have just missed. It counts
+                  your draw, the arrow's drop, how they move, jumps and falls,
+                  and your ping, and lobs over cover when there's no straight
+                  way. It reads the bow's enchants, the server's own ones
+                  too: headshot ones (Sniper, Marksman, Headshot) aim at the
+                  head. What a server's enchant does to the arrow's speed
+                  isn't written on the item, so it measures it: shoot two
+                  full draws standing still with a new bow and it aims with
+                  that from then on.
+                  Someone who turns while the arrow flies can still dodge it,
+                  and past 40 blocks the game's own random spread makes some
+                  miss. Monsters too: shoots those when no player can be hit.
+                  Bow Cart's shots (Flame bow, TNT cart ready, aiming at a
+                  block) are left alone. Bows only, not crossbows. Off on
+                  Hypixel.
+  Aim Assist      Hold Left Alt (change it, or pick Toggle / Always, in the
+                  menu) and it pulls your aim onto a player. Aim mode:
+                    Simple  speeds up, then eases onto them.
+                    Wind    sees a player, locks onto their torso, and
+                            holds on wherever they go (even behind you)
+                            until you yank your mouse away hard.
+                    Human   reacts like a person: aims where they were a
+                            moment ago (Reaction), flicks a little past on
+                            big turns and comes back (Overshoot).
+                  Tracking: Normal uses the Aim mode's own moves. Wurst
+                  moves like Wurst client's aim assist: a steady pull at
+                  your top Speed every frame, left-right and up-down each
+                  capped on their own, no speeding up or easing in.
+                  Drift Lock (on by default, every mode): the harder they
+                  get thrown off their path (knockback, wind charge,
+                  pearl), the more of your mouse it ignores and the faster
+                  it follows them. Also: Prediction, Range, FOV, Aim at,
+                  Vertical aim, Ignore mouse input, Check line of sight,
+                  Aim while blocking, Ignore invisible, Ignore creative,
+                  Ground too. While it's on, your spear's slot glows gold.
+  Hit Select      A hit you click while they're still immune from the last
+                  hit would mostly be wasted. Hit Select holds that click and
+                  sends it the moment their immunity ends. Every weapon: sword,
+                  axe, spear, mace (a held slam is dropped if you land).
+  Drag Click      Hold the mouse button and it drag-clicks for you: real
+                  clicks, so CPS counters count them. Button: Left (hits),
+                  Right (placing, using) or Both, each with its own drag. Each drag climbs to its top
+                  speed (CPS, 60-70 by default), wobbles a little and tails
+                  off, then a short pause before the next one, like a real
+                  drag. It clicks whatever you look at, so turn it off to
+                  mine.
+                  Careful: most servers flag anything past about 20 CPS.
   Knockback Displacement
                   Your sprint hit sends them where you want. The extra push of
                   a sprint hit goes the way your camera faces, so when you
@@ -93,46 +222,185 @@ COMBAT
                   Toward you is for cornering a player who strafes: no hit can
                   pull them in, but the sideways push can cancel their run, so
                   they land in your path and close enough for the next hit.
-  Hit Select      A hit you click while they're still immune from the last
-                  hit would mostly be wasted. Hit Select holds that click and
-                  sends it the moment their immunity ends. Every weapon: sword,
-                  axe, spear, mace (a held slam is dropped if you land).
-  Kill Aura       Turns your view onto the player in
-                  front of you and hits when the hit counts, only once your
-                  crosshair is really on them, after a human reaction delay.
-                  Settings: Range, Rotation speed, FOV, Reaction, Chance,
-                  Mobs too.
-  Aim Assist      Hold Left Alt (change it, or pick Toggle / Always, in the
-                  menu) and it pulls your aim onto a player. Aim mode:
-                    Simple  speeds up, then eases onto them.
-                    Wind    sees a player, locks onto their torso, and
-                            holds on wherever they go (even behind you)
-                            until you yank your mouse away hard.
-                    Human   reacts like a person: aims where they were a
-                            moment ago (Reaction), flicks a little past on
-                            big turns and comes back (Overshoot).
-                  Drift Lock (on by default, every mode): the harder they
-                  get thrown off their path (knockback, wind charge,
-                  pearl), the more of your mouse it ignores and the faster
-                  it follows them. Also: Prediction, Range, FOV, Aim at,
-                  Vertical aim, Ignore mouse input, Check line of sight,
-                  Aim while blocking, Ignore invisible, Ignore creative,
-                  Ground too. While it's on, your spear's slot glows gold.
-  Auto Totem      Keeps a totem in your offhand.
+  W-Tap           Resets your sprint after every hit (more knockback).
+  Jump Reset      Jumps right as knockback hits you (less knockback).
+  Auto Jump       Presses your real jump key (Space, or whatever you bound)
+                  each time you land, so the game jumps exactly as if you did.
+                  - When: In fight (a player within Range and you swung in
+                    the last second), Moving (while you walk forward) or
+                    Always (standing still too).
+                  - Hold: how many ticks the key stays down.
+                  - Axe only (on by default): only jumps while you hold an
+                    axe, for axe crits.
+                  - Wait for crits: while you're in the air going up, Hit Bot
+                    holds its clicks until you start falling, so each hit in
+                    the air is a crit.
+                  Not in water, lava, on ladders or with a menu open.
+  Sword Block     Right-click blocks with your sword like in 1.8: the game's
+                  blocking pose, and the use packet goes out. On a 1.8 server
+                  (through ViaVersion) that's a real sword block. Newer
+                  servers decide blocking themselves and don't let swords
+                  block, so there it's only the look.
   Auto Weapon     Switches to your best weapon when you hit holding a tool.
-  Quick Throw     Throws a pearl or wind charge on one key.
-  Pearl Catch     Throws your pearl and sends a wind charge to meet it in the
-                  air, so you teleport up. Works on a key or by right-clicking
-                  a pearl.
-  Elytra Swap     Swaps between elytra and chestplate on one key.
+  Auto Rod        An enemy running at you from 3 to 6 blocks, near your
+                  crosshair, while you hold a sword or axe: casts your rod at
+                  them and swaps back after Rod Swap's Rod time.
+  Rod Swap        One key: casts your fishing rod, then swaps back to your
+                  slot after Rod time, for the rod-into-sword combo.
+  Ally Filter     Players on your scoreboard team count as friends, so no
+                  combat module hits them.
+  Reach           Your crosshair reaches players and mobs farther away, so
+                  you can hit them from there (Reach, 4 blocks to start, up
+                  to 6). A normal server takes hits up to 3 blocks past its
+                  own reach of 3 to allow for lag, so 6 is the most that
+                  ever counts; past it the hit is quietly dropped. Blocks
+                  too: one more block for breaking and placing (5.5). Only
+                  on your side, put back on whenever the server resends your
+                  stats. Spears keep their own reach. Off on Hypixel and on
+                  servers with combat modules off. Anticheats can notice
+                  long hits.
+  Anchor Crystal  Silent swaps: your hotbar never shows them.
+                  Anchor: place a respawn anchor and it charges it with the
+                  glowstone in your hotbar, sets it off with your totem (any
+                  other item if you have no totem in the hotbar), and goes
+                  back to your slot. An anchor that's already charged is just
+                  set off. Not in the Nether (anchors set your spawn there)
+                  and not while you sneak.
+                  Crystal on obsidian: place obsidian and it puts a crystal
+                  on it and breaks it at once. Keep right click held on that
+                  obsidian and it keeps going at Speed crystals a second (10
+                  to start); bedrock works too. Crystals in your offhand need
+                  no swap. With Weakness it hits with your sword or axe. While
+                  it runs, your right click doesn't place more obsidian.
+                  Keep your crosshair on the block; look away and it stops.
+                  The blasts hurt you too, as they always do.
+                  Macro mode: no silent swaps. It presses your own hotbar
+                  keys, right click and left click, one press a tick, and
+                  the game does each one as if your fingers did (you see the
+                  switches). Crystals have to be in your hotbar for it, and
+                  the crystal is broken with left click, so point at it.
+                  Your slot goes back at the end.
+                  Pick another item yourself (a pearl, food, a bow) and it
+                  stops at once, so that click is always yours.
+                  Clicking fast is fine: while it's in the middle of an
+                  anchor or a crystal, your extra right clicks (and Fast Use's
+                  and Drag Click's) are held back, so none lands on the
+                  glowstone, crystals or obsidian it has out. A fast click on
+                  the obsidian you just crystalled crystals it again instead
+                  of stacking more obsidian on top.
 
-SPEAR & MACE
+HEAL
+  Auto Pot        When your health (with absorption) drops to Health or
+                  under, it turns smoothly down to your feet, swaps to a healing splash pot in your
+                  hotbar, throws it at your feet, then goes back to your slot
+                  and your look.
+                  - Speed: Instant (all in one tick, back the next), Fast (one
+                    step a tick) or Normal (Delay between steps too).
+                  - Macro mode: the swap and throw are your own hotbar key and
+                    right-click being pressed. That takes a tick per step.
+                  - Cooldown: the wait before it can throw another one.
+                  - Regen skip: while Regeneration is already healing you,
+                    it holds the pot until you're down to half of Health.
+                  It never throws a second pot while your last one is
+                  still in the air.
+                  - Throw at: Feet, or Player: with someone within 3.5
+                    blocks under your crosshair, the pot goes where you look,
+                    so it splashes you both and your aim stays on them.
+                    Nobody there, it still goes at your feet.
+                  - To full: once it starts, it keeps throwing (a Cooldown
+                    apart) until you're back to full health or out of pots.
+                  It does nothing while you eat or draw a bow, with a menu
+                  open, or where combat is off for the server. Most servers
+                  ban auto-potting, so only use it where that's allowed.
+  Pot Refill      Opens your inventory, glides the mouse along your rows of
+                  healing pots (top row first, right to left) and shift-clicks
+                  each one into your hotbar, then closes it. It stops when
+                  the hotbar is full or you're out of pots.
+                  - Key: refill now.
+                  - Auto when out: refills straight away once no heal pot is
+                    left in your hotbar and the player you last hit isn't on
+                    your screen (you turned away, or they're gone).
+                  - Speed: the wait before each click.
+                  - Wait for clear: Auto only refills with no enemy within
+                    Clear range.
+                  Closing the inventory yourself stops it.
+  Auto Buff       Look straight down (or up) and throw a splash pot
+                  yourself: it carries on for you, one buff at a time, for
+                  every effect you don't have yet. A pot in your hotbar is
+                  thrown the same way; one only in your inventory is
+                  fetched first (your inventory opens, the mouse glides
+                  over on a curved path, shift-clicks it into your hotbar,
+                  the inventory closes) and then thrown. Gap apart; then
+                  you're back on the slot you had before your first pot.
+                  It never moves your look. Bad
+                  pots (Slowness, Poison, Weakness, Harming) are never
+                  thrown; healing only if you're missing 2 hearts or more.
+  Buff Refresh    The moment your Speed, Strength or Fire Resistance runs
+                  out (or has under Refresh left), it throws the splash pot
+                  for it from your hotbar at your feet, Auto Pot's way. Pick
+                  which effects it keeps up.
+  Auto Debuff     While you aim at a player 3.5 to 6 blocks away, it throws a
+                  Slowness, Poison or Weakness splash pot at them (far enough
+                  not to splash you much). Each kind once per player per
+                  Recast.
+  Heal Chain      One key: eats a golden apple from your hotbar, then throws
+                  a healing pot (the way Auto Pot does), then you're back on
+                  the slot you started on. No apple: just the pot.
+  Auto Gapple     Eats a golden apple when your health gets low.
+  Auto Totem      Keeps a totem in your offhand.
+  Auto Armor      When an armor piece breaks (its slot goes empty), it opens
+                  your inventory, glides to the best spare for that slot
+                  (armor, toughness and Protection) and shift-clicks it on.
+                  - Swap worn: a piece under Worn durability comes off and
+                    the best spare goes on (only if you have one, and room).
+                  - Wait for clear: holds it while an enemy is within Clear
+                    range.
+                  - Speed: the wait before each click.
+
+MACE
   Spear Dash      Swaps to your spear, lunges, and swaps back, on one key.
   Reach Swap      Uses your spear's longer reach to hit players further away.
   Auto Stun       Axe through their shield, then a mace hit while it's down.
                   Reaches as far as the weapon in your hand (4.5 with a spear).
-  Mace Swap       Pulls out your mace for slams from 4.5+ blocks. Smaller
-                  drops and normal hits keep your weapon, which hits harder.
+                  Timing: 0 tick sends the axe and mace together. +0 tick
+                  breaks the shield way up as soon as they're in reach,
+                  then slams by itself the moment you reach them, with your
+                  whole fall behind it.
+  Mace Swap       Big drops (4.5+ blocks, a wind charge launch, an elytra
+                  dive with Elytra Mace): your Density mace for the slam.
+                  Breach on ground (on to start): jump crits and small drops
+                  get your Breach mace instead, swapped in on the hit, but
+                  only when the target wears Breach from armor or more (14 to
+                  start: full iron is 15, diamond and netherite 20). The hit
+                  keeps your sword's damage and speed and takes the mace's
+                  Breach, which ignores most of their armor but loses your
+                  sword's Sharpness: about 8.7 against 4.8 for a crit on full
+                  netherite, but 12 against 15 on a player with no armor,
+                  which is why bare targets keep your sword. Needs the quick
+                  swap to count (see Preswap below for servers where it
+                  doesn't). Off: normal hits keep your weapon.
+                  Preswap: for servers where the quick swap doesn't count
+                  (they only take the item you really held). While you fall
+                  onto a player or mob, or dive at one on an elytra, your
+                  mace comes out for real once they're within Preswap range,
+                  so it's already in your hand when you hit. Only when the
+                  drop will be worth a slam by the time you reach them.
+                  Swap back after: once you land (or the hit ends the fall)
+                  your old slot comes back, unless you picked another one.
+  Spear Mace      Spear, then mace. When your spear hits (the charge from
+                  holding right click, or a jab), your mace comes out right
+                  away and hits while they're in reach: a slam with the
+                  Density mace if you're still falling, else a Breach mace
+                  hit, and your slot comes back. After any hit a player or
+                  mob is protected for half a second, so two hits that close
+                  count as the bigger one, but a slam is big and nobody gets
+                  away first. Wait for protection: the mace waits out that
+                  half second instead (your ping counted, and only where
+                  you're pointing), so both hits count in full. Never into a
+                  raised shield; it gives up after 1.5 seconds.
+                  Combat Stats shows each one on its Spr+Mace line: the
+                  hearts the spear took, the hearts the mace took, and how
+                  long it waited.
   Slam Combo      Slam, then sword: the moment their immunity from your slam
                   ends, it pulls out your sword, hits, and goes back.
   Target Strafe   While you fall into a slam, holds W A S D toward the player
@@ -146,6 +414,15 @@ SPEAR & MACE
                   the air.
 
 CART (TNT minecarts)
+  Elytra Swap     Swaps between elytra and chestplate on one key.
+                  Replace worn-out: when the elytra you wear gets down to
+                  Replace at (10 to start), your freshest spare goes on by
+                  itself. Mid-flight it waits until 2 are left (at 1 it
+                  stops working) and keeps you gliding. A spare in your
+                  inventory works too; everything goes back where it was.
+                  No spare: one warning. Off on Hypixel and in menus.
+
+CART
   Crossbow Cart   Right-click a block with a rail: it puts the rail down,
                   puts a TNT minecart on it, lights the block your shot will
                   fly through (beside the rail or on its corner) with your
@@ -210,7 +487,10 @@ CART (TNT minecarts)
                     blast would surely pop you whatever your health (it
                     counts the armor you really wear: an elytra instead of
                     a chestplate about doubles the blast). Needs
-                    a block and room for it. Block + refuse: also no
+                    a block and room for it. When the guard is needed but
+                    can't go down (no block, no room, or the server refuses
+                    it), it bails on that cart: no shot and no second try,
+                    so it never blows you up without the guard. Block + refuse: also no
                     cart where the blast would still kill you or pop your
                     totem. Off: nothing. After each shot the log says how
                     much the blast really did to you.
@@ -237,6 +517,24 @@ CART (TNT minecarts)
                     leaves the empty one alone until both are empty (then
                     it loads them). Keeps your loaded crossbow ready instead
                     of stopping to reload mid-fight.
+                    Quick on/off: with your rails selected in the hotbar,
+                    hold right-click and scroll: up turns High Tier on,
+                    down turns it off. Your hotbar slot doesn't change.
+                    Sequence speed: hold right-click with a cart item in
+                    hand (TNT cart, crossbow, bow, flint and steel), or
+                    mid-cart, and scroll to change
+                    how fast the cart steps go (0.25x, 0.5x, 0.75x, 1x,
+                    1.25x, 1.5x, 2x, 3x; up is faster). While right-click is
+                    held, the scroll doesn't change your hotbar slot. Works
+                    for Low Tier too.
+                    Inventory crossbow (on by default): a crossbow in your
+                    inventory works as a second one. Right after a shot
+                    empties your hotbar crossbow, the loaded one from your
+                    inventory swaps in (opens your inventory, presses that
+                    hotbar slot's number key over it), so the next cart has
+                    a loaded crossbow. When it's quiet for a few seconds,
+                    the empty one swaps back in and Auto reload loads it, so
+                    both end up loaded.
                     A loaded crossbow in your offhand counts: it fires from
                     there with no swap.
                     Auto reload: when a crossbow in your hotbar is empty and
@@ -250,23 +548,7 @@ CART (TNT minecarts)
                     of, so it lands in that exact slot (any junk there goes
                     back into the inventory), then closes
                     the inventory.
-  Anti Cart       A TNT cart that isn't yours comes within Range: it puts
-                  blocks between you and it (End Stone first, it takes
-                  blasts well, then obsidian, then any full block). It picks
-                  the spots that hide the most of you from the blast (a cart
-                  coming in on the diagonal gets a block on the diagonal,
-                  right in its line, not two beside it with a crack
-                  between), takes the block out, turns your view smoothly
-                  onto where it goes, places it and switches back. Blocks: how many (1-4). Your own
-                  carts from Crossbow Cart and Bow Cart are left alone.
-                    Jump block: jump with a cart within Range and a block
-                    goes under your feet too, with a calm look down and
-                    back up.
-                    Alert: while a cart that isn't yours is within Alert
-                    range, red !!! hop at the right middle of your screen
-                    with a tan arrow under them pointing to it, and how
-                    many blocks away it is.
-  Bow Cart        Fire your bow and it works out where the arrow will come
+  Bow Cart       Fire your bow and it works out where the arrow will come
                   down, then puts a rail and a TNT minecart there before it
                   lands. Your camera turns there in one smooth flick, like
                   your own hand, and it doesn't snap back. You can only
@@ -291,18 +573,84 @@ CART (TNT minecarts)
                   wait get quicker to fit it. A crossbow in your offhand
                   counts too, but its arrow only blows a cart if it flies
                   through fire or lava on the way.
+  Anti Cart       A TNT cart that isn't yours comes within Range: it puts
+                  blocks between you and it (End Stone first, it takes
+                  blasts well, then obsidian, then any full block). It picks
+                  the spots that hide the most of you from the blast (a cart
+                  coming in on the diagonal gets a block on the diagonal,
+                  right in its line, not two beside it with a crack
+                  between), takes the block out, turns your view smoothly
+                  onto where it goes, places it and switches back. Blocks: how many (1-4). Your own
+                  carts from Crossbow Cart and Bow Cart are left alone.
+                    Jump block: jump with a cart within Range and a block
+                    goes under your feet too, with a calm look down and
+                    back up.
+                    Alert: while a cart that isn't yours is within Alert
+                    range, red !!! hop at the right middle of your screen
+                    with a tan arrow under them pointing to it, and how
+                    many blocks away it is.
+                    Only seen carts (on by default): it only blocks a cart
+                    that has been on your screen, with nothing in the way,
+                    for at least Reaction (180 ms). No reacting to carts
+                    behind you you couldn't have seen.
+                    Spider sense (on by default): thin red tendrils tingle
+                    in from the edge of your screen on the side a cart is,
+                    longer and busier the closer it gets. They show every
+                    cart within Alert range, seen or not.
 
-UHC
-  Web Escape      Gets you out of cobwebs and fire with water.
-  Auto Web        Webs the player you're looking at, on one key.
+CLUTCH
+  Quick Throw     Throws a pearl or wind charge on one key.
+  Pearl Catch     Throws your pearl and sends a wind charge to meet it in the
+                  air, so you teleport up. Works on a key or by right-clicking
+                  a pearl.
   Wind Clutch     Throws a wind charge under you right before a fall that
                   would leave you near death, so you take no fall damage.
+  Flight          Fly like in creative: WASD to move, jump to rise, sneak to
+                  sink, sprint for double speed; let go and you hover. Speed
+                  sets how fast (15 blocks a second to start). Falls don't
+                  count while you fly, or on the way down after you turn it
+                  off. Left alone while you glide, ride something, or are in
+                  creative. Never saved as on, so you don't log in mid-air.
+                  Off on Hypixel. Servers that don't allow flying kick you
+                  after a few seconds of hovering away from blocks, so it's
+                  for singleplayer, your own worlds and servers that allow
+                  flying.
+  No Fall         No fall damage. Once you've fallen 2 blocks, your game
+                  tells the server you're on the ground the whole way down,
+                  so its fall count keeps going back to 0, however high you
+                  fall from. Left alone while you glide on an elytra. Keep
+                  mace slams (on to start) lets the fall count while you
+                  hold a mace, or while Mace Swap is on with a mace in your
+                  hotbar and someone below you, since a slam needs the real
+                  fall; a missed slam then still hurts. Doesn't stop the
+                  void or an ender pearl's own damage. Off on Hypixel. A
+                  server that counts falls itself can still hurt you.
   MLG Water       Places water under you before a hard landing.
-  W-Tap           Resets your sprint after every hit (more knockback).
-  Jump Reset      Jumps right as knockback hits you (less knockback).
-  Auto Gapple     Eats a golden apple when your health gets low.
+  Web Escape      Gets you out of cobwebs and fire with water.
+  Auto Web        Webs the player you're looking at, on one key.
 
 UTILITY
+  Calibration     A few seconds after you join a server it checks your ping
+                  (how high, how much it jumps) and shows the result in a
+                  popup like an advancement. If your ping is over Max ping
+                  or jumps around a lot, Cart and Mace are hidden from the
+                  menu on that server, since their timing won't land. Show
+                  all brings them back; Run again checks again.
+  Only when I'm still
+                  Not a module any more: a setting in Pot Refill, Auto Armor,
+                  Crossbow Cart (under Replenish and Inventory crossbow), off
+                  by default. Turned on, that module only opens your inventory
+                  once you haven't walked, jumped, turned, clicked or been hit
+                  for 1.5 s.
+  Keyboard Mode   Movement keys that modules press (Auto Jump, Jump Reset,
+                  W-Tap, Auto Sprint, Auto Walk, Target Strafe, the cart
+                  jump) go in as real key presses through the game's
+                  keyboard, so keystroke displays and other mods see them.
+  Fast Use        Hold right click and it right-clicks for you, fast: blocks,
+                  wind charges, snowballs, XP bottles and the like go out as
+                  fast as the clicks instead of every 4 ticks. Real clicks,
+                  each gap a little different (CPS, 14-22 by default). Not
+                  for food, potions, bows, shields and other held items.
   Auto Tool       Picks the fastest tool while you mine.
   Auto Sprint     Sprints whenever you walk forward.
   Auto Walk       Walks forward for you.
@@ -318,6 +666,78 @@ UTILITY
                   hearts and crosshair stay as they are. Film bars adds
                   thin black bars at the top and bottom. It costs about as
                   much as the game's own creeper view, so FPS barely moves.
+  Block Search    Puts a colored box on every block you pick, anywhere in
+                  the chunks your game has loaded, and you see it through
+                  walls. Click "Blocks:" to type them, with commas between
+                  (diamond_ore, ancient debris, spawner). A name also finds
+                  its deepslate version. A part of a name finds every block
+                  with it ("diamond" finds the ores and the block). "Add the
+                  block I'm looking at" adds what's under your crosshair.
+                  Color: Bright red (the default), Ore colors (each ore in
+                  its own color), Orange, Yellow, Green, Cyan, Blue, Purple,
+                  Pink, White or Rainbow. Fill is how solid the inside of a
+                  box is (0% for edges only). Edge thickness sets how thick
+                  the edges are (0 for no edges). Pulse makes the fill
+                  breathe so the boxes catch your eye. Green when covered in
+                  wool: a found block with wool on top and on all four sides
+                  shows green instead (what's under it doesn't matter), so a
+                  sculk shrieker you've already wooled over turns green and
+                  the open ones stay red. The nearest 400 are shown, and a
+                  mined block's box goes away within a second.
+                  On servers this counts as X-ray, and you can get banned for
+                  it (Hypixel included).
+  Macros          Your own macros, each on a key, from the file
+                  config/uranium-macros.txt (the menu opens it; it starts with
+                  three examples). [name] key=G starts a macro and each line
+                  under it is one step, done in order:
+                  - forward 2s, back 1s, left 500ms, right 10t, jump, sneak 1s,
+                    sprint 3s; join them: forward+left 1s
+                  - look 90 0 (face that way), turn 45 (turn right; -45 left)
+                  - wait 1s
+                  - say hello, or say /home for a command. Starscript works
+                    here: say I'm at {round(player.x)} {round(player.z)}
+                  repeat=3 on the [name] line runs it 3 times, repeat=0 until
+                  you stop it. Press the key again to stop; opening chat or a
+                  menu stops it too. Save the file and it reloads by itself.
+                  Movement and look steps don't run on Hypixel (that gets you
+                  banned); chat and command steps still do.
+  World Atlas     A 2b2t-style map of each world, kept per server and
+                  dimension, from what your own game saw. Explored: every
+                  chunk you've had loaded. Travel: how long you spent in each
+                  chunk, from deep purple to yellow. Players: red spots where
+                  other players came into view, bigger the more often (Record
+                  players seen turns that part off). Open the atlas to see it:
+                  drag to move, scroll to zoom, point at a chunk for its
+                  numbers. The side shows explored area, time recorded, your
+                  hottest chunk, who you've seen most, and recent sightings
+                  with their coordinates. The lines through 0,0 are the axis
+                  highways and the dotted ones the diagonals. Saved in
+                  config/uranium-atlas/.
+  Entity Search   Puts a box around every mob you pick, seen through walls,
+                  with its name and how far away it is. Click "Mobs:" to type
+                  them, with commas between (warden, creeper, enderman). A part
+                  of a name finds every mob with it in the name. It starts on
+                  warden. Color, Fill, Edge thickness and Pulse work like
+                  Block Search's. Name and distance turns the tags on or off.
+                  It only shows mobs the server has sent you, which is about
+                  your render distance.
+  No Debuffs      Takes Blindness, Nausea and Darkness off your screen. Each
+                  one has its own switch. The server still has them on you;
+                  your game just stops showing them. Steady FOV stops speed,
+                  slowness and sprinting from zooming your view in and out
+                  (it sets the game's FOV Effects slider to 0 while it's on
+                  and puts yours back after). Effects that change how you
+                  move, like Slowness, Levitation and Mining Fatigue, stay:
+                  the server works those out too, so removing them here
+                  would only make you rubber-band.
+  Free Cam        Your view leaves your body and flies around, through
+                  walls too, while your body stands still where it was.
+                  WASD moves, Space goes up, Shift goes down, and Sprint
+                  goes three times faster. Set a Key to switch it on and off
+                  without opening the menu. Speed is in blocks per second.
+                  The server doesn't see your head turn while it's on.
+                  Attacking and using items do nothing until you turn it
+                  off. It always starts off when you inject.
   Auto Respawn    Skips the death screen.
   Hit Sound       A ding when your hit lands.
   Middle Click Friend
@@ -336,14 +756,251 @@ UTILITY
                   them without a fight. Play with it on to check Cart,
                   Replenish and the rest.
 
+HUNT (for anarchy servers like 2b2t)
+  Base Finder     Reads every chunk that loads for signs of players and
+                  rates it 0-100. Strong signs, which the world never makes
+                  by itself: shulker boxes, ender chests, hoppers, beacons,
+                  signs, lit portals, a straight tunnel through a whole
+                  chunk. Weak signs: chests, barrels, beds, farmland,
+                  torches and lanterns, which villages and structures have
+                  too, so they don't count next to spawners, bells, ancient
+                  cities, monuments, end cities, bastions or strongholds.
+                  Lots of containers together (Stash size, 8 to start)
+                  gives a stash alert in chat, once per area. Good finds get
+                  a label in the world, through walls, and go in the hunt
+                  log (click it to open the file) and on the atlas.
+                  Highways are skipped for tunnels. With World Atlas on,
+                  chunks you've spent minutes in count as yours and are
+                  left out. Files: config/uranium-hunt/.
+  Chunk Trails    Thin plates under you show which land someone loaded
+                  before you (green; bright green when 5+ line up, a trail)
+                  and which comes from older game versions (gold). How it
+                  knows: land the server just made gets its water and lava
+                  flowing right after it arrives, while land someone loaded
+                  before arrives with the flowing already done. Old
+                  versions never made copper, tuff, dripstone and the like
+                  (in the Nether basalt, blackstone, debris...), so land
+                  without any of them is old; only blocks touching air
+                  count, because anti-xray fakes buried ores. Some servers
+                  don't send the flow updates; the menu says so when it saw
+                  no proof. Follow trail turns you along the trail ahead,
+                  gently; turn away yourself, sneak or open a menu and it
+                  lets go. The End isn't judged. Off on Hypixel. Files:
+                  config/uranium-trails/, also on the atlas.
+  Highway Helper  For the axis and diagonal highways. Lock to lane: walk or
+                  fly along one and it keeps you in the lane you're in with
+                  small turns; turning 25+ degrees away, strafing, sneaking
+                  or a menu lets go, and a lag back pauses it a second (off
+                  on Hypixel). Gap ahead: holes 2+ deep and lava on or next
+                  to the road, up to 64 blocks ahead while you walk, boxed
+                  in red with a ping; steps up and down are fine, land that
+                  isn't loaded is never called a gap. Side tunnels: in a
+                  tunnel highway, openings that go back into the wall get
+                  a chat line. Nether roof holes: the top bedrock layer is
+                  always solid, so holes in it were dug; boxed in orange.
+  Base Guard      Set base here (stand in your base), pick a radius, and a
+                  player who isn't your friend walking in gives an alarm:
+                  a ping and a chat line, once a minute per player. Log out
+                  on stranger logs you out when a stranger comes within its
+                  range of you, menus open or not, and the disconnect
+                  screen says who. 5 seconds of grace after joining. It
+                  only knows players the server shows you.
+  Auto Reconnect  Kicked or dropped, it joins the same server again after
+                  5, 10, 20, 40 seconds... up to 5 minutes, and stops after
+                  10 tries. The countdown is on the disconnect screen; Back
+                  cancels. It never retries a ban, whitelist, outdated
+                  client or "already logged in", and never after Base Guard
+                  logged you out.
+  Archive         Remembers every sign that loads (both sides), every
+                  written book you see (inventory, containers, item frames,
+                  lecterns you open) and what's in every container you open,
+                  with the shulker boxes and bundles inside, plus your own
+                  inventory and ender chest. Search finds anything with all
+                  your words: "totem" shows every chest it's in and when you
+                  last looked. Files: config/uranium-archive/.
+  On the atlas: Finds (purple dots, stashes pink and pulsing), Trails (green
+  and gold) and Hunt grid (256-block squares filled by how much of each
+  you've loaded, for searching an area square by square).
+
+SKYBLOCK
+  These only show you things: none of them clicks, moves, buys or plays
+  for you. They read chat, the sidebar, the tab list, the line above your
+  hotbar and menus you open, and draw on a panel on the left of your screen
+  (only while you're on SkyBlock). When Hypixel changes a message, the
+  helper that reads it goes quiet until Uranium is updated.
+
+  SkyBlock Mode   One switch for every SkyBlock helper below (not Chat
+                  Cleaner, which hides chat). They share one panel on the left
+                  of your screen; each one can be turned off in its settings.
+                  To move the panel, open chat and drag its title; click the
+                  title to fold it down to one line. Panel size and Panel
+                  width make it smaller; longer lines are cut off.
+                  Prices come from public sites (Hypixel's bazaar and item
+                  list, tricked.dev for lowest BINs, Coflnet for history);
+                  only item names are sent. In menus it adds:
+                  - Price box: hover an item for bazaar buy/sell, flip margin,
+                    lowest BIN, NPC price, and the best place to sell it after
+                    fees ("sell anywhere" when it doesn't matter).
+                  - Price chart: shift + right-click an item. Candles on a
+                    grid for a day or a week, the average line, the bazaar
+                    sell line, and whether it's rising, falling, near its low
+                    (cheap to buy) or near its high (good to sell). It reads
+                    past prices; it can't promise what comes next.
+                  - Chest profit: dungeon and Kuudra reward chests show what's
+                    inside is worth, the cost to open, and your gain or loss.
+                  - Container worth (backpacks, ender chest, minions, sacks),
+                    auction deal badges (green = lowest price, red = way over),
+                    bazaar margins on each product, NPC shop flips (items an
+                    NPC sells for less than you can resell them), bazaar order
+                    check (outbid / undercut on your orders) and book labels
+                    (the enchant and level on each enchanted book), item
+                    labels (pet level, dungeon stars, minion tier), coins
+                    per bit/copper/mote in those shops, trade window value
+                    (what you give, what you get, a warning when you get
+                    under half back), and an auction price helper (list just
+                    under the lowest BIN, what you'd get after fees; your own
+                    auctions show "undercut" when someone is cheaper).
+                  The price box also shows potato books, recombobulated, the
+                  item id, how much more a sell offer pays, and a warning for
+                  items that barely trade.
+                  New on the panel: Inventory Worth, Loot Tracker (what you
+                  picked up this session and per hour), Drop Value (what each
+                  rare drop is worth, under the drop line) and Waypoints
+                  (coordinates from chat, or Mark where I stand in its
+                  settings; an arrow around your crosshair points to the
+                  newest one with its distance, and walking onto it clears
+                  it), Drill Fuel, Full Inventory, Price Alerts (your lines in
+                  config/uranium-price-alerts.txt, like "Enchanted Diamond
+                  below 1200"), Price Moves (a banner when a bazaar item you
+                  carry moves 15%), Lobby (which one, how long) and Idle
+                  Warning (after 4 minutes without moving). All 330 ideas are
+                  in SKYBLOCK-IDEAS.txt; [built] marks the ones that are in.
+
+  Chat Helper     Type ?question in chat and a player who's been around since
+                  SkyBlock came out answers, on your screen only. Nothing after
+                  ? is sent. ?where is the forge, ?how do i get a hyperion,
+                  ?what was the old meta. Typos and nicknames work (aote, gdrag,
+                  hype). Also: ?this (the item in your hand), ?where / ?how
+                  (about the last answer), ?1 ?2 (pick a "did you mean"),
+                  ?here (where you are), ?that (the last server message),
+                  ?when (Jacob, Dark Auction, Zoo, Spooky, Jerry, New Year),
+                  ?calc 1.5m*3, ?fee 25m (auction and bazaar fees), ?missed
+                  (who said your name), ?teach my farm = plot 3 and
+                  ?forget my farm. Type ?? to send a real question mark.
+                  More: "x vs y" compares two things; ?need x (what to do
+                  first); ?odds 1/400 mf 200 runs 300 (is your luck normal);
+                  ?next (skills closest to a level); ?pace (time to your
+                  next level); ?coins (your money per hour and best spot);
+                  ?gear (set check); ?pet (right pet for here); ?lever (which
+                  stat to raise); ?why (what changed your stats); ?wrong
+                  (it learns and shows the next answer); ?audit (checks the
+                  knowledge). It understands shorthand (bz, ah, mp, cata),
+                  words stuck together or split, and follow-ups like "and
+                  the helmet?". Picking ?2 or saying ?wrong teaches it for
+                  next time (config/uranium-skyblock-learned.properties).
+                  Questions about macros, duping or selling accounts get a
+                  polite no.
+                  Commands in answers can be clicked: they go into your chat
+                  box for you to send. It knows SkyBlock up to mid 2026, so
+                  newer changes can make an answer wrong. Your own entries go
+                  in config/uranium-skyblock.txt.
+  Crop Breaker    Only in your own world or a server on your own PC or home
+                  network. Look at a fully grown crop (wheat, carrots,
+                  potatoes, beetroot, nether wart) and it breaks it.
+  Route Recorder  Only in your own world or a server on your own PC or home
+                  network. Record what you do on a farm or in a mine into
+                  route 1-4 (Record, then Record again to save), then Play
+                  from here. Your view is smoothed and glides every frame.
+                  Each lap it picks the next route: Farming moves to the next
+                  field when less of the farmland is grown than Switch below,
+                  and waits for regrowth if there's no other field; Mining
+                  moves on when no ore is in sight. Storage route: route 4
+                  when your inventory is full (record it walking to your
+                  chest). Standing anywhere on a route picks it up from there.
+                  It stops (and says why) when you touch a movement key or
+                  the mouse, open a menu, take damage, get low on health or
+                  hungry, a player or hostile mob comes near, you get
+                  slowness/blindness/poison and the like, your tool is about
+                  to break, there's lava, fire or a cactus ahead, you drift
+                  off the route, three laps get nothing, or you leave the
+                  world it was recorded in.
+
+  Buff Timers         Your active effects with time left (red under a minute).
+  Booster Cookie      Cookie time left; warns under an hour.
+  Buff Missing Warning  A banner when an effect you kept up runs out.
+  Slayer Quest        Boss, tier and progress in one box.
+  Slayer Session      Bosses killed, average kill time, bosses per hour.
+  Dry Streak          Bosses since your last rare drop.
+  Rare Drop Banner    A banner and ding for rare drops, last three listed.
+  Dungeon Score       Cleared, secrets, crypts (and how many more), deaths.
+  Dungeon Party       Each member's class and level.
+  Dungeon Run Log     Saves every run's score and time; your best per floor
+                      (config/uranium-dungeon-runs.txt).
+  Skill XP Rate       XP per hour for the skill you're levelling, paused idle.
+  Commissions         Your commissions; a banner when one is done.
+  Mining Events       The running mining event; a banner when one starts.
+  Powders             Mithril, gemstone, glacite powder and gain per hour.
+  Garden Visitors     Visitors waiting, next visitor; a ding when full.
+  Pests               Pest count and the plot they spawned in.
+  Currency Line       Purse, bits, motes, copper, stars and gems in one line.
+  Coins Per Hour      Coin gain per hour and each purse change.
+  Purse Statement     Coins in and out by cause (bazaar, auction, NPC...).
+  Spend Warning       A banner once you spend more than your daily cap.
+  Coin Goal           When your purse reaches your goal at today's pace.
+  Stats               Your tab list stats on the panel.
+  Pet Display         Your pet, level and progress.
+  Ability Cooldowns   Every ability cooldown running; a ding when ready.
+  Forge Timers        Open the Forge once: each slot's time left; a banner
+                      when done.
+  Auction Timers      Open Manage Auctions once: when each auction ends.
+  Timeline            Forge, auctions, cookie and reminders, soonest first.
+  Bazaar & Auction Alerts  A banner when an order fills, an auction sells or
+                      you're outbid.
+  Trade Log           Each finished trade written to config/uranium-trades.txt.
+  Death Log           Deaths this session, the last cause and where.
+  Fishing Log         Reels per hour, good catches and trophy fish.
+  Kuudra Run Timer    Time in the current and last Kuudra run.
+  Rift Time           Rift time left; warns under a minute.
+  Server Warnings     A banner when your server restarts or closes.
+  Stash Reminder      Items waiting in your stash.
+  Area Time           Where you spent your time this session.
+  Reminders           5, 15, 30 or 60 minute reminders.
+  Login Summary       On joining: which timers finished while you were away.
+  Custom Chat Alerts  Each line of config/uranium-alerts.txt: chat containing
+                      it makes a banner.
+  Chat Cleaner        Hides repeated lines, join/leave and sack spam and
+                      separator lines (only on your screen).
+  Suspicious Click Warning  Warns when a clickable chat line runs a risky
+                      command (like /coopadd) or opens an odd link.
+  Scam Phrase Warning Points out lines with usual scam wording, and the trick.
+  Mentions            A ding when someone says your name; ?missed lists them.
+
 HUD
+  Custom HUD      Your own HUD, written in Starscript, in
+                  config/uranium-hud.txt (the menu opens it; it starts with a
+                  coordinates box and an fps/ping/time box). [name] at=top-right
+                  x=4 y=4 starts a box, and the lines under it are drawn one
+                  per line. at= is top-left, top, top-right, left, center,
+                  right, bottom-left, bottom or bottom-right; also scale=1.5,
+                  shadow=false, background=true. Inside { } you can use:
+                  variables (player.x, player.health, player.speed,
+                  player.nether_x, world.biome, world.time, server.ping, fps,
+                  time and more), math (+ - * / %), comparisons, and/or/not,
+                  a ? b : c, and round(x, 1) floor ceil abs sqrt min max
+                  upper lower len pad. &a and the like are colors. "List
+                  variables" writes every variable with what it is right now
+                  to config/uranium-hud-variables.txt. Save the file and the
+                  HUD changes within a second; a mistake shows in red where
+                  it happened instead of breaking anything.
   Speedometer     A speed ring above your hotbar.
   Radar           Shows nearby players around your crosshair.
-  Fall Damage     Shows the fall damage you'll take before you land.
-  Combat Stats    Your ping, fall, shield timing and shield break results.
   Slam Meter      While you fall with a mace, shows under your crosshair how
                   hard the slam will hit them after their armor, and KILL or
                   POP when it's enough.
+  Combat Alerts   Shows when a nearby player is open: EATING (with the time
+                  left), POPPED a totem, or SHIELD DOWN after your Auto Stun
+                  (with the seconds until they can block). Optional ping
+                  sound.
   Minimal HUD     A quiet HUD for late sessions. Out of a fight it fades
                   almost to nothing; it comes back the moment you hit, get
                   hit or draw a bow. Steel, cream and amber instead of bright
@@ -371,23 +1028,39 @@ HUD
                   Old 1.8.9 style: every hit on a player throws a shower of
                   red -1s off them, one per point of damage, for about 2
                   seconds. Combos make a lot of them.
-  Combat Alerts   Shows when a nearby player is open: EATING (with the time
-                  left), POPPED a totem, or SHIELD DOWN after your Auto Stun
-                  (with the seconds until they can block). Optional ping
-                  sound.
   Hit Wheels      A wheel floating above players' heads that turns one notch
                   every time they get hit. Choose who gets one and whether it
                   replaces their helmet. Only you can see it.
+  Health Tags     A health bar over other players' heads. Green when you
+                  have more health than them, red when they have more,
+                  grey when it's close; gold is their absorption. Choose
+                  everyone or only who you're fighting. Only you can see it.
   Vanilla HUD     Shows only the game's own HUD: hides Uranium and every
                   other mod.
   Hide Other Clients
                   Hides the module lists other clients draw on screen.
-
+  Fall Damage     Shows the fall damage you'll take before you land.
+  Combat Stats    Your ping, fall, shield timing and shield break results.
+                  With Spear Mace on, the last spear-then-mace too.
+  Combo Counter   Old 1.8 style: your hits in a row show under the crosshair
+                  ("4 COMBO", gold from 5). Getting hit or 2.5 seconds without
+                  a hit ends it. Your best combo shows under it (Reset best
+                  combo in its settings).
+  Pot Counter     Healing splash pots (in your hotbar / in all), golden
+                  apples and pearls left, right of the hotbar. Red when you're down
+                  to your last few.
+  Target HUD      The player you last hit, next to the crosshair: health and
+                  absorption bar, their armor, distance, hearts, and WINNING,
+                  LOSING or EVEN against your own health.
 
 GOOD TO KNOW
+- Only one module works in your inventory at a time. Cart Replenish, Pot
+  Refill, Auto Buff, Auto Armor and Inventory crossbow each wait while
+  another one has your inventory open, while a cart is going down or a
+  crossbow is being loaded or switched, and for a moment after.
 - No Fabric API? Everything still works except the HUD tab.
 - On 26.2 and 26.3: install Fabric Loader and Fabric API for that version.
-  Reach Swap and Hit Wheels only work on 26.1.2 (they switch themselves off).
+  Reach Swap, Hit Wheels and Health Tags only work on 26.1.2 (they switch themselves off).
 - Something didn't work? Every mace hit, dash, shield break and pearl catch
   writes a line in .minecraft\logs\uranium.log explaining what
   happened.

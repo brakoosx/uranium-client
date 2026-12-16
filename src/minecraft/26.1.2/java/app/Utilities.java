@@ -80,10 +80,10 @@ final class Utilities {
         if (want && WTap.isTapping()) {
             walking = true; // W-Tap has forward up for its tap; it puts it back after
         } else if (want) {
-            minecraft.options.keyUp.setDown(true);
+            Mc.key(minecraft, minecraft.options.keyUp, true);
             walking = true;
         } else if (walking) {
-            minecraft.options.keyUp.setDown(WTap.physicallyDown(minecraft, minecraft.options.keyUp));
+            Mc.key(minecraft, minecraft.options.keyUp, WTap.physicallyDown(minecraft, minecraft.options.keyUp));
             walking = false;
         }
     }
@@ -134,10 +134,10 @@ final class Utilities {
                 && WTap.physicallyDown(minecraft, options.keyUp) && !player.isShiftKeyDown() && !player.isUsingItem()
                 && player.getFoodData().getFoodLevel() > 6;
         if (want) {
-            options.keySprint.setDown(true);
+            Mc.key(minecraft, options.keySprint, true);
             sprinting = true;
         } else if (sprinting) {
-            options.keySprint.setDown(WTap.physicallyDown(minecraft, options.keySprint));
+            Mc.key(minecraft, options.keySprint, WTap.physicallyDown(minecraft, options.keySprint));
             sprinting = false;
         }
     }
@@ -391,7 +391,7 @@ final class Utilities {
     /** Turns everything off when this injection is unloaded, giving back your own options. */
     static void reset(Minecraft minecraft) {
         if (walking) {
-            minecraft.options.keyUp.setDown(WTap.physicallyDown(minecraft, minecraft.options.keyUp));
+            Mc.key(minecraft, minecraft.options.keyUp, WTap.physicallyDown(minecraft, minecraft.options.keyUp));
             walking = false;
         }
         autoWalk = false;
@@ -400,7 +400,7 @@ final class Utilities {
         middleClickFriend = false;
         hitTarget = null;
         if (sprinting) {
-            minecraft.options.keySprint.setDown(WTap.physicallyDown(minecraft, minecraft.options.keySprint));
+            Mc.key(minecraft, minecraft.options.keySprint, WTap.physicallyDown(minecraft, minecraft.options.keySprint));
             sprinting = false;
         }
         if (savedGamma != null) {

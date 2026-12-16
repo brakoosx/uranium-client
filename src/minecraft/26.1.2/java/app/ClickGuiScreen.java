@@ -2,12 +2,12 @@ package app;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.BooleanSupplier;
 import java.util.function.IntConsumer;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -17,81 +17,78 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 /**
- * Uranium's menu, in three panes like a macOS settings window: window buttons, a search field
- * and the categories in a sidebar; the selected category's modules in the middle, each with
- * a switch in its category's color; and the selected module's settings on the right. Click
- * a module to show its settings, or its switch to turn it on or off; the server at the
- * bottom of the sidebar turns combat on or off there (right-click: its own settings). Each
- * pane scrolls on its own. Settings are switches, choices (click to step through),
- * keys (click, then press a key or mouse button; Esc cancels), buttons and sliders (drag;
- * a delay range has a min and a max knob; right-click puts the default back). Typing shows the
- * modules that match from every category. Drag the window by its top edge. Every change is
- * saved straight away (see Settings).
+ * Uranium's menu, laid out like Meteor's and kept quiet like a ghost client: one small dark
+ * window per category, side by side, each a plain list of its modules. Flat, no glow, one
+ * purple accent.
+ *
+ * - Left-click a module: on or off. On ones have a purple bar on the left and white text.
+ * - Middle-click a module (or "Key" in its settings): press any key or mouse button, side
+ *   buttons too, and that key turns it on or off from then on. Backspace removes it.
+ * - Right-click a module: its settings, in a window of their own (drag it by its title, x
+ *   or Esc closes it). Point at a module for a moment to read what it does.
+ * - Drag a category by its title to move it; click its title to fold it. The layout is saved.
+ * - Type anywhere to search every module; Backspace edits, Esc clears.
+ * - Bottom left: the server (click: combat on or off there; right-click: its own settings).
+ *   Bottom right: Edit HUD and Unload.
+ *
+ * Settings rows: checkboxes, choices (click for a list), keys (click, then press a key or a
+ * mouse button; Esc cancels), buttons, and sliders (drag; a range has two knobs; right-click
+ * puts the default back). Every change is saved straight away (see Settings).
  */
 public final class ClickGuiScreen extends Screen {
-    private static final int WIDTH = 520;
-    private static final int HEIGHT = 300;
-    // The module list's width; the settings pane takes the rest.
-    private static final int LIST = 196;
-    private static final int RADIUS = 10;
-    private static final int TOP_BAR = 30;
-    private static final int SIDEBAR = 122;
-    private static final int FOOTER = 24;
-    private static final int MODULE_ROW = 32;
-    private static final int SETTING_ROW = 22;
-    private static final int MARGIN = 12;
-    private static final int CATEGORY_ROW = 22;
-    // Corner sizes: cards, controls (search, sidebar rows, buttons) and small chips.
-    private static final int R_CARD = 8;
-    private static final int R_CONTROL = 6;
-    private static final int R_SMALL = 4;
-    // A slider's track starts this far into its row and stops this far before the value.
-    private static final int SLIDER_LEFT = 84;
-    private static final int SLIDER_VALUE = 52;
-    private static final int LABEL_INSET = 10;
-    // macOS dark appearance.
-    private static final int WINDOW = 0xF20B110C;
-    private static final int SIDEBAR_COLOR = 0xF2101A12;
-    private static final int SIDEBAR_SOLID = 0xFF101A12;
-    private static final int WINDOW_EDGE = 0x5539FF14;
-    private static final int CARD_EDGE = 0x14FFFFFF;
-    private static final int FIELD = 0xFF131E16;
-    private static final int FIELD_ACTIVE = 0xFF1B2A1E;
-    private static final int GROUP = 0xFF16221A;
-    private static final int GROUP_INSET = 0xFF111B14;
-    private static final int SEPARATOR = 0x2239FF14;
-    private static final int HOVER = 0x1439FF14;
-    private static final int TEXT = 0xFFEAFFE4;
-    private static final int TEXT_SOFT = 0xFFC2E3BA;
-    private static final int SECONDARY = 0xFF86A882;
-    private static final int TERTIARY = 0xFF5A7356;
-    private static final int ACCENT = 0xFF39FF14;
-    private static final int GREEN = 0xFF7CFC00;
-    private static final int SWITCH_OFF = 0xFF243326;
-    private static final int PILL = 0xFF1E2D21;
-    private static final int PILL_HOVER = 0xFF2A3F2D;
-    private static final int RED = 0xFFFF453A;
-    private static final int[] LIGHTS = {0xFFFF5F57, 0xFFFEBC2E, 0xFF28C840};
+    private static final int COLUMN = 112;
+    private static final int HEADER = 15;
+    private static final int ROW = 13;
+    private static final int GAP = 6;
+    private static final int SETTINGS_W = 236;
+    private static final int TITLE = 16;
+    private static final int SETTING_ROW = 15;
+    private static final int SEARCH_W = 170;
+    // The slider's track starts this far into its row and stops this far before its end.
+    private static final int SLIDER_LEFT = 104;
+    private static final int SLIDER_VALUE = 46;
+    private static final int PAD = 6;
+
+    // Near-black panels, a hairline edge, grey text and one Meteor-purple accent.
+    private static final int PANEL = 0xE60C0C0E;
+    private static final int PANEL_SOLID = 0xF50E0E11;
+    private static final int HEADER_BG = 0xF5141418;
+    private static final int EDGE = 0x1CFFFFFF;
+    private static final int HOVER = 0x12FFFFFF;
+    private static final int TEXT = 0xFFEDEDF0;
+    private static final int TEXT_OFF = 0xFF8E8E98;
+    private static final int TEXT_DIM = 0xFF5A5A64;
+    private static final int ACCENT = 0xFF913DE2;
+    private static final int TRACK = 0xFF26262C;
+    private static final int GREEN = 0xFF4ADE80;
+    private static final int RED = 0xFFF8716C;
     private static final String VERSION = ClickGuiScreen.class.getPackageName().replace("app.", "");
-    // Kept while the game runs, and the position and category in the settings file.
+    private static final String SETTINGS_WINDOW = "#settings";
+    private static final String SEARCH_WINDOW = "#search";
+
+    // The old single-window spot and tab, still saved so old settings files load the same.
     private static int windowX = -1;
     private static int windowY = -1;
     private static int category;
-    // The module whose settings show on the right.
-    private static String selected;
-    private static final Map<String, Float> SWITCHES = new HashMap<>();
-    // Hover and fade amounts (0 to 1) by name, eased a little each frame.
+    // Each category window: x, y, folded (1) or not (0). Kept while the game runs and saved.
+    private static final Map<String, int[]> WINDOWS = new LinkedHashMap<>();
+    // Drawing order: the last one is on top.
+    private static final List<String> ORDER = new ArrayList<>();
+    // The module whose settings window is open, and where that window is.
+    private static String open;
+    private static int openX;
+    private static int openY;
+
     private final Map<String, Float> fades = new HashMap<>();
-    // This frame's length in seconds, for the eases.
     private float dt;
-    // Where the sidebar's selection highlight is, sliding toward the chosen category.
-    private float selectionOffset = -1;
-    // When each pane was last scrolled, so its scrollbar shows for a moment.
-    private long listScrolledNs;
-    private long settingsScrolledNs;
     private final List<Hit> hits = new ArrayList<>();
     private final List<SliderHit> sliders = new ArrayList<>();
-    // The slider knob being dragged, if any.
+    // Module rows this frame, for middle-click (set its key).
+    private final List<RowHit> rowHits = new ArrayList<>();
+    private final Map<String, Integer> scrolls = new HashMap<>();
+    private final Map<String, Integer> maxScrolls = new HashMap<>();
+    // Where each window is on screen this frame, for scrolling: name -> x1, y1, x2, y2.
+    private final Map<String, int[]> boxes = new LinkedHashMap<>();
     private Num draggingNum;
     private boolean draggingHigh;
     private int dragTrackX1;
@@ -104,12 +101,17 @@ public final class ClickGuiScreen extends Screen {
             new Binder(AutoWeb::isAwaitingBinding, AutoWeb::bindKeyboard, AutoWeb::bindMouse, AutoWeb::cancelBinding),
             new Binder(QuickThrow::isAwaitingBinding, QuickThrow::bindKeyboard, QuickThrow::bindMouse,
                     QuickThrow::cancelBinding),
+            new Binder(PotRefill::isAwaitingBinding, PotRefill::bindKeyboard, PotRefill::bindMouse,
+                    PotRefill::cancelBinding),
+            new Binder(PvpKeys::isAwaitingHeal, PvpKeys::bindHealKeyboard, PvpKeys::bindHealMouse, PvpKeys::cancelHeal),
+            new Binder(PvpKeys::isAwaitingRod, PvpKeys::bindRodKeyboard, PvpKeys::bindRodMouse, PvpKeys::cancelRod),
             new Binder(AimAssist::isAwaitingBinding, AimAssist::bindKeyboard, AimAssist::bindMouse,
                     AimAssist::cancelBinding),
             new Binder(PearlCatch::isAwaitingBinding, PearlCatch::bindKeyboard, PearlCatch::bindMouse,
                     PearlCatch::cancelBinding),
             new Binder(ElytraSwap::isAwaitingBinding, ElytraSwap::bindKeyboard, ElytraSwap::bindMouse,
                     ElytraSwap::cancelBinding),
+            new Binder(FreeCam::isAwaitingBinding, FreeCam::bindKeyboard, FreeCam::bindMouse, FreeCam::cancelBinding),
             new Binder(Utilities::isAwaitingZoomBinding, Utilities::bindZoomKeyboard, Utilities::bindZoomMouse,
                     Utilities::cancelZoomBinding),
             // Esc clears a HUD toggle key instead of cancelling (see UraniumHud).
@@ -118,38 +120,42 @@ public final class ClickGuiScreen extends Screen {
     private String query = "";
     // A key that just completed a binding also arrives as a typed character; it is not a search.
     private boolean swallowNextChar;
-    private boolean searchFocused;
-    private int scroll;
-    private int maxScroll;
-    private int settingsScroll;
-    private int maxSettingsScroll;
-    // Where the settings pane starts this frame; scrolling left of it moves the list.
-    private int settingsX;
-    // The color of the category being shown, for switches and sliders.
-    private int accent = GREEN;
-    private boolean dragging;
+    // A window being dragged by its title, and whether it really moved (no move: a fold).
+    private String dragTarget;
+    private boolean dragMoved;
     private double dragOffsetX;
     private double dragOffsetY;
+    private double pressX;
+    private double pressY;
     private long lastFrameNs;
     private long openedNs;
-    // The open dropdown (a Choice's menu), if any.
+    // Animations: when you last touched anything (idle after a few seconds), when each module
+    // was last switched on (a quick sweep across its row), and what each was last frame.
+    private long lastInputNs = System.nanoTime();
+    private float idle;
+    private final Map<String, Long> flashes = new HashMap<>();
+    private final Map<String, Boolean> lastOn = new HashMap<>();
+    private long settingsOpenedNs;
+    private String settingsShown;
+    // The module under the mouse, and since when, for its tooltip.
+    private Modules.Module hovered;
+    private Modules.Module lastHovered;
+    private long hoverSinceNs;
+    // The open dropdown (a Choice's list), if any.
     private Modules.Choice openChoice;
     private List<String> openOptions = List.of();
     private int openIndex;
     private int anchorRight;
     private int anchorY;
     private int anchorWidth;
-    private long menuOpenedNs;
     private int menuX1;
     private int menuY1;
     private int menuX2;
     private int menuY2;
-    // Each choice's options in the order first seen, so its menu keeps one order.
+    // Each choice's options in the order first seen, so its list keeps one order.
     private static final Map<String, List<String>> OPTIONS = new HashMap<>();
-    private static final int MENU_ITEM = 16;
-    private static final int MENU_PAD = 4;
-    private static final int MENU = 0xF6141E16;
-    private static final int MENU_EDGE = 0x40FFFFFF;
+    private static final int MENU_ITEM = 13;
+    private static final int MENU_PAD = 2;
 
     /** Somewhere clickable this frame, and what a left or right click there does. */
     private record Hit(int x1, int y1, int x2, int y2, Runnable left, Runnable right) {
@@ -165,6 +171,9 @@ public final class ClickGuiScreen extends Screen {
         }
     }
 
+    /** A module's row this frame. */
+    private record RowHit(int x1, int y1, int x2, int y2, String module) {}
+
     /** A module setting that is waiting for a key or mouse button. */
     private record Binder(BooleanSupplier awaiting, IntConsumer key, IntConsumer mouse, Runnable cancel) {}
 
@@ -177,30 +186,13 @@ public final class ClickGuiScreen extends Screen {
         Minecraft minecraft = Minecraft.getInstance();
         InputLoop.install(minecraft);
         UraniumHud.install();
+        SkyMarket.install();
         openedNs = System.nanoTime();
     }
 
     @Override
     public boolean isPauseScreen() {
         return false;
-    }
-
-    private int windowWidth() {
-        return Math.min(WIDTH, width - 16);
-    }
-
-    private int windowHeight() {
-        return Math.min(HEIGHT, height - 16);
-    }
-
-    private int left() {
-        int x = windowX < 0 ? (width - windowWidth()) / 2 : windowX;
-        return clamp(x, 4, width - windowWidth() - 4);
-    }
-
-    private int top() {
-        int y = windowY < 0 ? (height - windowHeight()) / 2 : windowY;
-        return clamp(y, 4, height - windowHeight() - 4);
     }
 
     @Override
@@ -212,347 +204,514 @@ public final class ClickGuiScreen extends Screen {
             return;
         }
         long now = System.nanoTime();
-        float frameSeconds = lastFrameNs == 0 ? 0 : Math.min(0.1F, (now - lastFrameNs) / 1.0E9F);
+        dt = lastFrameNs == 0 ? 0 : Math.min(0.1F, (now - lastFrameNs) / 1.0E9F);
         lastFrameNs = now;
-        dt = frameSeconds;
         hits.clear();
         sliders.clear();
+        rowHits.clear();
+        boxes.clear();
+        hovered = null;
         Minecraft minecraft = Minecraft.getInstance();
         List<Modules.Category> categories = Modules.categories(minecraft);
-        category = clamp(category, 0, categories.size() - 1);
-        int x = left();
-        int y = top();
-        int w = windowWidth();
-        int h = windowHeight();
+        placeWindows(categories);
 
-        // Opening: a quick ease from 96% to full size.
-        float open = Math.min(1.0F, (now - openedNs) / 160.0E6F);
-        float scale = 0.96F + 0.04F * (1 - (1 - open) * (1 - open) * (1 - open));
-        graphics.pose().pushMatrix();
-        graphics.pose().translate(x + w / 2.0F, y + h / 2.0F);
-        graphics.pose().scale(scale, scale);
-        graphics.pose().translate(-(x + w / 2.0F), -(y + h / 2.0F));
-
-        // A soft drop shadow, a thin green edge, then the window itself.
-        for (int spread = 2; spread <= 6; spread += 2) {
-            roundRect(graphics, x - spread, y - spread + 4, x + w + spread, y + h + spread + 4, RADIUS + spread,
-                    0x18000000, true, true);
+        // Idle: after 6 s without touching anything, dust drifts up behind the windows and
+        // light runs along their purple lines. Any input and it fades away.
+        idle = ease("idle", now - lastInputNs > 6_000_000_000L ? 1 : 0, 1.5F);
+        if (idle > 0) {
+            drawDust(graphics, now);
         }
-        roundRect(graphics, x - 1, y - 1, x + w + 1, y + h + 1, RADIUS + 1, WINDOW_EDGE, true, true);
-        roundRect(graphics, x, y, x + w, y + h, RADIUS, WINDOW, true, true);
-        drawSidebar(graphics, minecraft, categories, x, y, h, mouseX, mouseY);
-        drawContent(graphics, minecraft, categories, x + SIDEBAR, y, w - SIDEBAR, h, mouseX, mouseY, frameSeconds);
+        graphics.pose().pushMatrix();
+        for (String name : ORDER) {
+            for (int i = 0; i < categories.size(); i++) {
+                Modules.Category entry = categories.get(i);
+                if (entry.name().equals(name)) {
+                    // Opening: each window drops in a moment after the one to its left, and its
+                    // list unrolls.
+                    float t = Math.max(0, Math.min(1, ((now - openedNs) / 1.0E6F - i * 35) / 180F));
+                    float eased = 1 - (1 - t) * (1 - t) * (1 - t);
+                    if (t <= 0) {
+                        continue;
+                    }
+                    graphics.pose().pushMatrix();
+                    graphics.pose().translate(0, -10 * (1 - eased));
+                    drawCategory(graphics, entry, mouseX, mouseY, eased, now);
+                    graphics.pose().popMatrix();
+                }
+            }
+        }
+        if (!query.isEmpty()) {
+            drawSearch(graphics, categories, mouseX, mouseY);
+        }
+        drawSettingsWindow(graphics, categories, mouseX, mouseY);
+        drawBottomBar(graphics, minecraft, mouseX, mouseY);
+        drawTooltip(graphics, mouseX, mouseY, now);
         drawDropdown(graphics, mouseX, mouseY);
-
         graphics.pose().popMatrix();
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }
 
-    private void drawSidebar(GuiGraphicsExtractor graphics, Minecraft minecraft, List<Modules.Category> categories,
-            int x, int y, int h, int mouseX, int mouseY) {
-        roundRect(graphics, x, y, x + SIDEBAR, y + h, RADIUS, SIDEBAR_COLOR, true, true);
-        graphics.fill(x + SIDEBAR - RADIUS, y, x + SIDEBAR, y + h, SIDEBAR_COLOR);
-        graphics.fill(x + SIDEBAR, y, x + SIDEBAR + 1, y + h, 0x50000000);
-
-        // Window buttons: red closes; hovering them shows their symbols.
-        boolean overLights = inside(mouseX, mouseY, x + 8, y + 7, x + 50, y + 21);
-        for (int i = 0; i < LIGHTS.length; i++) {
-            int cx = x + 16 + i * 14;
-            roundRect(graphics, cx - 5, y + 9, cx + 5, y + 19, 5, LIGHTS[i], true, true);
-            if (overLights) {
-                graphics.centeredText(font, i == 0 ? "x" : i == 1 ? "-" : "+", cx, y + 10, 0x99000000);
-            }
-        }
-        hit(x + 10, y + 8, x + 22, y + 20, this::onClose, null);
-
-        // Search: a magnifying glass, the placeholder or what you typed, a caret and a clear button.
-        int sx1 = x + 10;
-        int sx2 = x + SIDEBAR - 10;
-        int sy = y + TOP_BAR;
-        int sh = 18;
-        float focus = ease("search.focus", searchFocused ? 1 : 0, 16);
-        float hover = ease("search.hover", inside(mouseX, mouseY, sx1, sy, sx2, sy + sh) ? 1 : 0, 18);
-        if (focus > 0) {
-            roundRect(graphics, sx1 - 1, sy - 1, sx2 + 1, sy + sh + 1, R_CONTROL + 1, alpha(ACCENT, 0.7F * focus),
-                    true, true);
-        }
-        int field = blend(FIELD, FIELD_ACTIVE, Math.max(focus, hover * 0.5F));
-        roundRect(graphics, sx1, sy, sx2, sy + sh, R_CONTROL, field, true, true);
-        boolean typing = searchFocused || !query.isEmpty();
-        magnifier(graphics, sx1 + 6, sy + 5, 7, typing ? TEXT_SOFT : TERTIARY, field);
-        int textX = sx1 + 19;
-        int caretX = textX - 1;
-        if (query.isEmpty()) {
-            graphics.text(font, "Search", textX, sy + 5, TERTIARY, false);
-        } else {
-            // Longer than the field: show its end, where the typing is.
-            String shown = font.plainSubstrByWidth(query, sx2 - textX - 16, true);
-            graphics.text(font, shown, textX, sy + 5, TEXT, false);
-            caretX = textX + font.width(shown) - 1;
-        }
-        if (searchFocused && (System.nanoTime() / 500_000_000L) % 2 == 0) {
-            graphics.fill(caretX, sy + 4, caretX + 1, sy + 14, ACCENT);
-        }
-        Runnable clear = () -> {
-            query = "";
-            scroll = 0;
-        };
-        hit(sx1, sy, sx2, sy + sh, () -> searchFocused = true, clear);
-        if (!query.isEmpty()) {
-            int cx = sx2 - 9;
-            int cy = sy + sh / 2;
-            boolean overClear = inside(mouseX, mouseY, cx - 6, sy, sx2, sy + sh);
-            roundRect(graphics, cx - 5, cy - 5, cx + 5, cy + 5, 5, overClear ? SECONDARY : TERTIARY, true, true);
-            cross(graphics, cx, cy, field);
-            hit(cx - 6, sy, sx2, sy + sh, clear, clear);
-        }
-
-        // Categories, with a highlight that slides to the one you pick.
-        int labelY = sy + sh + 10;
-        graphics.text(font, Component.literal("☢ URANIUM").withStyle(ChatFormatting.BOLD), x + 14, labelY, ACCENT, false);
-        int listTop = labelY + 14;
-        float target = category * (CATEGORY_ROW + 2);
-        selectionOffset = selectionOffset < 0 ? target
-                : selectionOffset + (target - selectionOffset) * Math.min(1, dt * 18);
-        if (Math.abs(target - selectionOffset) < 0.5F) {
-            selectionOffset = target;
-        }
-        float selection = ease("category.selection", query.isEmpty() ? 1 : 0, 14);
-        if (selection > 0) {
-            int selY = listTop + Math.round(selectionOffset);
-            int tint = blend(SIDEBAR_SOLID, categories.get(category).color(), 0.24F);
-            roundRect(graphics, x + 8, selY, x + SIDEBAR - 8, selY + CATEGORY_ROW, R_CONTROL, alpha(tint, selection),
-                    true, true);
-        }
-        int cy = listTop;
+    /** New categories get a spot in a row along the top (a second row when the screen is narrow). */
+    private void placeWindows(List<Modules.Category> categories) {
+        int perRow = Math.max(1, (width - GAP) / (COLUMN + GAP));
         for (int i = 0; i < categories.size(); i++) {
-            Modules.Category entry = categories.get(i);
-            boolean current = i == category && query.isEmpty();
-            boolean hovered = !current && inside(mouseX, mouseY, x + 8, cy, x + SIDEBAR - 8, cy + CATEGORY_ROW);
-            float lit = ease("category.hover." + i, hovered ? 1 : 0, 20);
-            if (lit > 0) {
-                roundRect(graphics, x + 8, cy, x + SIDEBAR - 8, cy + CATEGORY_ROW, R_CONTROL, alpha(HOVER, lit),
-                        true, true);
+            String name = categories.get(i).name();
+            if (!WINDOWS.containsKey(name)) {
+                int x = GAP + (i % perRow) * (COLUMN + GAP);
+                int y = GAP + (i / perRow) * Math.max(HEADER * 2, height / 2);
+                WINDOWS.put(name, new int[] {x, y, 0});
             }
-            roundRect(graphics, x + 14, cy + 4, x + 28, cy + 18, R_SMALL, entry.color(), true, true);
-            graphics.centeredText(font, entry.icon(), x + 21, cy + 7, 0xFF0B110C);
-            graphics.text(font, entry.name(), x + 34, cy + 7, current ? TEXT : TEXT_SOFT, false);
-            int on = 0;
-            for (Modules.Module module : entry.modules()) {
+            if (!ORDER.contains(name)) {
+                ORDER.add(0, name);
+            }
+        }
+        for (int[] spot : WINDOWS.values()) {
+            spot[0] = clamp(spot[0], 0, width - COLUMN);
+            spot[1] = clamp(spot[1], 0, height - HEADER - 14);
+        }
+    }
+
+    private boolean hidden(Modules.Module module) {
+        return module.name().equals("Debug") && !query.toLowerCase(Locale.ROOT).contains("deb");
+    }
+
+    /** One category: its title bar, then its modules (scrolls when taller than the screen). */
+    private void drawCategory(GuiGraphicsExtractor graphics, Modules.Category entry, int mouseX, int mouseY,
+            float unroll, long now) {
+        String name = entry.name();
+        int[] spot = WINDOWS.get(name);
+        int x = spot[0];
+        int y = spot[1];
+        boolean folded = spot[2] == 1;
+        List<Modules.Module> modules = new ArrayList<>();
+        int on = 0;
+        for (Modules.Module module : entry.modules()) {
+            if (!hidden(module)) {
+                modules.add(module);
                 on += module.on().getAsBoolean() ? 1 : 0;
             }
-            if (on > 0) {
-                // How many are on, in a small badge.
-                String count = String.valueOf(on);
-                int badgeRight = x + SIDEBAR - 14;
-                int badgeLeft = badgeRight - font.width(count) - 7;
-                roundRect(graphics, badgeLeft, cy + 5, badgeRight, cy + 17, 6,
-                        current ? alpha(entry.color(), 0.3F) : 0x14FFFFFF, true, true);
-                graphics.text(font, count, badgeLeft + 4, cy + 7, current ? TEXT : SECONDARY, false);
-            }
-            int index = i;
-            hit(x + 8, cy, x + SIDEBAR - 8, cy + CATEGORY_ROW, () -> {
-                category = index;
-                query = "";
-                searchFocused = false;
-                scroll = 0;
-                selected = null;
-                settingsScroll = 0;
-            }, null);
-            cy += CATEGORY_ROW + 2;
         }
+        int bodyTop = y + HEADER;
+        int total = folded ? 0 : modules.size() * ROW;
+        int bodyHeight = Math.min(Math.round(total * unroll), Math.max(0, height - 16 - bodyTop));
+        int bottom = bodyTop + bodyHeight;
+        boxes.put(name, new int[] {x, y, x + COLUMN, bottom});
+        // Clicks on the window's empty parts stop here instead of falling through.
+        hit(x, y, x + COLUMN, bottom, () -> raise(name), () -> raise(name));
 
-        // The server you are on, and whether combat modules may act there.
-        boolean combat = Settings.combatAllowed(minecraft);
-        int fy = y + h - 26;
-        graphics.fill(x + 12, fy - 4, x + SIDEBAR - 12, fy - 3, SEPARATOR);
-        boolean overServer = inside(mouseX, mouseY, x + 8, fy, x + SIDEBAR - 8, fy + 20);
-        float lit = ease("server.hover", overServer ? 1 : 0, 20);
-        if (lit > 0) {
-            roundRect(graphics, x + 8, fy, x + SIDEBAR - 8, fy + 20, R_CONTROL, alpha(HOVER, lit), true, true);
+        // Title bar: name in the middle, how many are on at the right, a purple line under it.
+        boolean overTitle = inside(mouseX, mouseY, x, y, x + COLUMN, y + HEADER);
+        graphics.fill(x, y, x + COLUMN, y + HEADER, overTitle ? blend(HEADER_BG, 0xFF26262C, 0.5F) : HEADER_BG);
+        graphics.fill(x, bodyTop - 1, x + COLUMN, bodyTop, folded ? EDGE : ACCENT);
+        shimmer(graphics, x, bodyTop - 1, COLUMN, now, name.hashCode());
+        graphics.centeredText(font, name, x + COLUMN / 2, y + 4, TEXT);
+        if (on > 0) {
+            String count = String.valueOf(on);
+            graphics.text(font, count, x + COLUMN - 5 - font.width(count), y + 4, ACCENT, false);
         }
-        int dot = combat ? GREEN : RED;
-        roundRect(graphics, x + 13, fy + 6, x + 21, fy + 14, 4, alpha(dot, 0.25F), true, true);
-        roundRect(graphics, x + 15, fy + 8, x + 19, fy + 12, 2, dot, true, true);
-        String server = font.plainSubstrByWidth(Settings.currentServer(minecraft), SIDEBAR - 42);
-        graphics.text(font, server, x + 26, fy + 6, overServer ? TEXT_SOFT : SECONDARY, false);
-        hit(x + 8, fy, x + SIDEBAR - 8, fy + 20, () -> Settings.toggleCombatHere(minecraft),
-                () -> Settings.toggleOwnSettingsHere(minecraft));
-    }
-
-    private void drawContent(GuiGraphicsExtractor graphics, Minecraft minecraft, List<Modules.Category> categories,
-            int x, int y, int w, int h, int mouseX, int mouseY, float frameSeconds) {
-        boolean searching = !query.isEmpty();
-        List<Modules.Module> modules = new ArrayList<>();
-        List<Modules.Category> owners = new ArrayList<>();
-        if (searching) {
-            String needle = query.toLowerCase(Locale.ROOT);
-            for (Modules.Category entry : categories) {
-                for (Modules.Module module : entry.modules()) {
-                    if (module.name().equals("Debug") && !needle.contains("deb")) {
-                        continue; // Debug only shows when you search for it
-                    }
-                    if (module.name().toLowerCase(Locale.ROOT).contains(needle)
-                            || module.about().toLowerCase(Locale.ROOT).contains(needle)) {
-                        modules.add(module);
-                        owners.add(entry);
-                    }
-                }
-            }
-        } else {
-            for (Modules.Module module : categories.get(category).modules()) {
-                if (module.name().equals("Debug")) {
-                    continue; // hidden until searched
-                }
-                modules.add(module);
-                owners.add(categories.get(category));
-            }
+        if (folded) {
+            graphics.text(font, "+", x + 5, y + 4, TEXT_DIM, false);
         }
-        int shown = -1;
-        int on = 0;
-        for (int i = 0; i < modules.size(); i++) {
-            if (modules.get(i).name().equals(selected)) {
-                shown = i;
-            }
-            on += modules.get(i).on().getAsBoolean() ? 1 : 0;
-        }
-        if (shown < 0 && !modules.isEmpty()) {
-            shown = 0;
-            selected = modules.get(0).name();
-        }
-
-        // Title, large and bold, a count beside it, and the build on the right.
-        String title = searching ? "Search" : categories.get(category).name();
-        Component titleText = Component.literal(title).withStyle(ChatFormatting.BOLD);
-        graphics.pose().pushMatrix();
-        graphics.pose().translate(x + MARGIN, y + 10);
-        graphics.pose().scale(1.5F, 1.5F);
-        graphics.text(font, titleText, 0, 0, TEXT, false);
-        graphics.pose().popMatrix();
-        String count = searching
-                ? modules.size() + (modules.size() == 1 ? " result" : " results")
-                : modules.size() + " modules  ·  " + on + " on";
-        graphics.text(font, count, x + MARGIN + Math.round(font.width(titleText) * 1.5F) + 8, y + 14, TERTIARY, false);
-        String build = "URANIUM " + VERSION;
-        int buildRight = x + w - MARGIN;
-        int buildLeft = buildRight - font.width(build) - 11;
-        roundRect(graphics, buildLeft, y + 10, buildRight, y + 22, 6, PILL, true, true);
-        graphics.text(font, build, buildLeft + 6, y + 12, SECONDARY, false);
-        hit(x, y, x + w, y + TOP_BAR, this::startDrag, null);
-
-        int viewTop = y + TOP_BAR + 4;
-        int viewBottom = y + h - FOOTER;
-        settingsX = x + LIST;
-        if (modules.isEmpty()) {
-            maxScroll = 0;
-            maxSettingsScroll = 0;
-            drawEmptyState(graphics, x, viewTop, x + w, viewBottom);
-        } else {
-            drawModuleList(graphics, modules, owners, searching, x + MARGIN, x + LIST - 8, viewTop, viewBottom,
-                    mouseX, mouseY, frameSeconds);
-            graphics.fill(x + LIST, viewTop, x + LIST + 1, viewBottom, SEPARATOR);
-            accent = owners.get(shown).color();
-            drawSettingsPane(graphics, modules.get(shown), x + LIST + 12, x + w - MARGIN, viewTop, viewBottom,
-                    mouseX, mouseY, frameSeconds);
-        }
-
-        drawFooter(graphics, minecraft, x, y + h - FOOTER, w, mouseX, mouseY);
-    }
-
-    /** Nothing matches the search: a big magnifying glass and what to do next. */
-    private void drawEmptyState(GuiGraphicsExtractor graphics, int x1, int y1, int x2, int y2) {
-        int cx = (x1 + x2) / 2;
-        int cy = (y1 + y2) / 2 - 18;
-        magnifier(graphics, cx - 12, cy - 14, 20, TERTIARY, WINDOW);
-        graphics.centeredText(font, Component.literal("No results").withStyle(ChatFormatting.BOLD), cx, cy + 16, TEXT);
-        String needle = font.plainSubstrByWidth(query, x2 - x1 - 120);
-        graphics.centeredText(font, "Nothing matches \"" + needle + "\"", cx, cy + 30, SECONDARY);
-        graphics.centeredText(font, "Backspace to edit  ·  Esc to clear", cx, cy + 44, TERTIARY);
-    }
-
-    /** The middle pane: one row per module, clipped and scrolled between the title and footer. */
-    private void drawModuleList(GuiGraphicsExtractor graphics, List<Modules.Module> modules,
-            List<Modules.Category> owners, boolean searching, int gx1, int gx2, int viewTop, int viewBottom,
-            int mouseX, int mouseY, float frameSeconds) {
-        int total = modules.size() * MODULE_ROW;
-        maxScroll = Math.max(0, total + 8 - (viewBottom - viewTop));
-        scroll = clamp(scroll, 0, maxScroll);
-        graphics.enableScissor(gx1 - MARGIN, viewTop, gx2 + 6, viewBottom);
-        int rowY = viewTop + 2 - scroll;
-        card(graphics, gx1, rowY, gx2, rowY + total);
-        for (int i = 0; i < modules.size(); i++) {
-            if (rowY + MODULE_ROW > viewTop && rowY < viewBottom) {
-                drawModuleRow(graphics, modules.get(i), owners.get(i), searching, gx1, rowY, gx2,
-                        i == modules.size() - 1, i == 0, mouseX, mouseY, viewTop, viewBottom, frameSeconds);
-            }
-            rowY += MODULE_ROW;
-        }
-        graphics.disableScissor();
-        scrollbar(graphics, "list", gx2 + 2, viewTop, viewBottom, total, scroll, maxScroll, listScrolledNs,
-                inside(mouseX, mouseY, gx1 - MARGIN, viewTop, gx2 + 6, viewBottom));
-    }
-
-    /** The right pane: the selected module's name, its switch, what it does and its settings. */
-    private void drawSettingsPane(GuiGraphicsExtractor graphics, Modules.Module module, int px1, int px2,
-            int viewTop, int viewBottom, int mouseX, int mouseY, float frameSeconds) {
-        int y = viewTop + 4;
-        boolean on = module.on().getAsBoolean();
-        int switchX = px2 - 28;
-        graphics.text(font, Component.literal(font.plainSubstrByWidth(module.name(), switchX - px1 - 12))
-                .withStyle(ChatFormatting.BOLD), px1, y + 4, TEXT, false);
-        drawSwitch(graphics, module.name() + "#pane", switchX, y, 28, 16, on, accent, frameSeconds);
-        hit(switchX - 4, y - 2, px2, y + 18, module.flip(), null);
-        y += 22;
-        // What it does, over up to two lines.
-        for (String line : wrap(module.about(), px2 - px1 - 4, 2)) {
-            graphics.text(font, line, px1, y, SECONDARY, false);
-            y += 10;
-        }
-        y += 6;
-
-        List<Modules.Row> settings = Modules.visible(module.settings());
-        int top = y;
-        if (settings.isEmpty()) {
-            graphics.text(font, "No settings for this one", px1, y + 4, TERTIARY, false);
-            maxSettingsScroll = 0;
+        hit(x, y, x + COLUMN, y + HEADER, () -> startDrag(name), () -> fold(name));
+        if (folded || bodyHeight <= 0) {
             return;
         }
-        int total = settings.size() * SETTING_ROW;
-        maxSettingsScroll = Math.max(0, total + 4 - (viewBottom - top));
-        settingsScroll = clamp(settingsScroll, 0, maxSettingsScroll);
-        graphics.enableScissor(px1 - 1, top - 1, px2 + 6, viewBottom);
-        int rowY = top - settingsScroll;
-        card(graphics, px1, rowY, px2, rowY + total);
-        for (int s = 0; s < settings.size(); s++) {
-            if (rowY + SETTING_ROW > top && rowY < viewBottom) {
-                drawSettingRow(graphics, module, settings.get(s), s, px1, rowY, px2, s == 0, s == settings.size() - 1,
-                        mouseX, mouseY, top, viewBottom, frameSeconds);
+
+        graphics.fill(x, bodyTop, x + COLUMN, bottom, PANEL);
+        int max = Math.max(0, total - bodyHeight);
+        int scroll = clamp(scrolls.getOrDefault(name, 0), 0, max);
+        scrolls.put(name, scroll);
+        maxScrolls.put(name, max);
+        graphics.enableScissor(x, bodyTop, x + COLUMN, bottom);
+        int rowY = bodyTop - scroll;
+        for (Modules.Module module : modules) {
+            if (rowY + ROW > bodyTop && rowY < bottom) {
+                drawModuleRow(graphics, module, x, rowY, x + COLUMN, bodyTop, bottom, mouseX, mouseY);
+            }
+            rowY += ROW;
+        }
+        graphics.disableScissor();
+        if (max > 0) {
+            int thumb = Math.max(10, bodyHeight * bodyHeight / total);
+            int thumbY = bodyTop + (bodyHeight - thumb) * scroll / max;
+            graphics.fill(x + COLUMN - 2, thumbY, x + COLUMN - 1, thumbY + thumb, 0x50FFFFFF);
+        }
+        graphics.fill(x, bottom, x + COLUMN, bottom + 1, EDGE);
+    }
+
+    /** A module in a list: purple bar and white text when on, grey when off. */
+    private void drawModuleRow(GuiGraphicsExtractor graphics, Modules.Module module, int x1, int y, int x2,
+            int viewTop, int viewBottom, int mouseX, int mouseY) {
+        boolean on = module.on().getAsBoolean();
+        boolean over = inside(mouseX, mouseY, x1, y, x2, y + ROW) && mouseY >= viewTop && mouseY < viewBottom;
+        Boolean before = lastOn.put(module.name(), on);
+        if (before != null && on && !before) {
+            flashes.put(module.name(), System.nanoTime());
+        }
+        float lit = ease("on." + module.name(), on ? 1 : 0, 16);
+        if (lit > 0) {
+            graphics.fill(x1, y, x2, y + ROW, alpha(ACCENT, 0.16F * lit));
+            graphics.fill(x1, y, x1 + 2, y + ROW, alpha(ACCENT, lit));
+        }
+        Long flashedAt = flashes.get(module.name());
+        if (flashedAt != null) {
+            // Switched on: a bright band sweeps across the row in a quarter second.
+            float t = (System.nanoTime() - flashedAt) / 250.0E6F;
+            if (t >= 1) {
+                flashes.remove(module.name());
+            } else {
+                int bandX = x1 + Math.round((x2 - x1 + 30) * t) - 30;
+                for (int i = 0; i < 30; i++) {
+                    float a = (1 - Math.abs(i - 15) / 15F) * (1 - t);
+                    graphics.fill(bandX + i, y, bandX + i + 1, y + ROW, alpha(0xFFC9A6F5, 0.45F * a));
+                }
+            }
+        }
+        if (over) {
+            graphics.fill(x1, y, x2, y + ROW, HOVER);
+            hovered = module;
+        }
+        boolean settingsOpen = module.name().equals(open);
+        int textColor = on ? TEXT : over ? 0xFFC4C4CC : TEXT_OFF;
+        // Its key, small and dim on the right (or a blinking "..." while you're setting one).
+        String key = ModuleBinds.isAwaiting(module.name())
+                ? ((System.nanoTime() / 400_000_000L) % 2 == 0 ? "..." : "") : ModuleBinds.shortLabel(module.name());
+        int keyWidth = key == null ? 0 : font.width(key);
+        graphics.text(font, font.plainSubstrByWidth(module.name(), x2 - x1 - PAD - 12 - keyWidth), x1 + PAD, y + 3,
+                textColor, false);
+        if (key != null) {
+            graphics.text(font, key, x2 - 10 - keyWidth, y + 3, ModuleBinds.isAwaiting(module.name()) ? ACCENT
+                    : TEXT_DIM, false);
+        }
+        if (!module.settings().isEmpty() || settingsOpen) {
+            chevron(graphics, x2 - 6, y + ROW / 2, settingsOpen, settingsOpen ? ACCENT : over ? TEXT_OFF : TEXT_DIM);
+        }
+        int top = Math.max(y, viewTop);
+        int bottom = Math.min(y + ROW, viewBottom);
+        int rowY = y;
+        if (bottom > top) {
+            rowHits.add(new RowHit(x1, top, x2, bottom, module.name()));
+        }
+        hit(x1, top, x2, bottom, module.flip(), () -> openSettings(module, x2, rowY));
+    }
+
+    /** While you type: a window at the top with every module that matches, from any category. */
+    private void drawSearch(GuiGraphicsExtractor graphics, List<Modules.Category> categories, int mouseX, int mouseY) {
+        String needle = query.toLowerCase(Locale.ROOT);
+        List<Modules.Module> found = new ArrayList<>();
+        List<String> owners = new ArrayList<>();
+        for (Modules.Category entry : categories) {
+            for (Modules.Module module : entry.modules()) {
+                if (!hidden(module) && (module.name().toLowerCase(Locale.ROOT).contains(needle)
+                        || module.about().toLowerCase(Locale.ROOT).contains(needle))) {
+                    found.add(module);
+                    owners.add(entry.name());
+                }
+            }
+        }
+        int x = (width - SEARCH_W) / 2;
+        int y = height / 5;
+        int total = Math.max(ROW, found.size() * ROW);
+        int bodyTop = y + HEADER;
+        int bodyHeight = Math.min(total, Math.max(ROW, height - 16 - bodyTop));
+        int bottom = bodyTop + bodyHeight;
+        boxes.put(SEARCH_WINDOW, new int[] {x, y, x + SEARCH_W, bottom});
+        hit(x, y, x + SEARCH_W, bottom, null, null);
+        graphics.fill(x, y, x + SEARCH_W, y + HEADER, HEADER_BG);
+        graphics.fill(x, bodyTop - 1, x + SEARCH_W, bodyTop, ACCENT);
+        String caret = (System.nanoTime() / 500_000_000L) % 2 == 0 ? "_" : "";
+        String shown = font.plainSubstrByWidth(query, SEARCH_W - 50, true);
+        graphics.text(font, shown + caret, x + PAD, y + 4, TEXT, false);
+        String count = found.size() + "";
+        graphics.text(font, count, x + SEARCH_W - PAD - font.width(count), y + 4, TEXT_DIM, false);
+        graphics.fill(x, bodyTop, x + SEARCH_W, bottom, PANEL_SOLID);
+        if (found.isEmpty()) {
+            graphics.text(font, "Nothing matches", x + PAD, bodyTop + 3, TEXT_DIM, false);
+        }
+        int max = Math.max(0, total - bodyHeight);
+        int scroll = clamp(scrolls.getOrDefault(SEARCH_WINDOW, 0), 0, max);
+        scrolls.put(SEARCH_WINDOW, scroll);
+        maxScrolls.put(SEARCH_WINDOW, max);
+        graphics.enableScissor(x, bodyTop, x + SEARCH_W, bottom);
+        int rowY = bodyTop - scroll;
+        for (int i = 0; i < found.size(); i++) {
+            if (rowY + ROW > bodyTop && rowY < bottom) {
+                drawModuleRow(graphics, found.get(i), x, rowY, x + SEARCH_W, bodyTop, bottom, mouseX, mouseY);
+                String tag = owners.get(i);
+                graphics.text(font, tag, x + SEARCH_W - 14 - font.width(tag), rowY + 3, TEXT_DIM, false);
+            }
+            rowY += ROW;
+        }
+        graphics.disableScissor();
+        graphics.fill(x, bottom, x + SEARCH_W, bottom + 1, EDGE);
+    }
+
+    private void openSettings(Modules.Module module, int besideX, int rowY) {
+        if (module.name().equals(open)) {
+            open = null;
+            return;
+        }
+        open = module.name();
+        scrolls.put(SETTINGS_WINDOW, 0);
+        // Beside the list it was opened from: on the right if it fits, else on the left.
+        openX = besideX + 4 + SETTINGS_W <= width ? besideX + 4 : besideX - COLUMN - 4 - SETTINGS_W;
+        openY = rowY - 2;
+    }
+
+    private Modules.Module find(List<Modules.Category> categories, String name) {
+        for (Modules.Category entry : categories) {
+            for (Modules.Module module : entry.modules()) {
+                if (module.name().equals(name)) {
+                    return module;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** The open module's settings, Meteor style: a window with its name, what it does, and its rows. */
+    private void drawSettingsWindow(GuiGraphicsExtractor graphics, List<Modules.Category> categories, int mouseX,
+            int mouseY) {
+        Modules.Module module = open == null ? null : find(categories, open);
+        if (module == null) {
+            open = null;
+            return;
+        }
+        List<String> about = wrap(module.about(), SETTINGS_W - 2 * PAD, 3);
+        List<Modules.Row> rows = new ArrayList<>();
+        rows.add(new Modules.Toggle("Enabled", module.on(), module.flip()));
+        String moduleName = module.name();
+        rows.add(new Modules.Bind("Key", () -> ModuleBinds.label(moduleName), () -> ModuleBinds.isAwaiting(moduleName),
+                () -> ModuleBinds.await(moduleName)));
+        rows.addAll(Modules.visible(module.settings()));
+        int aboutHeight = about.size() * 10 + 6;
+        int total = rows.size() * SETTING_ROW;
+        int wanted = TITLE + aboutHeight + total + 2;
+        int h = Math.min(wanted, height - 20);
+        openX = clamp(openX, 0, width - SETTINGS_W);
+        openY = clamp(openY, 0, height - h - 14);
+        if (!module.name().equals(settingsShown)) {
+            settingsShown = module.name();
+            settingsOpenedNs = System.nanoTime();
+        }
+        // Opening: it slides in from the side and grows to its height.
+        float t = Math.min(1, (System.nanoTime() - settingsOpenedNs) / 160.0E6F);
+        float eased = 1 - (1 - t) * (1 - t) * (1 - t);
+        int x = openX - Math.round(8 * (1 - eased));
+        int y = openY;
+        int x2 = x + SETTINGS_W;
+        int y2 = y + Math.max(TITLE, Math.round(h * eased));
+        boxes.put(SETTINGS_WINDOW, new int[] {x, y, x2, y2});
+        hit(x - 1, y - 1, x2 + 1, y2 + 1, null, null);
+        // A hairline around it, the title bar, and the body.
+        graphics.fill(x - 1, y - 1, x2 + 1, y2 + 1, EDGE);
+        graphics.fill(x, y, x2, y + TITLE, HEADER_BG);
+        graphics.fill(x, y + TITLE - 1, x2, y + TITLE, ACCENT);
+        shimmer(graphics, x, y + TITLE - 1, SETTINGS_W, System.nanoTime(), 7);
+        graphics.fill(x, y + TITLE, x2, y2, PANEL_SOLID);
+        graphics.text(font, font.plainSubstrByWidth(module.name(), SETTINGS_W - 40), x + PAD, y + 4, TEXT, false);
+        hit(x, y, x2 - 16, y + TITLE, () -> startDrag(SETTINGS_WINDOW), null);
+        boolean overClose = inside(mouseX, mouseY, x2 - 16, y, x2, y + TITLE);
+        cross(graphics, x2 - 8, y + TITLE / 2, overClose ? RED : TEXT_OFF);
+        Runnable close = () -> open = null;
+        hit(x2 - 16, y, x2, y + TITLE, close, close);
+        int ay = y + TITLE + 4;
+        for (String line : about) {
+            graphics.text(font, line, x + PAD, ay, TEXT_DIM, false);
+            ay += 10;
+        }
+        int top = y + TITLE + aboutHeight;
+        graphics.fill(x + PAD, top - 2, x2 - PAD, top - 1, EDGE);
+        int max = Math.max(0, total - (y2 - top));
+        int scroll = clamp(scrolls.getOrDefault(SETTINGS_WINDOW, 0), 0, max);
+        scrolls.put(SETTINGS_WINDOW, scroll);
+        maxScrolls.put(SETTINGS_WINDOW, max);
+        graphics.enableScissor(x, top, x2, y2);
+        int rowY = top - scroll;
+        for (int i = 0; i < rows.size(); i++) {
+            if (rowY + SETTING_ROW > top && rowY < y2) {
+                drawSettingRow(graphics, module, rows.get(i), i, x, rowY, x2, mouseX, mouseY, top, y2);
             }
             rowY += SETTING_ROW;
         }
         graphics.disableScissor();
-        scrollbar(graphics, "settings", px2 + 2, top, viewBottom, total, settingsScroll, maxSettingsScroll,
-                settingsScrolledNs, inside(mouseX, mouseY, px1, top, px2 + 6, viewBottom));
+        if (max > 0) {
+            int view = y2 - top;
+            int thumb = Math.max(10, view * view / total);
+            int thumbY = top + (view - thumb) * scroll / max;
+            graphics.fill(x2 - 2, thumbY, x2 - 1, thumbY + thumb, 0x50FFFFFF);
+        }
+        if (inside(mouseX, mouseY, x, y, x2, y2)) {
+            hovered = null; // no module tooltip through this window
+        }
     }
 
-    /** A grouped list's background: a faint edge around a rounded card. */
-    private static void card(GuiGraphicsExtractor graphics, int x1, int y1, int x2, int y2) {
-        roundRect(graphics, x1 - 1, y1 - 1, x2 + 1, y2 + 1, R_CARD + 1, CARD_EDGE, true, true);
-        roundRect(graphics, x1, y1, x2, y2, R_CARD, GROUP, true, true);
+    private void drawSettingRow(GuiGraphicsExtractor graphics, Modules.Module module, Modules.Row row, int index,
+            int x1, int y, int x2, int mouseX, int mouseY, int viewTop, int viewBottom) {
+        boolean over = inside(mouseX, mouseY, x1, y, x2, y + SETTING_ROW) && mouseY >= viewTop && mouseY < viewBottom;
+        boolean dragged = row instanceof Modules.Slider held && held.num() == draggingNum;
+        if (over || dragged) {
+            graphics.fill(x1, y, x2, y + SETTING_ROW, HOVER);
+        }
+        int top = Math.max(y, viewTop);
+        int bottom = Math.min(y + SETTING_ROW, viewBottom);
+        int textY = y + 4;
+        int labelX = x1 + PAD;
+        int right = x2 - PAD;
+        switch (row) {
+            case Modules.Toggle toggle -> {
+                boolean on = toggle.on().getAsBoolean();
+                graphics.text(font, font.plainSubstrByWidth(toggle.label(), right - 14 - labelX), labelX, textY,
+                        on ? TEXT : TEXT_OFF, false);
+                if (toggle.more() != null) {
+                    boolean shown = toggle.open() != null && toggle.open().getAsBoolean();
+                    int labelEnd = labelX + Math.min(font.width(toggle.label()), right - 14 - labelX);
+                    chevron(graphics, labelEnd + 6, y + SETTING_ROW / 2, shown, over ? TEXT_OFF : TEXT_DIM);
+                    if (over && !shown) {
+                        graphics.text(font, "right-click", right - 14 - font.width("right-click"), textY, TEXT_DIM,
+                                false);
+                    }
+                }
+                checkbox(graphics, right - 8, y + 3, on, over);
+                hit(x1, top, x2, bottom, toggle.flip(), toggle.more());
+            }
+            case Modules.Choice choice -> {
+                String value = choice.value().get();
+                int valueX = right - font.width(value) - 8;
+                graphics.text(font, font.plainSubstrByWidth(choice.label(), Math.max(0, valueX - labelX - 6)),
+                        labelX, textY, TEXT_OFF, false);
+                boolean shown = choice == openChoice;
+                graphics.text(font, value, valueX, textY, shown || over ? TEXT : 0xFFB98AF0, false);
+                chevron(graphics, right - 2, y + SETTING_ROW / 2, true, over ? TEXT_OFF : TEXT_DIM);
+                int rowY = y;
+                int width = right - valueX + 6;
+                hit(x1, top, x2, bottom, () -> openDropdown(choice, right + 2, rowY, width), null);
+            }
+            case Modules.Shown shown -> {
+                // Unwrapped by Modules.visible before drawing.
+            }
+            case Modules.Bind bind -> {
+                boolean waiting = bind.awaiting().getAsBoolean();
+                String value = waiting && !bind.value().get().startsWith("Press") ? "Press a key..." : bind.value().get();
+                String boxed = "[" + value + "]";
+                int valueX = right - font.width(boxed);
+                graphics.text(font, font.plainSubstrByWidth(bind.label(), Math.max(0, valueX - labelX - 6)), labelX,
+                        textY, TEXT_OFF, false);
+                boolean blink = waiting && (System.nanoTime() / 400_000_000L) % 2 == 0;
+                graphics.text(font, boxed, valueX, textY, waiting ? (blink ? ACCENT : TEXT) : over ? TEXT : TEXT_OFF,
+                        false);
+                hit(x1, top, x2, bottom, bind.await(), null);
+            }
+            case Modules.Action action -> {
+                int color = over ? 0xFFC9A6F5 : 0xFFB98AF0;
+                graphics.text(font, font.plainSubstrByWidth(action.label().get(), right - labelX - 8), labelX, textY,
+                        color, false);
+                chevron(graphics, right - 2, y + SETTING_ROW / 2, false, color);
+                hit(x1, top, x2, bottom, action.run(), null);
+            }
+            case Modules.Slider slider -> {
+                Num num = slider.num();
+                boolean active = num == draggingNum;
+                graphics.text(font, font.plainSubstrByWidth(slider.label(), SLIDER_LEFT - PAD - 6), labelX, textY,
+                        TEXT_OFF, false);
+                String value = num.label();
+                graphics.text(font, value, right - font.width(value), textY, over || active ? TEXT : TEXT_OFF, false);
+                int trackX1 = x1 + SLIDER_LEFT;
+                int trackX2 = right - SLIDER_VALUE;
+                if (trackX2 - trackX1 >= 20) {
+                    int trackY = y + SETTING_ROW / 2;
+                    int lowX = trackX1 + (trackX2 - trackX1) * num.low() / num.limit;
+                    int highX = trackX1 + (trackX2 - trackX1) * num.high() / num.limit;
+                    graphics.fill(trackX1, trackY - 1, trackX2, trackY + 1, TRACK);
+                    graphics.fill(num.range ? lowX : trackX1, trackY - 1, highX, trackY + 1, ACCENT);
+                    if (num.range) {
+                        knob(graphics, lowX, trackY, active && !draggingHigh || over);
+                    }
+                    knob(graphics, highX, trackY, active && (draggingHigh || !num.range) || over);
+                    if (bottom > top) {
+                        sliders.add(new SliderHit(x1, top, x2, bottom, trackX1, trackX2, num));
+                    }
+                }
+            }
+        }
     }
 
-    /** A thin scrollbar that shows while you scroll or point at its pane, and fades away after. */
-    private void scrollbar(GuiGraphicsExtractor graphics, String key, int x, int viewTop, int viewBottom, int total,
-            int scrolled, int max, long scrolledNs, boolean hovered) {
-        boolean recent = System.nanoTime() - scrolledNs < 900_000_000L;
-        float shown = ease("scrollbar." + key, max > 0 && (hovered || recent) ? 1 : 0, 10);
-        if (max <= 0 || shown <= 0) {
+    /** Bottom left: the build and the server; bottom right: Edit HUD and Unload. */
+    private void drawBottomBar(GuiGraphicsExtractor graphics, Minecraft minecraft, int mouseX, int mouseY) {
+        int y = height - 11;
+        int x = GAP;
+        graphics.text(font, "Uranium", x, y, ACCENT, false);
+        x += font.width("Uranium") + 4;
+        graphics.text(font, VERSION, x, y, TEXT_DIM, false);
+        x += font.width(VERSION) + 10;
+        boolean combat = Settings.combatAllowed(minecraft);
+        String server = font.plainSubstrByWidth(Settings.currentServer(minecraft), 140);
+        int serverEnd = x + 8 + font.width(server);
+        boolean overServer = inside(mouseX, mouseY, x - 2, y - 2, serverEnd + 2, y + 10);
+        graphics.fill(x, y + 2, x + 4, y + 6, combat ? GREEN : RED);
+        graphics.text(font, server, x + 8, y, overServer ? TEXT : TEXT_OFF, false);
+        hit(x - 2, y - 2, serverEnd + 2, y + 10, () -> Settings.toggleCombatHere(minecraft),
+                () -> Settings.toggleOwnSettingsHere(minecraft));
+        x = serverEnd + 10;
+        int right = width - GAP;
+        right = textButton(graphics, "Unload", right, y, RED, mouseX, mouseY, () -> {
+            InputLoop.requestUnload();
+            onClose();
+        });
+        right = textButton(graphics, "Edit HUD", right - 10, y, TEXT_OFF, mouseX, mouseY,
+                () -> Mc.setScreen(minecraft, new HudEditorScreen()));
+        String status = SpearDash.status().isBlank()
+                ? "type to search  ·  right-click a module for its settings" : SpearDash.status();
+        status = font.plainSubstrByWidth(status, Math.max(0, right - x - 12));
+        graphics.text(font, status, x, y, TEXT_DIM, false);
+    }
+
+    /** A plain text button ending at right, underlined when pointed at; returns its left edge. */
+    private int textButton(GuiGraphicsExtractor graphics, String label, int right, int y, int color, int mouseX,
+            int mouseY, Runnable action) {
+        int left = right - font.width(label);
+        boolean over = inside(mouseX, mouseY, left - 2, y - 2, right + 2, y + 10);
+        graphics.text(font, label, left, y, over ? (color == RED ? RED : TEXT) : color == RED ? 0xFFB05A57 : color,
+                false);
+        if (over) {
+            graphics.fill(left, y + 9, right, y + 10, color == RED ? RED : TEXT_OFF);
+        }
+        hit(left - 2, y - 2, right + 2, y + 10, action, null);
+        return left;
+    }
+
+    /** What the module under the mouse does, after a moment. */
+    private void drawTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY, long now) {
+        if (hovered != lastHovered) {
+            lastHovered = hovered;
+            hoverSinceNs = now;
+        }
+        if (hovered == null || openChoice != null || dragTarget != null || now - hoverSinceNs < 450_000_000L
+                || hovered.about().isBlank()) {
             return;
         }
-        int track = viewBottom - viewTop - 8;
-        int thumb = Math.min(track, Math.max(16, track * (viewBottom - viewTop) / (total + 8)));
-        int thumbY = viewTop + 4 + (track - thumb) * scrolled / max;
-        roundRect(graphics, x, thumbY, x + 3, thumbY + thumb, 1, alpha(0x70FFFFFF, shown), true, true);
+        List<String> lines = wrap(hovered.about(), 180, 4);
+        int w = 0;
+        for (String line : lines) {
+            w = Math.max(w, font.width(line));
+        }
+        int h = lines.size() * 10 + 6;
+        int x = mouseX + 10;
+        int y = mouseY + 10;
+        if (x + w + 8 > width) {
+            x = mouseX - w - 14;
+        }
+        if (y + h > height) {
+            y = mouseY - h - 4;
+        }
+        graphics.fill(x - 1, y - 1, x + w + 9, y + h + 1, EDGE);
+        graphics.fill(x, y, x + w + 8, y + h, PANEL_SOLID);
+        graphics.fill(x, y, x + 1, y + h, ACCENT);
+        int ly = y + 4;
+        for (String line : lines) {
+            graphics.text(font, line, x + 5, ly, TEXT_OFF, false);
+            ly += 10;
+        }
     }
 
     /** Splits text into lines that fit, at most this many (the last one cut short). */
@@ -576,227 +735,65 @@ public final class ClickGuiScreen extends Screen {
         return lines;
     }
 
-    private void drawModuleRow(GuiGraphicsExtractor graphics, Modules.Module module, Modules.Category owner,
-            boolean searching, int x1, int y, int x2, boolean roundBottom, boolean roundTop, int mouseX, int mouseY,
-            int viewTop, int viewBottom, float frameSeconds) {
-        boolean chosen = module.name().equals(selected);
-        int switchX = x2 - 10 - 26;
-        boolean overRow = inside(mouseX, mouseY, x1, y, x2, y + MODULE_ROW) && mouseY >= viewTop && mouseY < viewBottom;
-        float lit = ease("module.hover." + module.name(), overRow && !chosen ? 1 : 0, 20);
-        if (chosen) {
-            // The selected module: tinted in its category's color, with a bar on the left.
-            roundRect(graphics, x1, y, x2, y + MODULE_ROW, R_CARD, alpha(owner.color(), 0.13F), roundTop, roundBottom);
-            roundRect(graphics, x1 + 4, y + 9, x1 + 7, y + MODULE_ROW - 9, 1, owner.color(), true, true);
-        } else if (lit > 0) {
-            roundRect(graphics, x1, y, x2, y + MODULE_ROW, R_CARD, alpha(HOVER, lit), roundTop, roundBottom);
+    /** Idle: a bright stretch of light running along a purple line. */
+    private void shimmer(GuiGraphicsExtractor graphics, int x, int y, int width, long now, int seed) {
+        if (idle <= 0) {
+            return;
         }
-        int textX = x1 + 12;
-        graphics.text(font, font.plainSubstrByWidth(module.name(), switchX - textX - 8), textX, y + 7, TEXT, false);
-        if (searching) {
-            // Which category it is in, in that category's color, then what it does.
-            String tag = owner.name();
-            graphics.text(font, tag, textX, y + 18, owner.color(), false);
-            int aboutX = textX + font.width(tag) + 4;
-            graphics.text(font, font.plainSubstrByWidth(module.about(), Math.max(0, switchX - aboutX - 8)), aboutX,
-                    y + 18, SECONDARY, false);
+        float t = (float) ((now / 1.0E9 * 0.35 + (seed & 0xFF) / 255.0) % 1.6);
+        if (t > 1) {
+            return; // a pause between runs
+        }
+        int center = x + Math.round((width + 40) * t) - 20;
+        for (int i = -20; i <= 20; i++) {
+            int px = center + i;
+            if (px >= x && px < x + width) {
+                float a = (1 - Math.abs(i) / 20F) * idle;
+                graphics.fill(px, y, px + 1, y + 1, alpha(0xFFE9D8FF, a));
+            }
+        }
+    }
+
+    /** Idle: specks of purple dust drifting slowly up the screen. */
+    private void drawDust(GuiGraphicsExtractor graphics, long now) {
+        double seconds = now / 1.0E9;
+        for (int i = 0; i < 48; i++) {
+            long h = i * 2654435761L;
+            double speed = 6 + (h >>> 8 & 0xFF) / 255.0 * 14;
+            double drift = ((h >>> 16 & 0xFF) / 255.0 - 0.5) * 12;
+            int x = (int) ((h & 0xFFFF) / 65535.0 * width + Math.sin(seconds * 0.4 + i) * drift);
+            int y = height - (int) ((seconds * speed + (h >>> 24 & 0xFFFF)) % (height + 20));
+            float a = idle * (0.25F + 0.35F * (float) ((h >>> 40 & 0xFF) / 255.0));
+            int size = (h >>> 48 & 3) == 0 ? 2 : 1;
+            graphics.fill(x, y, x + size, y + size, alpha(i % 3 == 0 ? 0xFFE9D8FF : ACCENT, a));
+        }
+    }
+
+    @Override
+    public void mouseMoved(double mouseX, double mouseY) {
+        lastInputNs = System.nanoTime();
+        super.mouseMoved(mouseX, mouseY);
+    }
+
+    /** A small square: filled purple with a dark center tick when on, an outline when off. */
+    private static void checkbox(GuiGraphicsExtractor graphics, int x, int y, boolean on, boolean over) {
+        int size = 9;
+        if (on) {
+            graphics.fill(x, y, x + size, y + size, ACCENT);
+            graphics.fill(x + 3, y + 3, x + size - 3, y + size - 3, 0xFFEDE2FA);
         } else {
-            graphics.text(font, font.plainSubstrByWidth(module.about(), switchX - textX - 8), textX, y + 18,
-                    SECONDARY, false);
-        }
-        drawSwitch(graphics, module.name(), switchX, y + 9, 26, 14, module.on().getAsBoolean(), owner.color(),
-                frameSeconds);
-        if (!roundBottom) {
-            graphics.fill(textX, y + MODULE_ROW - 1, x2, y + MODULE_ROW, SEPARATOR);
-        }
-        int top = Math.max(y, viewTop);
-        int bottom = Math.min(y + MODULE_ROW, viewBottom);
-        Runnable select = () -> {
-            if (!module.name().equals(selected)) {
-                selected = module.name();
-                settingsScroll = 0;
-            }
-        };
-        hit(switchX - 4, top, x2, bottom, module.flip(), module.flip());
-        hit(x1, top, switchX - 4, bottom, select, module.flip());
-    }
-
-    private void drawSettingRow(GuiGraphicsExtractor graphics, Modules.Module module, Modules.Row row, int index,
-            int x1, int y, int x2, boolean firstRow, boolean lastRow, int mouseX, int mouseY, int viewTop,
-            int viewBottom, float frameSeconds) {
-        boolean over = inside(mouseX, mouseY, x1, y, x2, y + SETTING_ROW) && mouseY >= viewTop && mouseY < viewBottom;
-        boolean dragged = row instanceof Modules.Slider held && held.num() == draggingNum;
-        float lit = ease("setting.hover." + module.name() + "#" + index, over || dragged ? 1 : 0, 20);
-        if (lit > 0) {
-            roundRect(graphics, x1, y, x2, y + SETTING_ROW, R_CARD, alpha(HOVER, lit), firstRow, lastRow);
-        }
-        int top = Math.max(y, viewTop);
-        int bottom = Math.min(y + SETTING_ROW, viewBottom);
-        int textY = y + 7;
-        int labelX = x1 + LABEL_INSET;
-        // Every control lines up on this right edge.
-        int right = x2 - 8;
-        switch (row) {
-            case Modules.Toggle toggle -> {
-                graphics.text(font, font.plainSubstrByWidth(toggle.label(), right - 22 - labelX - 8), labelX, textY,
-                        TEXT_SOFT, false);
-                if (toggle.more() != null) {
-                    // Right-click shows more: a small chevron, down while open.
-                    boolean open = toggle.open() != null && toggle.open().getAsBoolean();
-                    int labelEnd = labelX + Math.min(font.width(toggle.label()), right - 22 - labelX - 8);
-                    chevron(graphics, labelEnd + 7, y + 10, open, over ? TEXT_SOFT : TERTIARY);
-                    if (over && !open) {
-                        graphics.text(font, "right-click", right - 30 - font.width("right-click"), textY, TERTIARY,
-                                false);
-                    }
-                }
-                drawSwitch(graphics, module.name() + "/" + toggle.label(), right - 22, y + 5, 22, 12,
-                        toggle.on().getAsBoolean(), accent, frameSeconds);
-                hit(x1, top, x2, bottom, toggle.flip(), toggle.more());
-            }
-            case Modules.Choice choice -> {
-                // A macOS popup button: the value in a pill with the up-down arrows.
-                String value = choice.value().get();
-                boolean open = choice == openChoice;
-                int buttonRight = right;
-                int buttonLeft = buttonRight - font.width(value) - 24;
-                graphics.text(font, font.plainSubstrByWidth(choice.label(), Math.max(0, buttonLeft - labelX - 6)),
-                        labelX, textY, TEXT_SOFT, false);
-                roundRect(graphics, buttonLeft, y + 3, buttonRight, y + SETTING_ROW - 3, R_SMALL + 1,
-                        open || over ? PILL_HOVER : PILL, true, true);
-                graphics.text(font, value, buttonLeft + 7, textY, TEXT, false);
-                roundRect(graphics, buttonRight - 14, y + 5, buttonRight - 2, y + SETTING_ROW - 5, 3,
-                        accent, true, true);
-                upDown(graphics, buttonRight - 8, y + SETTING_ROW / 2, 0xFF0B110C);
-                int rowY = y;
-                int width = buttonRight - buttonLeft;
-                hit(x1, top, x2, bottom, () -> openDropdown(choice, buttonRight, rowY, width), null);
-            }
-            case Modules.Shown shown -> {
-                // Unwrapped by Modules.visible before drawing.
-            }
-            case Modules.Bind bind -> {
-                boolean waiting = bind.awaiting().getAsBoolean();
-                String value = waiting && !bind.value().get().startsWith("Press") ? "Press a key..." : bind.value().get();
-                int pillX = right - font.width(value) - 13;
-                graphics.text(font, font.plainSubstrByWidth(bind.label(), Math.max(0, pillX - labelX - 6)), labelX,
-                        textY, TEXT_SOFT, false);
-                if (waiting) {
-                    // Listening: a softly pulsing green ring.
-                    float pulse = (float) (0.5 + 0.5 * Math.sin(System.nanoTime() / 1.5E8));
-                    roundRect(graphics, pillX - 1, y + 2, right + 1, y + SETTING_ROW - 2, R_SMALL + 2,
-                            alpha(accent, 0.45F + 0.55F * pulse), true, true);
-                    roundRect(graphics, pillX, y + 3, right, y + SETTING_ROW - 3, R_SMALL + 1,
-                            blend(PILL, accent, 0.12F + 0.12F * pulse), true, true);
-                } else {
-                    roundRect(graphics, pillX, y + 3, right, y + SETTING_ROW - 3, R_SMALL + 1,
-                            over ? PILL_HOVER : PILL, true, true);
-                }
-                graphics.text(font, value, pillX + 7, textY, TEXT, false);
-                hit(x1, top, x2, bottom, bind.await(), null);
-            }
-            case Modules.Action action -> {
-                int color = over ? blend(accent, 0xFFFFFFFF, 0.35F) : accent;
-                graphics.text(font, action.label().get(), labelX, textY, color, false);
-                chevron(graphics, right - 2, y + SETTING_ROW / 2, false, color);
-                hit(x1, top, x2, bottom, action.run(), null);
-            }
-            case Modules.Slider slider -> {
-                Num num = slider.num();
-                boolean active = num == draggingNum;
-                graphics.text(font, font.plainSubstrByWidth(slider.label(), SLIDER_LEFT - LABEL_INSET - 6), labelX,
-                        textY, TEXT_SOFT, false);
-                String value = num.label();
-                graphics.text(font, value, right - font.width(value) + 1, textY, over || active ? TEXT : SECONDARY,
-                        false);
-                int trackX1 = x1 + SLIDER_LEFT;
-                int trackX2 = right - SLIDER_VALUE;
-                if (trackX2 - trackX1 >= 20) {
-                    int trackY = y + SETTING_ROW / 2;
-                    int lowX = trackX1 + (trackX2 - trackX1) * num.low() / num.limit;
-                    int highX = trackX1 + (trackX2 - trackX1) * num.high() / num.limit;
-                    roundRect(graphics, trackX1, trackY - 2, trackX2, trackY + 2, 2, SWITCH_OFF, true, true);
-                    roundRect(graphics, num.range ? lowX : trackX1, trackY - 2, highX, trackY + 2, 2, accent, true,
-                            true);
-                    if (num.range) {
-                        knob(graphics, lowX, trackY, active && !draggingHigh, over, accent);
-                    }
-                    knob(graphics, highX, trackY, active && (draggingHigh || !num.range), over, accent);
-                    if (bottom > top) {
-                        sliders.add(new SliderHit(x1, top, x2, bottom, trackX1, trackX2, num));
-                    }
-                }
-            }
-        }
-        if (!lastRow) {
-            graphics.fill(labelX, y + SETTING_ROW - 1, x2, y + SETTING_ROW, SEPARATOR);
+            int edge = over ? TEXT_OFF : TEXT_DIM;
+            graphics.fill(x, y, x + size, y + 1, edge);
+            graphics.fill(x, y + size - 1, x + size, y + size, edge);
+            graphics.fill(x, y, x + 1, y + size, edge);
+            graphics.fill(x + size - 1, y, x + size, y + size, edge);
         }
     }
 
-    private void drawFooter(GuiGraphicsExtractor graphics, Minecraft minecraft, int x, int y, int w, int mouseX,
-            int mouseY) {
-        graphics.fill(x + 1, y, x + w, y + 1, SEPARATOR);
-        int right = x + w - MARGIN;
-        right = pill(graphics, "Unload", right, y + 4, RED, mouseX, mouseY, () -> {
-            InputLoop.requestUnload();
-            onClose();
-        });
-        right = pill(graphics, "Edit HUD", right - 6, y + 4, TEXT, mouseX, mouseY,
-                () -> Mc.setScreen(minecraft, new HudEditorScreen()));
-        String status = font.plainSubstrByWidth(SpearDash.status(), right - x - MARGIN - 8);
-        graphics.text(font, status, x + MARGIN, y + 8, SECONDARY, false);
-    }
-
-    /** A rounded button ending at right; returns its left edge. */
-    private int pill(GuiGraphicsExtractor graphics, String label, int right, int y, int color, int mouseX, int mouseY,
-            Runnable action) {
-        int left = right - font.width(label) - 15;
-        boolean over = inside(mouseX, mouseY, left, y, right, y + 16);
-        float lit = ease("pill." + label, over ? 1 : 0, 20);
-        // The red button warms up to red when pointed at; the others just lighten.
-        int hoverColor = color == RED ? 0xFF3D2220 : PILL_HOVER;
-        roundRect(graphics, left, y, right, y + 16, R_CONTROL, blend(PILL, hoverColor, lit), true, true);
-        graphics.text(font, label, left + 8, y + 4, color, false);
-        hit(left, y, right, y + 16, action, null);
-        return left;
-    }
-
-    /** An iOS switch whose knob slides over about 0.1 s. */
-    private void drawSwitch(GuiGraphicsExtractor graphics, String key, int x, int y, int w, int h, boolean on,
-            int color, float frameSeconds) {
-        float target = on ? 1 : 0;
-        float position = SWITCHES.getOrDefault(key, target);
-        position += (target - position) * Math.min(1, frameSeconds * 14);
-        if (Math.abs(target - position) < 0.01F) {
-            position = target;
-        }
-        SWITCHES.put(key, position);
-        roundRect(graphics, x, y, x + w, y + h, h / 2, blend(SWITCH_OFF, color, position), true, true);
-        int knob = h - 4;
-        int knobX = x + 2 + Math.round((w - knob - 4) * position);
-        roundRect(graphics, knobX, y + 3, knobX + knob, y + 3 + knob, knob / 2, 0x40000000, true, true);
-        roundRect(graphics, knobX, y + 2, knobX + knob, y + 2 + knob, knob / 2, 0xFFFFFFFF, true, true);
-    }
-
-    /** A slider's knob: white with a soft shadow, a bit larger when pointed at, and larger still while dragged. */
-    private static void knob(GuiGraphicsExtractor graphics, int x, int y, boolean active, boolean over, int color) {
-        int r = active ? 6 : over ? 5 : 4;
-        roundRect(graphics, x - r, y - r + 1, x + r, y + r + 1, r, 0x50000000, true, true);
-        roundRect(graphics, x - r, y - r, x + r, y + r, r, 0xFFFFFFFF, true, true);
-        if (active) {
-            roundRect(graphics, x - 2, y - 2, x + 2, y + 2, 2, color, true, true);
-        }
-    }
-
-    /** A magnifying glass: a ring of this size, its middle in the background color, and a handle. */
-    private static void magnifier(GuiGraphicsExtractor graphics, int x, int y, int size, int color, int background) {
-        int t = size >= 14 ? 2 : 1;
-        roundRect(graphics, x, y, x + size, y + size, size / 2, color, true, true);
-        roundRect(graphics, x + t, y + t, x + size - t, y + size - t, size / 2 - t, background, true, true);
-        int start = Math.round(size * 0.85F) - 1;
-        int length = Math.max(3, size / 3);
-        for (int i = 0; i < length; i++) {
-            graphics.fill(x + start + i, y + start + i, x + start + i + t + 1, y + start + i + t + 1, color);
-        }
+    /** A slider knob: a thin white bar, a little taller when pointed at or dragged. */
+    private static void knob(GuiGraphicsExtractor graphics, int x, int y, boolean lit) {
+        int half = lit ? 4 : 3;
+        graphics.fill(x - 1, y - half, x + 1, y + half, lit ? 0xFFFFFFFF : 0xFFD8D8DE);
     }
 
     /** A small x, 5 by 5 pixels, centered on x, y. */
@@ -807,7 +804,20 @@ public final class ClickGuiScreen extends Screen {
         }
     }
 
-    /** Eases a named value toward a target (about speed per second); for hover and fade effects. */
+    /** A small chevron pointing right, or down when open. */
+    private static void chevron(GuiGraphicsExtractor graphics, int x, int y, boolean down, int color) {
+        for (int i = 0; i < 3; i++) {
+            if (down) {
+                graphics.fill(x - 3 + i, y - 1 + i, x - 2 + i, y + i, color);
+                graphics.fill(x + 1 - i, y - 1 + i, x + 2 - i, y + i, color);
+            } else {
+                graphics.fill(x - 1 + i, y - 3 + i, x + i, y - 2 + i, color);
+                graphics.fill(x - 1 + i, y + 1 - i, x + i, y + 2 - i, color);
+            }
+        }
+    }
+
+    /** Eases a named value toward a target (about speed per second); for fades. */
     private float ease(String key, float target, float speed) {
         float value = fades.getOrDefault(key, target);
         value += (target - value) * Math.min(1, dt * speed);
@@ -839,29 +849,8 @@ public final class ClickGuiScreen extends Screen {
         }
     }
 
-    /** A small chevron pointing right, or down when open. */
-    private static void chevron(GuiGraphicsExtractor graphics, int x, int y, boolean down, int color) {
-        for (int i = 0; i < 3; i++) {
-            if (down) {
-                graphics.fill(x - 3 + i, y - 1 + i, x - 2 + i, y + i, color);
-                graphics.fill(x + 1 - i, y - 1 + i, x + 2 - i, y + i, color);
-            } else {
-                graphics.fill(x - 1 + i, y - 3 + i, x + i, y - 2 + i, color);
-                graphics.fill(x - 1 + i, y + 1 - i, x + i, y + 2 - i, color);
-            }
-        }
-    }
-
-    /** The small up and down arrows of a macOS popup button. */
-    private static void upDown(GuiGraphicsExtractor graphics, int x, int y, int color) {
-        for (int i = 0; i < 3; i++) {
-            graphics.fill(x - i, y - 4 + i, x + i + 1, y - 3 + i, color);
-            graphics.fill(x - 2 + i, y + 1 + i, x + 3 - i, y + 2 + i, color);
-        }
-    }
-
     /**
-     * Opens a choice's menu. Its options are found by stepping it all the way round (back to
+     * Opens a choice's list. Its options are found by stepping it all the way round (back to
      * where it was), the first time, and kept in that order after.
      */
     private void openDropdown(Modules.Choice choice, int right, int rowY, int width) {
@@ -895,17 +884,13 @@ public final class ClickGuiScreen extends Screen {
         anchorRight = right;
         anchorY = rowY;
         anchorWidth = width;
-        menuOpenedNs = System.nanoTime();
     }
 
     private void closeDropdown() {
         openChoice = null;
     }
 
-    /**
-     * The open menu, macOS style: it opens over the button with the current value right on
-     * top of it, a check by the current one, and the row under the mouse lit up.
-     */
+    /** The open list: just under the row, the current one in purple, the one under the mouse lit. */
     private void drawDropdown(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (openChoice == null) {
             return;
@@ -914,56 +899,35 @@ public final class ClickGuiScreen extends Screen {
         for (String option : openOptions) {
             widest = Math.max(widest, font.width(option));
         }
-        int w = Math.max(anchorWidth + 8, widest + 30);
+        int w = Math.max(anchorWidth, widest + 14);
         int h = openOptions.size() * MENU_ITEM + 2 * MENU_PAD;
-        int x2 = Math.min(width - 4, anchorRight + 4);
-        int x1 = Math.max(4, x2 - w);
-        int y1 = anchorY + (SETTING_ROW - MENU_ITEM) / 2 - MENU_PAD - openIndex * MENU_ITEM;
-        y1 = clamp(y1, 4, Math.max(4, height - h - 4));
+        int x2 = Math.min(width - 2, anchorRight);
+        int x1 = Math.max(2, x2 - w);
+        int y1 = anchorY + SETTING_ROW;
+        if (y1 + h > height - 2) {
+            y1 = Math.max(2, anchorY - h);
+        }
         int y2 = y1 + h;
         menuX1 = x1;
         menuY1 = y1;
         menuX2 = x2;
         menuY2 = y2;
-        // Pops in over about 0.08 s.
-        float open = Math.min(1.0F, (System.nanoTime() - menuOpenedNs) / 80.0E6F);
-        float scale = 0.94F + 0.06F * (1 - (1 - open) * (1 - open));
-        float cx = (x1 + x2) / 2.0F;
-        float cy = anchorY + SETTING_ROW / 2.0F;
-        graphics.pose().pushMatrix();
-        graphics.pose().translate(cx, cy);
-        graphics.pose().scale(scale, scale);
-        graphics.pose().translate(-cx, -cy);
-        for (int spread = 2; spread <= 6; spread += 2) {
-            roundRect(graphics, x1 - spread, y1 - spread + 3, x2 + spread, y2 + spread + 3, R_CONTROL + spread,
-                    0x1C000000, true, true);
-        }
-        roundRect(graphics, x1 - 1, y1 - 1, x2 + 1, y2 + 1, R_CONTROL + 1, MENU_EDGE, true, true);
-        roundRect(graphics, x1, y1, x2, y2, R_CONTROL, MENU, true, true);
+        graphics.fill(x1 - 1, y1 - 1, x2 + 1, y2 + 1, EDGE);
+        graphics.fill(x1, y1, x2, y2, 0xFA121216);
         for (int i = 0; i < openOptions.size(); i++) {
             int iy = y1 + MENU_PAD + i * MENU_ITEM;
-            boolean over = inside(mouseX, mouseY, x1 + MENU_PAD, iy, x2 - MENU_PAD, iy + MENU_ITEM);
+            boolean over = inside(mouseX, mouseY, x1, iy, x2, iy + MENU_ITEM);
             if (over) {
-                roundRect(graphics, x1 + MENU_PAD, iy, x2 - MENU_PAD, iy + MENU_ITEM, R_SMALL, accent, true, true);
+                graphics.fill(x1, iy, x2, iy + MENU_ITEM, alpha(ACCENT, 0.35F));
             }
-            int color = over ? 0xFF0B110C : TEXT;
             if (i == openIndex) {
-                check(graphics, x1 + MENU_PAD + 4, iy + 5, color);
+                graphics.fill(x1, iy, x1 + 2, iy + MENU_ITEM, ACCENT);
             }
-            graphics.text(font, openOptions.get(i), x1 + MENU_PAD + 14, iy + 4, color, false);
-        }
-        graphics.pose().popMatrix();
-    }
-
-    /** A small check mark, 7 by 5 pixels, its top-left at x, y. */
-    private static void check(GuiGraphicsExtractor graphics, int x, int y, int color) {
-        for (int i = 0; i < 7; i++) {
-            int dy = i <= 2 ? 2 + i : 4 - (i - 2);
-            graphics.fill(x + i, y + dy, x + i + 1, y + dy + 2, color);
+            graphics.text(font, openOptions.get(i), x1 + 7, iy + 3, i == openIndex || over ? TEXT : TEXT_OFF, false);
         }
     }
 
-    /** A click while the menu is open: picks the option under it, or just closes the menu. */
+    /** A click while the list is open: picks the option under it, or just closes the list. */
     private void clickDropdown(double mouseX, double mouseY) {
         Modules.Choice choice = openChoice;
         closeDropdown();
@@ -981,8 +945,28 @@ public final class ClickGuiScreen extends Screen {
         changed();
     }
 
-    private void startDrag() {
-        dragging = true;
+    private void raise(String name) {
+        if (ORDER.remove(name)) {
+            ORDER.add(name);
+        }
+    }
+
+    private void fold(String name) {
+        int[] spot = WINDOWS.get(name);
+        if (spot != null) {
+            spot[2] = spot[2] == 1 ? 0 : 1;
+            changed();
+        }
+    }
+
+    private void startDrag(String name) {
+        dragTarget = name;
+        dragMoved = false;
+        raise(name);
+    }
+
+    private int[] spotOf(String name) {
+        return name.equals(SETTINGS_WINDOW) ? new int[] {openX, openY} : WINDOWS.get(name);
     }
 
     private void hit(int x1, int y1, int x2, int y2, Runnable left, Runnable right) {
@@ -993,6 +977,12 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        lastInputNs = System.nanoTime();
+        if (ModuleBinds.isAwaiting()) {
+            ModuleBinds.pressMouse(event.button()); // any button, the side ones too
+            changed();
+            return true;
+        }
         for (Binder binder : binders) {
             if (binder.awaiting().getAsBoolean()) {
                 binder.mouse().accept(event.button());
@@ -1000,7 +990,6 @@ public final class ClickGuiScreen extends Screen {
                 return true;
             }
         }
-        searchFocused = false;
         if (openChoice != null) {
             if (event.button() == 0) {
                 clickDropdown(event.x(), event.y());
@@ -1008,6 +997,16 @@ public final class ClickGuiScreen extends Screen {
                 closeDropdown();
             }
             return true;
+        }
+        if (event.button() == 2) {
+            // Middle-click a module: set its key (like Meteor).
+            for (int i = rowHits.size() - 1; i >= 0; i--) {
+                RowHit row = rowHits.get(i);
+                if (event.x() >= row.x1() && event.x() < row.x2() && event.y() >= row.y1() && event.y() < row.y2()) {
+                    ModuleBinds.await(row.module());
+                    return true;
+                }
+            }
         }
         for (SliderHit slider : sliders) {
             if (!slider.contains(event.x(), event.y())) {
@@ -1037,13 +1036,20 @@ public final class ClickGuiScreen extends Screen {
             Runnable action = event.button() == 1 ? area.right() : event.button() == 0 ? area.left() : null;
             if (action != null) {
                 action.run();
-                if (dragging) {
-                    dragOffsetX = event.x() - left();
-                    dragOffsetY = event.y() - top();
+                if (dragTarget != null) {
+                    int[] spot = spotOf(dragTarget);
+                    dragOffsetX = event.x() - spot[0];
+                    dragOffsetY = event.y() - spot[1];
+                    pressX = event.x();
+                    pressY = event.y();
                 } else {
                     changed();
                 }
             }
+            return true;
+        }
+        if (event.button() == 0 && open != null) {
+            open = null; // a click on empty space closes the settings window
             return true;
         }
         return super.mouseClicked(event, doubleClick);
@@ -1055,9 +1061,22 @@ public final class ClickGuiScreen extends Screen {
             dragSlider(event.x());
             return true;
         }
-        if (dragging) {
-            windowX = clamp((int) (event.x() - dragOffsetX), 4, width - windowWidth() - 4);
-            windowY = clamp((int) (event.y() - dragOffsetY), 4, height - windowHeight() - 4);
+        if (dragTarget != null) {
+            if (Math.abs(event.x() - pressX) > 2 || Math.abs(event.y() - pressY) > 2) {
+                dragMoved = true;
+            }
+            if (dragMoved) {
+                int x = (int) Math.round(event.x() - dragOffsetX);
+                int y = (int) Math.round(event.y() - dragOffsetY);
+                if (dragTarget.equals(SETTINGS_WINDOW)) {
+                    openX = x;
+                    openY = y;
+                } else {
+                    int[] spot = WINDOWS.get(dragTarget);
+                    spot[0] = clamp(x, 0, width - COLUMN);
+                    spot[1] = clamp(y, 0, height - HEADER - 14);
+                }
+            }
             return true;
         }
         return super.mouseDragged(event, deltaX, deltaY);
@@ -1070,9 +1089,14 @@ public final class ClickGuiScreen extends Screen {
             changed();
             return true;
         }
-        if (dragging) {
-            dragging = false;
-            Settings.save(Minecraft.getInstance());
+        if (dragTarget != null) {
+            String target = dragTarget;
+            dragTarget = null;
+            if (!dragMoved && !target.equals(SETTINGS_WINDOW)) {
+                fold(target); // a click on a title without moving folds it
+            } else {
+                changed();
+            }
             return true;
         }
         return super.mouseReleased(event);
@@ -1080,19 +1104,35 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        lastInputNs = System.nanoTime();
         closeDropdown();
-        if (mouseX >= settingsX) {
-            settingsScroll = clamp(settingsScroll - (int) Math.round(scrollY * 18), 0, maxSettingsScroll);
-            settingsScrolledNs = System.nanoTime();
-        } else {
-            scroll = clamp(scroll - (int) Math.round(scrollY * 18), 0, maxScroll);
-            listScrolledNs = System.nanoTime();
+        // The topmost window under the mouse: settings, then search, then categories front to back.
+        List<String> order = new ArrayList<>();
+        order.add(SETTINGS_WINDOW);
+        order.add(SEARCH_WINDOW);
+        for (int i = ORDER.size() - 1; i >= 0; i--) {
+            order.add(ORDER.get(i));
+        }
+        for (String name : order) {
+            int[] box = boxes.get(name);
+            if (box != null && inside(mouseX, mouseY, box[0], box[1], box[2], box[3])) {
+                int max = maxScrolls.getOrDefault(name, 0);
+                scrolls.put(name, clamp(scrolls.getOrDefault(name, 0) - (int) Math.round(scrollY * 14), 0, max));
+                return true;
+            }
         }
         return true;
     }
 
     @Override
     public boolean keyPressed(KeyEvent event) {
+        lastInputNs = System.nanoTime();
+        if (ModuleBinds.isAwaiting()) {
+            ModuleBinds.pressKey(event.key()); // Esc cancels, Backspace or Delete removes
+            swallowNextChar = true;
+            changed();
+            return true;
+        }
         for (Binder binder : binders) {
             if (binder.awaiting().getAsBoolean()) {
                 if (event.key() == 256 && binder.cancel() != null) {
@@ -1105,28 +1145,29 @@ public final class ClickGuiScreen extends Screen {
                 return true;
             }
         }
-        if (openChoice != null && event.key() == 256) { // Esc closes the menu, not the screen
+        if (openChoice != null && event.key() == 256) { // Esc closes the list, not the screen
             closeDropdown();
             return true;
         }
-        if (!query.isEmpty() || searchFocused) {
-            if (event.key() == 259 && !query.isEmpty()) { // Backspace
+        if (!query.isEmpty()) {
+            if (event.key() == 259) { // Backspace
                 query = query.substring(0, query.length() - 1);
-                scroll = 0;
+                scrolls.put(SEARCH_WINDOW, 0);
                 return true;
             }
-            if (event.key() == 256 || event.key() == 257) { // Esc or Enter
-                if (event.key() == 256) {
-                    query = "";
-                }
-                searchFocused = false;
+            if (event.key() == 256) { // Esc clears the search first
+                query = "";
                 return true;
             }
+        }
+        if (event.key() == 256 && open != null) { // then closes the settings window
+            open = null;
+            return true;
         }
         return super.keyPressed(event);
     }
 
-    /** Typing anywhere searches, like Spotlight. */
+    /** Typing anywhere searches. */
     @Override
     public boolean charTyped(CharacterEvent event) {
         if (swallowNextChar) {
@@ -1140,39 +1181,17 @@ public final class ClickGuiScreen extends Screen {
         if (!event.isAllowedChatCharacter() || query.length() >= 24) {
             return false;
         }
+        if (query.isEmpty() && event.codepointAsString().isBlank()) {
+            return true;
+        }
         query += event.codepointAsString();
-        searchFocused = true;
-        scroll = 0;
+        scrolls.put(SEARCH_WINDOW, 0);
         return true;
     }
 
     /** Saves the settings after any change. */
     private void changed() {
         Settings.save(Minecraft.getInstance());
-    }
-
-    /**
-     * A filled rectangle with rounded corners, drawn row by row so translucent colors stay
-     * even; top and bottom choose which corners are rounded.
-     */
-    private static void roundRect(GuiGraphicsExtractor graphics, int x1, int y1, int x2, int y2, int radius,
-            int color, boolean top, boolean bottom) {
-        int r = Math.max(0, Math.min(radius, Math.min((x2 - x1) / 2, (y2 - y1) / 2)));
-        int innerTop = top ? y1 + r : y1;
-        int innerBottom = bottom ? y2 - r : y2;
-        if (innerBottom > innerTop) {
-            graphics.fill(x1, innerTop, x2, innerBottom, color);
-        }
-        for (int i = 0; i < r; i++) {
-            double fromCenter = r - i - 0.5;
-            int inset = (int) Math.round(r - Math.sqrt(r * r - fromCenter * fromCenter));
-            if (top) {
-                graphics.fill(x1 + inset, y1 + i, x2 - inset, y1 + i + 1, color);
-            }
-            if (bottom) {
-                graphics.fill(x1 + inset, y2 - i - 1, x2 - inset, y2 - i, color);
-            }
-        }
     }
 
     private static int blend(int from, int to, float amount) {
@@ -1189,6 +1208,42 @@ public final class ClickGuiScreen extends Screen {
 
     private static int clamp(int value, int minimum, int maximum) {
         return Math.max(minimum, Math.min(value, Math.max(minimum, maximum)));
+    }
+
+    /** The category windows for the settings file: "Name:x,y,folded;Name:...". */
+    static String layout() {
+        StringBuilder out = new StringBuilder();
+        for (Map.Entry<String, int[]> entry : WINDOWS.entrySet()) {
+            int[] spot = entry.getValue();
+            if (!out.isEmpty()) {
+                out.append(';');
+            }
+            out.append(entry.getKey()).append(':').append(spot[0]).append(',').append(spot[1]).append(',')
+                    .append(spot[2]);
+        }
+        return out.toString();
+    }
+
+    static void setLayout(String text) {
+        if (text == null || text.isBlank()) {
+            return;
+        }
+        for (String part : text.split(";")) {
+            int colon = part.lastIndexOf(':');
+            if (colon <= 0) {
+                continue;
+            }
+            String[] numbers = part.substring(colon + 1).split(",");
+            if (numbers.length != 3) {
+                continue;
+            }
+            try {
+                WINDOWS.put(part.substring(0, colon), new int[] {Integer.parseInt(numbers[0].trim()),
+                        Integer.parseInt(numbers[1].trim()), Integer.parseInt(numbers[2].trim()) == 1 ? 1 : 0});
+            } catch (NumberFormatException ignored) {
+                // a hand-edited line: that window just gets its default spot
+            }
+        }
     }
 
     static int panelX() {

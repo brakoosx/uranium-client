@@ -103,7 +103,7 @@ final class CartRefill {
         if (!blown || Mc.screen(minecraft) != null || player.isCreative() || player.isUsingItem()
                 || !player.onGround() && !player.isInWater() // not mid-air: once you land
                 || player.getDeltaMovement().horizontalDistance() > 0.3 // not at a full sprint
-                || CrossbowCart.isBusy() || BowCart.isBusy() || CrossbowReload.isBusy() || AntiCart.isBusy() || now() - lastDoneMs < RETRY_MS
+                || CrossbowCart.isBusy() || BowCart.isBusy() || CrossbowReload.isBusy() || AntiCart.isBusy() || InvGuard.restockBlocked("cartRefill") || now() - lastDoneMs < RETRY_MS
                 || !Settings.combatAllowed(minecraft)) {
             return;
         }

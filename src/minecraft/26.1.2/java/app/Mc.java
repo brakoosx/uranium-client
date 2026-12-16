@@ -257,4 +257,122 @@ final class Mc {
             return null;
         }
     }
+
+    private static java.lang.reflect.Method onButton;
+    private static int mouseClicks;
+    private static long clicksLoggedMs;
+
+    /** Every 5 s: how many clicks went through the mouse handler, and what a CPS mod shows. */
+    private static void logClicks(net.minecraft.client.Minecraft minecraft) {
+        long now = System.nanoTime() / 1_000_000;
+        if (now - clicksLoggedMs < 5000) {
+            return;
+        }
+        String shown = "no CPS mod found";
+        try {
+            Class<?> tracker = Class.forName("dev.x1eqn.bettercps.hud.CpsTracker", true,
+                    net.minecraft.client.MouseHandler.class.getClassLoader());
+            shown = "Better CPS shows " + tracker.getMethod("leftCps").invoke(null) + " left CPS";
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
+            // no CPS mod
+        }
+        UraniumLog.log("mouse click: " + mouseClicks + " clicks through the mouse handler in the last "
+                + (clicksLoggedMs == 0 ? "while" : (now - clicksLoggedMs) / 1000 + " s") + "; " + shown);
+        mouseClicks = 0;
+        clicksLoggedMs = now;
+    }
+
+    /**
+     * A real press and release of this bind's mouse button, through the game's own mouse
+     * handler: everything that listens for mouse clicks (the game, CPS counters, other mods)
+     * sees it like a click of your finger. A bind on a keyboard key gets the game's key
+     * click instead. Render thread only.
+     */
+    static void pressMouseBind(net.minecraft.client.Minecraft minecraft, net.minecraft.client.KeyMapping mapping) {
+        com.mojang.blaze3d.platform.InputConstants.Key key =
+                com.mojang.blaze3d.platform.InputConstants.getKey(mapping.saveString());
+        if (key.getType() == com.mojang.blaze3d.platform.InputConstants.Type.MOUSE) {
+            try {
+                if (onButton == null) {
+                    onButton = net.minecraft.client.MouseHandler.class.getDeclaredMethod("onButton", long.class,
+                            net.minecraft.client.input.MouseButtonInfo.class, int.class);
+                    onButton.setAccessible(true);
+                }
+                long window = minecraft.getWindow().handle();
+                net.minecraft.client.input.MouseButtonInfo info =
+                        new net.minecraft.client.input.MouseButtonInfo(key.getValue(), 0);
+                onButton.invoke(minecraft.mouseHandler, window, info, org.lwjgl.glfw.GLFW.GLFW_PRESS);
+                onButton.invoke(minecraft.mouseHandler, window, info, org.lwjgl.glfw.GLFW.GLFW_RELEASE);
+                mouseClicks++;
+                logClicks(minecraft);
+                return;
+            } catch (ReflectiveOperationException | RuntimeException error) {
+                UraniumLog.log("mouse click: the game's mouse handler refused (" + error + "), used a key click");
+            }
+        }
+        net.minecraft.client.KeyMapping.click(key);
+    }
+
+    private static java.lang.reflect.Method keyPress;
+    // Keyboard mode: movement keys the modules press go through the game's keyboard
+    // handler as real key presses and releases, so everything that listens to your keyboard
+    // (keystroke displays, other mods) sees them.
+    private static volatile boolean keyboardMode;
+
+    static boolean isKeyboardMode() {
+        return keyboardMode;
+    }
+
+    static void setKeyboardMode(boolean on) {
+        keyboardMode = on;
+    }
+
+    static void toggleKeyboardMode() {
+        keyboardMode = !keyboardMode;
+    }
+
+    /**
+     * Holds or lets go of a movement key for a module. Keyboard mode: a real key press or
+     * release through the game's keyboard (or mouse) handler, only when the state changes.
+     * Off: the key is just set down or up. Render thread only.
+     */
+    static void key(net.minecraft.client.Minecraft minecraft, net.minecraft.client.KeyMapping mapping, boolean down) {
+        if (!keyboardMode) {
+            mapping.setDown(down);
+            return;
+        }
+        if (mapping.isDown() == down) {
+            return;
+        }
+        com.mojang.blaze3d.platform.InputConstants.Key key =
+                com.mojang.blaze3d.platform.InputConstants.getKey(mapping.saveString());
+        int action = down ? org.lwjgl.glfw.GLFW.GLFW_PRESS : org.lwjgl.glfw.GLFW.GLFW_RELEASE;
+        try {
+            long window = minecraft.getWindow().handle();
+            if (key.getType() == com.mojang.blaze3d.platform.InputConstants.Type.MOUSE) {
+                if (onButton == null) {
+                    onButton = net.minecraft.client.MouseHandler.class.getDeclaredMethod("onButton", long.class,
+                            net.minecraft.client.input.MouseButtonInfo.class, int.class);
+                    onButton.setAccessible(true);
+                }
+                onButton.invoke(minecraft.mouseHandler, window,
+                        new net.minecraft.client.input.MouseButtonInfo(key.getValue(), 0), action);
+                return;
+            }
+            if (key.getValue() >= 0) {
+                if (keyPress == null) {
+                    keyPress = net.minecraft.client.KeyboardHandler.class.getDeclaredMethod("keyPress", long.class,
+                            int.class, net.minecraft.client.input.KeyEvent.class);
+                    keyPress.setAccessible(true);
+                }
+                int scancode = org.lwjgl.glfw.GLFW.glfwGetKeyScancode(key.getValue());
+                keyPress.invoke(minecraft.keyboardHandler, window, action,
+                        new net.minecraft.client.input.KeyEvent(key.getValue(), scancode, 0));
+                return;
+            }
+        } catch (ReflectiveOperationException | RuntimeException error) {
+            UraniumLog.log("keyboard mode: the game's key handler refused (" + error + "), set the key directly");
+        }
+        mapping.setDown(down);
+    }
 }

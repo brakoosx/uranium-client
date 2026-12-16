@@ -32,6 +32,8 @@ val minecraftLibraryFiles = System.getenv("APPDATA")?.let { appData ->
         "io/netty/netty-buffer/4.2.7.Final/netty-buffer-4.2.7.Final.jar",
         // Hide other clients rewrites the HUD drawing class with the ASM Fabric Loader ships.
         "org/ow2/asm/asm/9.10.1/asm-9.10.1.jar",
+        // SkyBlock prices come as JSON; the game ships Gson.
+        "com/google/code/gson/gson/2.13.2/gson-2.13.2.jar",
     ).map { File(appData, ".minecraft/libraries/$it") }
 } ?: emptyList()
 // The HUD registers through Fabric API, whose modules are nested jars inside the mod jar.
@@ -53,6 +55,8 @@ if (missingMinecraftFiles.isEmpty()) {
         include("META-INF/jars/fabric-rendering-v1-*.jar")
         // Event, which the world drawing hook (Hit Wheels) registers through.
         include("META-INF/jars/fabric-api-base-*.jar")
+        // Screen events, which the SkyBlock price box and chart draw and click through.
+        include("META-INF/jars/fabric-screen-api-v1-*.jar")
     })
 }
 
@@ -150,6 +154,8 @@ val deleteOldJars = tasks.register("deleteOldJars") {
 }
 tasks.jar {
     finalizedBy(deleteOldJars)
+    // GPL-3.0 for Uranium, plus the notices for what's bundled (see NOTICE).
+    from(files("LICENSE", "NOTICE")) { into("META-INF") }
 }
 
 // A zip to hand to someone else: the jar, its own Java 25 in runtime/ (so it works on a PC
@@ -165,6 +171,7 @@ tasks.register<Zip>("shareZip") {
     into("Uranium") {
         from(tasks.jar) { rename { "uranium.jar" } }
         from("share")
+        from("LICENSE", "NOTICE")
         if (uraniumRuntime.resolve("bin/javaw.exe").isFile) {
             from(uraniumRuntime) { into("runtime") }
         }
@@ -226,6 +233,8 @@ val packageApp = tasks.register("packageApp") {
             throw GradleException("jpackage failed: $output")
         }
         file("share/HOW-TO-USE.txt").copyTo(File(dist, "Uranium/HOW-TO-USE.txt"), overwrite = true)
+        file("LICENSE").copyTo(File(dist, "Uranium/LICENSE.txt"), overwrite = true)
+        file("NOTICE").copyTo(File(dist, "Uranium/NOTICE.txt"), overwrite = true)
     }
 }
 tasks.register<Zip>("packageZip") {

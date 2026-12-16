@@ -169,6 +169,12 @@ final class UraniumHud {
         // HUD is not drawn (F1).
         SpearDash.updateDash(minecraft, false);
         AimAssist.update(minecraft);
+        AimLock.update(minecraft);
+        DragClick.update(minecraft);
+        FastUse.update(minecraft);
+        RouteRecorder.update(minecraft);
+        SkyBlock.update(minecraft);
+        SkyBlockChat.tick(minecraft);
         AimRecorder.frame(minecraft);
         Utilities.zoomFrame(minecraft);
         KillAura.update(minecraft);
@@ -178,6 +184,13 @@ final class UraniumHud {
         KnockbackDisplacement.frame(minecraft);
         AntiCart.frame(minecraft);
         CartRefill.update(minecraft);
+        InvCrossbow.update(minecraft);
+        InvGuard.track(minecraft);
+        PotRefill.update(minecraft);
+        PotChain.update(minecraft);
+        AutoArmor.update(minecraft);
+        AutoPot.frame(minecraft);
+        OldHitBot.update(minecraft);
         if (HudFilter.isHideAll()) {
             return; // Vanilla HUD: nothing of Uranium's on screen, only the game's own HUD
         }
@@ -201,11 +214,16 @@ final class UraniumHud {
         CombatAlerts.draw(graphics, minecraft);
         PopChams.drawHud(graphics, minecraft);
         MinimalHud.draw(graphics, minecraft);
+        CustomHud.draw(graphics, minecraft);
+        WeaponGlow.draw(graphics, minecraft);
         ArmorHud.draw(graphics, minecraft);
+        PvpHud.draw(graphics, minecraft);
         Debug.drawBadge(graphics, minecraft);
         AimAssist.drawSpearGlow(graphics, minecraft);
         AimRecorder.drawBadge(graphics, minecraft);
+        SkyBlock.draw(graphics, minecraft);
         AntiCart.drawAlert(graphics, minecraft);
+        AntiCart.drawSpiderSense(graphics, minecraft);
         if (CombatStats.isOn()) {
             int[] panel = position(COMBAT_STATS, graphics.guiWidth(), graphics.guiHeight());
             CombatStats.draw(graphics, minecraft, player, panel[0], panel[1]);
@@ -532,7 +550,38 @@ final class UraniumHud {
     }
 
     static boolean isFriend(Player player) {
-        return FRIENDS.contains(nameOf(player));
+        if (FRIENDS.contains(nameOf(player))) {
+            return true;
+        }
+        // Ally Filter: a player on your scoreboard team counts as a friend too.
+        net.minecraft.client.player.LocalPlayer self = net.minecraft.client.Minecraft.getInstance().player;
+        return allyFilter && self != null && player != self && self.getTeam() != null && player.isAlliedTo(self);
+    }
+
+    private static volatile boolean allyFilter;
+
+    /** A player within this distance who isn't a friend (for Wait for clear). */
+    static boolean enemyWithin(net.minecraft.client.Minecraft minecraft, net.minecraft.client.player.LocalPlayer self,
+            double range) {
+        for (Player other : minecraft.level.players()) {
+            if (other != self && other.isAlive() && !other.isSpectator() && !isFriend(other)
+                    && other.distanceTo(self) <= range) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean isAllyFilter() {
+        return allyFilter;
+    }
+
+    static void setAllyFilter(boolean on) {
+        allyFilter = on;
+    }
+
+    static void toggleAllyFilter() {
+        allyFilter = !allyFilter;
     }
 
     static void toggleFriend(Player player) {
